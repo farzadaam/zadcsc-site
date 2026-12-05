@@ -275,6 +275,7 @@ footer .cp{border-top:1px solid var(--line);margin-top:28px;padding-top:18px;fon
 .brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .bt{background:var(--card);border:1px solid #e9e7e0;border-radius:14px;padding:16px 12px;text-align:center;transition:.2s;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px}
 .bt:hover{border-color:var(--y);transform:translateY(-2px);box-shadow:0 10px 24px -16px rgba(0,0,0,.3)}
+.bt .lgw{height:52px;width:100%;display:grid;place-items:center}.bt .lg{max-height:52px;max-width:130px;width:auto;height:auto;object-fit:contain;border-radius:6px}
 .bt .mono{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--y);display:grid;place-items:center;font-weight:900;font-size:20px;letter-spacing:-.5px;direction:ltr}
 .bt b{font-size:15px;direction:ltr;letter-spacing:.3px}
 .bt small{font-size:12px;color:var(--sub)}
@@ -795,12 +796,12 @@ const SIZES = Object.entries(SIZE_CATALOG).flatMap(([r,arr])=>arr.map(s=>{const 
    برندهای تایر — TIRE BRANDS   (c = کشور)
    ============================================================ */
 const TIRE_BRANDS = [
-  {n:"Bridgestone",c:"JP"},{n:"Michelin",c:"FR"},{n:"Continental",c:"DE"},{n:"Pirelli",c:"IT"},{n:"Goodyear",c:"US"},
-  {n:"Dunlop",c:"JP"},{n:"Yokohama",c:"JP"},{n:"Toyo",c:"JP"},{n:"Falken",c:"JP"},{n:"Nitto",c:"JP"},
-  {n:"Hankook",c:"KR"},{n:"Kumho",c:"KR"},{n:"Nexen",c:"KR"},{n:"BFGoodrich",c:"US"},{n:"Cooper",c:"US"},
+  {n:"Bridgestone",c:"JP"},{n:"Michelin",logo:"/brands/michelin.png",c:"FR"},{n:"Continental",c:"DE"},{n:"Pirelli",logo:"/brands/pirelli.png",c:"IT"},{n:"Goodyear",logo:"/brands/goodyear.png",c:"US"},
+  {n:"Dunlop",logo:"/brands/dunlop.png",c:"JP"},{n:"Yokohama",logo:"/brands/yokohama.png",c:"JP"},{n:"Toyo",c:"JP"},{n:"Falken",logo:"/brands/falken.png",c:"JP"},{n:"Nitto",c:"JP"},
+  {n:"Hankook",logo:"/brands/hankook.png",c:"KR"},{n:"Kumho",c:"KR"},{n:"Nexen",c:"KR"},{n:"BFGoodrich",c:"US"},{n:"Cooper",c:"US"},
   {n:"General Tire",c:"US"},{n:"Firestone",c:"US"},{n:"Maxxis",c:"TW"},{n:"Nankang",c:"TW"},{n:"Federal",c:"TW"},
   {n:"Giti",c:"SG"},{n:"GT Radial",c:"SG"},{n:"Apollo",c:"IN"},{n:"MRF",c:"IN"},{n:"Petlas",c:"TR"},
-  {n:"Lassa",c:"TR"},{n:"Achilles",c:"ID"},{n:"Triangle",c:"CN"},{n:"Linglong",c:"CN"},{n:"Sailun",c:"CN"},
+  {n:"Lassa",c:"TR"},{n:"Achilles",c:"ID"},{n:"Triangle",c:"CN"},{n:"Linglong",logo:"/brands/linglong.png",c:"CN"},{n:"Sailun",c:"CN"},
   {n:"Double Coin",c:"CN"},{n:"Westlake",c:"CN"},{n:"Annaite",c:"CN"},{n:"Habilead",c:"CN"},{n:"Sunny",c:"CN"},
   {n:"Blackhawk",c:"CN"},{n:"Mazzini",c:"CN"},{n:"Doublestar",c:"CN"}
 ];
@@ -3264,7 +3265,7 @@ const mono=n=>n.replace(/[^A-Za-z0-9 ]/g,"").split(" ").filter(Boolean).map(w=>w
 function brandTile(b,kind){
   const st=kind==="tire"&&inStockBrands().has(b.n);
   return `<a class="bt${st?" stock":""}" ${kind==="tire"?`data-brand="${esc(b.n)}"`:`target="_blank" rel="noopener" href="${waURL(t("wa_brand")+" "+b.n)}"`}>
-    <span class="mono">${esc(mono(b.n))}</span><b>${esc(b.n)}</b><small>${esc(country(b.c))}</small>${st?`<span class="st">${t("in_stock")}</span>`:""}</a>`;
+    ${b.logo?`<span class="lgw"><img class="lg" src="${b.logo}" alt="${esc(b.n)}" loading="lazy"></span>`:`<span class="mono">${esc(mono(b.n))}</span>`}<b>${esc(b.n)}</b><small>${esc(country(b.c))}</small>${st?`<span class="st">${t("in_stock")}</span>`:""}</a>`;
 }
 function renderBrands(){
   const tb=[...TIRE_BRANDS].sort((a,b)=>inStockBrands().has(b.n)-inStockBrands().has(a.n));
