@@ -3268,37 +3268,91 @@ const ARTICLES = [
 <p>Off-road tires may read <span class="ltr">35x12.50R20</span>: 35" overall diameter, 12.5" wide, on a 20" rim.</p>`}
 },
 {
-  slug:"dot-tire-age", kind:"guide", date:"2026-11-03", color:"#1F3A2E", min:3,
-  fa:{t:"کد DOT: تایر شما چند سال دارد؟",
-      s:"تایر حتی در انبار هم پیر می‌شود. چهار رقم آخر کد DOT تاریخ تولید را نشان می‌دهد.",
-      b:`<p>روی دیواره‌ی تایر کدی با حروف <b>DOT</b> شروع می‌شود. <b>چهار رقم آخر</b> آن، هفته و سال تولید است.</p>
-<div class="box">مثال: <span class="ltr">DOT ... 2325</span> یعنی هفته‌ی ۲۳ سال ۲۰۲۵.</div>
-<h2>چرا مهم است؟</h2>
-<p>لاستیک با گذشت زمان، به‌خصوص در گرما و آفتاب شدید، سخت می‌شود و ترک‌های ریز برمی‌دارد؛ حتی اگر آج آن سالم به نظر برسد.</p>
-<ul><li>بیشتر سازندگان توصیه می‌کنند تایرهای بالای ۵ سال سالانه توسط متخصص بازرسی شوند.</li>
-<li>تایرهای بالای ۱۰ سال، صرف‌نظر از ظاهر، باید تعویض شوند.</li>
-<li>در اقلیم گرم عمان، بازرسی منظم اهمیت بیشتری دارد.</li></ul>
-<p>در زاد، تاریخ تولید هر تایر را پیش از خرید به شما نشان می‌دهیم.</p>`},
-  ar:{t:"رمز DOT: كم عمر إطارك؟",
-      s:"الإطار يشيخ حتى في المخزن. آخر أربعة أرقام من رمز DOT تكشف تاريخ الإنتاج.",
-      b:`<p>على جدار الإطار رمز يبدأ بـ <b>DOT</b>، و<b>آخر أربعة أرقام</b> هي أسبوع وسنة الإنتاج.</p>
-<div class="box">مثال: <span class="ltr">DOT ... 2325</span> تعني الأسبوع 23 من عام 2025.</div>
-<h2>لماذا يهم ذلك؟</h2>
-<p>يتصلّب المطاط مع الوقت، خاصة مع الحرارة والشمس القوية، وتظهر فيه شقوق دقيقة حتى لو بدا النقش سليماً.</p>
-<ul><li>توصي معظم الشركات بفحص سنوي للإطارات التي تجاوز عمرها 5 سنوات.</li>
-<li>الإطارات التي تجاوزت 10 سنوات يجب استبدالها مهما كان شكلها.</li>
-<li>في مناخ عُمان الحار، يصبح الفحص الدوري أكثر أهمية.</li></ul>
-<p>في زاد نُريك تاريخ إنتاج كل إطار قبل الشراء.</p>`},
-  en:{t:"The DOT code: how old is your tire?",
-      s:"Tires age even in storage. The last four digits of the DOT code reveal the production date.",
-      b:`<p>Look for a code starting with <b>DOT</b> on the sidewall. Its <b>last four digits</b> are the production week and year.</p>
-<div class="box">Example: <span class="ltr">DOT ... 2325</span> means week 23 of 2025.</div>
-<h2>Why it matters</h2>
-<p>Rubber hardens over time — faster in heat and strong sun — and develops fine cracks even when the tread looks fine.</p>
-<ul><li>Most manufacturers recommend a yearly professional inspection once a tire is over 5 years old.</li>
-<li>Tires older than 10 years should be replaced regardless of appearance.</li>
-<li>In Oman's hot climate, regular checks matter even more.</li></ul>
-<p>At Zad, we show you the production date of every tire before you buy.</p>`}
+  slug:"dot-tire-age", kind:"guide", date:"2026-12-08", color:"#0E5C47", min:5, img:"/news/tyre-dot-code.jpg",
+  fa:{t:"لاستیک‌تان چند سالشه؟ خواندن کد DOT (و چرا لاستیک موز نیست)", s:"چهار رقم آخر DOT یعنی هفته و سال تولید. ولی طبق میشلن عمر لاستیک از روز نصب شروع می‌شود. راهنمای کامل، توصیهٔ ۵ و ۱۰ سال، نشانه‌های پیری و زاپاس.", b:`<p>روی دیوارهٔ هر لاستیک یک کد هست که می‌گوید لاستیک کِی ساخته شده. خواندنش فقط ۵ ثانیه طول می‌کشد. ولی مهم‌تر از خواندنش، این است که بدانیم این تاریخ <b>واقعاً</b> چه معنایی دارد.</p>
+<h2>قدم ۱: کلمهٔ <span class="ltr">DOT</span> را پیدا کنید</h2>
+<img src="/news/tyre-dot-code-2.jpg" alt="" style="width:100%;border-radius:12px;margin:8px 0"><p style="font-size:.85em;opacity:.7">عکس واقعی از لاستیک‌های مغازه</p>
+<p>روی دیوارهٔ لاستیک دنبال کلمهٔ <b><span class="ltr">DOT</span></b> بگردید. بعدش چند حرف و عدد می‌آید که کد کارخانه و مشخصات است. <b>چهار رقم آخر</b>، که معمولاً داخل یک بیضی است، تاریخ تولید است. کد کامل معمولاً فقط روی یک طرف لاستیک است؛ اگر پیدا نکردید، طرف داخلی را ببینید.</p>
+<h2>قدم ۲: چهار رقم را بخوانید</h2><div style="text-align:center;margin:14px 0" class="ltr"><span style="background:#16C79A;color:#0a0a0a;font-weight:900;font-size:2.2em;padding:6px 18px;border-radius:12px 0 0 12px">26</span><span style="background:#eee;color:#0a0a0a;font-weight:900;font-size:2.2em;padding:6px 18px;border-radius:0 12px 12px 0">26</span></div>
+<p><b>دو رقم اول = هفتهٔ سال</b> (از ۰۱ تا ۵۲) و <b>دو رقم آخر = سال</b>.</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin:10px 0"><tr><th style="padding:8px;border-bottom:2px solid #16C79A;text-align:start">کد</th><th style="padding:8px;border-bottom:2px solid #16C79A;text-align:start">معنی</th></tr><tr><td style="padding:8px;border-bottom:1px solid #ddd"><span class="ltr">2626</span></td><td style="padding:8px;border-bottom:1px solid #ddd">هفتهٔ ۲۶ سال ۲۰۲۶ (اواخر ژوئن)</td></tr><tr><td style="padding:8px;border-bottom:1px solid #ddd"><span class="ltr">0125</span></td><td style="padding:8px;border-bottom:1px solid #ddd">هفتهٔ اول سال ۲۰۲۵ (اوایل ژانویه)</td></tr><tr><td style="padding:8px;border-bottom:1px solid #ddd"><span class="ltr">4824</span></td><td style="padding:8px;border-bottom:1px solid #ddd">هفتهٔ ۴۸ سال ۲۰۲۴ (اواخر نوامبر)</td></tr></table></div><img src="/news/tyre-dot-code.jpg" alt="" style="width:100%;border-radius:12px;margin:8px 0"><p style="font-size:.85em;opacity:.7">عکس واقعی از لاستیک‌های مغازه</p>
+<h2>لاستیک موز نیست! 🍌</h2>
+<img src="/news/tyre-warehouse.jpg" alt="" style="width:100%;border-radius:12px;margin:8px 0"><p style="font-size:.85em;opacity:.7">عکس توضیحی</p>
+<p>خیلی‌ها فکر می‌کنند لاستیک هرچه تازه‌تر باشد بهتر است؛ انگار تاریخ انقضا دارد، مثل موز. میشلن برای اصلاح همین تصور، کمپینی با نام <b>«لاستیک موز نیست»</b> راه انداخت.</p>
+<ul><li>به گفتهٔ میشلن، پیر شدن لاستیک <b>از روزی که باد می‌شود و روی ماشین نصب می‌شود</b> شروع می‌شود، نه از تاریخ تولید.</li>
+<li>لاستیک نویی که درست انبار شده (خنک، تاریک، دور از آفتاب و روغن)، مثل لاستیک زیر ماشین فشار و گرما تحمل نمی‌کند.</li>
+<li>پس مهم این است که تاریخ لاستیک <b>معقول</b> باشد؛ لازم نیست «تولید همین ماه» باشد.</li></ul>
+<div class="box">مهم‌تر از تاریخ تولید، <b>نگهداری درست</b> است: فشار باد درست، تنظیم فرمان، جابه‌جایی لاستیک‌ها و چک کردن آج و آسیب‌ها.</div>
+<h2>لاستیک چقدر عمر می‌کند؟</h2><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin:10px 0"><tr><th style="padding:8px;border-bottom:2px solid #16C79A;text-align:start">سن لاستیک (از نصب)</th><th style="padding:8px;border-bottom:2px solid #16C79A;text-align:start">توصیهٔ میشلن</th></tr><tr><td style="padding:8px;border-bottom:1px solid #ddd">۰ تا ۵ سال</td><td style="padding:8px;border-bottom:1px solid #ddd">بازدید ماهانهٔ خودتان: باد، آج، دیواره</td></tr><tr><td style="padding:8px;border-bottom:1px solid #ddd">بیش از ۵ سال</td><td style="padding:8px;border-bottom:1px solid #ddd">حداقل سالی یک بار بازدید متخصص</td></tr><tr><td style="padding:8px;border-bottom:1px solid #ddd">۱۰ سال از تاریخ تولید</td><td style="padding:8px;border-bottom:1px solid #ddd">تعویض، حتی اگر سالم به نظر برسد (شامل زاپاس)</td></tr></table></div><p>عمر واقعی لاستیک به نگهداری، فشار باد، بار ماشین و گرما هم بستگی دارد. در مناطق گرم و آفتابی، بازرسی منظم مهم‌تر است.</p>
+<h2>نشانه‌های پیر شدن لاستیک</h2>
+<img src="/news/tyre-sidewall-cracks.jpg" alt="" style="width:100%;border-radius:12px;margin:8px 0"><p style="font-size:.85em;opacity:.7">عکس توضیحی</p>
+<ul><li><b>ترک‌های ریز</b> روی دیواره یا بین شیارهای آج</li>
+<li><b>برآمدگی یا تاول</b> روی دیواره: خطرناک است و باید فوری بررسی شود</li>
+<li><b>لاستیک سفت</b> و رنگ کدر و خاکستری</li>
+<li>لرزش یا صدای غیرعادی هنگام رانندگی</li></ul>
+<h2>زاپاس را فراموش نکنید</h2>
+<img src="/news/spare-tyre.jpg" alt="" style="width:100%;border-radius:12px;margin:8px 0"><p style="font-size:.85em;opacity:.7">عکس توضیحی</p>
+<p>زاپاس معمولاً قدیمی‌ترین لاستیک ماشین است، چون سال‌ها در صندوق می‌ماند. تاریخ آن را هم چک کنید و حداقل سالی یک بار فشار بادش را بسنجید. توصیهٔ ۱۰ سال میشلن شامل زاپاس هم می‌شود.</p>
+<h2>خلاصه</h2>
+<ul><li>چهار رقم آخر کد <span class="ltr">DOT</span>: دو رقم اول هفته، دو رقم آخر سال.</li>
+<li>لاستیک موز نیست: عمرش از روز نصب حساب می‌شود و لازم نیست «تولید امروز» باشد.</li>
+<li>بعد از ۵ سال استفاده، سالی یک بار بازدید متخصص؛ بعد از ۱۰ سال از تولید، تعویض.</li>
+<li>زاپاس را هم چک کنید.</li></ul>`},
+  ar:{t:"تايرك كم عمره؟ قراءة رمز DOT (وليش التاير مو موز)", s:"آخر أربع أرقام في DOT هي أسبوع وسنة التصنيع. بس حسب ميشلان عمر التاير يبدأ من يوم التركيب. الدليل الكامل، توصية 5 و10 سنين، علامات الكِبر، والاحتياط.", b:`<p>على جنب كل تاير رمز يقول متى انصنع. قراءته تاخذ 5 ثواني بس، والأهم إنك تعرف وش يعني هالتاريخ <b>فعلًا</b>.</p>
+<h2>الخطوة 1: دوّر كلمة <span class="ltr">DOT</span></h2>
+<img src="/news/tyre-dot-code-2.jpg" alt="" style="width:100%;border-radius:12px;margin:8px 0"><p style="font-size:.85em;opacity:.7">صورة حقيقية من محلنا</p>
+<p>على جنب التاير دوّر كلمة <b><span class="ltr">DOT</span></b>. بعدها حروف وأرقام هي رمز المصنع والمواصفات، و<b>آخر أربع أرقام</b>، غالبًا داخل إطار بيضاوي، هي تاريخ التصنيع. الرمز الكامل عادةً على جنب واحد بس؛ إذا ما لقيته شوف الجنب الداخلي.</p>
+<h2>الخطوة 2: اقرا الأرقام</h2><div style="text-align:center;margin:14px 0" class="ltr"><span style="background:#16C79A;color:#0a0a0a;font-weight:900;font-size:2.2em;padding:6px 18px;border-radius:12px 0 0 12px">26</span><span style="background:#eee;color:#0a0a0a;font-weight:900;font-size:2.2em;padding:6px 18px;border-radius:0 12px 12px 0">26</span></div>
+<p><b>أول رقمين = أسبوع السنة</b> (من 01 لين 52)، و<b>آخر رقمين = السنة</b>.</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin:10px 0"><tr><th style="padding:8px;border-bottom:2px solid #16C79A;text-align:start">الرمز</th><th style="padding:8px;border-bottom:2px solid #16C79A;text-align:start">المعنى</th></tr><tr><td style="padding:8px;border-bottom:1px solid #ddd"><span class="ltr">2626</span></td><td style="padding:8px;border-bottom:1px solid #ddd">الأسبوع 26 من 2026 (آخر يونيو)</td></tr><tr><td style="padding:8px;border-bottom:1px solid #ddd"><span class="ltr">0125</span></td><td style="padding:8px;border-bottom:1px solid #ddd">الأسبوع 1 من 2025 (أول يناير)</td></tr><tr><td style="padding:8px;border-bottom:1px solid #ddd"><span class="ltr">4824</span></td><td style="padding:8px;border-bottom:1px solid #ddd">الأسبوع 48 من 2024 (آخر نوفمبر)</td></tr></table></div><img src="/news/tyre-dot-code.jpg" alt="" style="width:100%;border-radius:12px;margin:8px 0"><p style="font-size:.85em;opacity:.7">صورة حقيقية من محلنا</p>
+<h2>التاير مو موز! 🍌</h2>
+<img src="/news/tyre-warehouse.jpg" alt="" style="width:100%;border-radius:12px;margin:8px 0"><p style="font-size:.85em;opacity:.7">صورة توضيحية</p>
+<p>ناس كثير يحسبون التاير كل ما كان أحدث كان أحسن، وكأن له تاريخ انتهاء مثل الموز. وعشان تصحح هالفكرة، أطلقت ميشلان حملة اسمها <b>«التاير مو موز»</b>.</p>
+<ul><li>حسب ميشلان، عمر التاير يبدأ <b>من يوم ينفخ ويتركّب على السيارة</b>، مو من تاريخ التصنيع.</li>
+<li>التاير الجديد المخزّن صح (مكان بارد ومظلم وبعيد عن الشمس والزيوت) ما يتحمّل ضغط وحرارة مثل اللي يمشي على السيارة.</li>
+<li>يعني المهم يكون تاريخه <b>معقول</b>، مو لازم «طازة هالشهر».</li></ul>
+<div class="box">أهم من تاريخ التصنيع: <b>الصيانة الصح</b>، يعني ضغط هوا مضبوط، وترصيص، وتدوير التواير، وفحص المداس والأضرار.</div>
+<h2>كم يعيش التاير؟</h2><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin:10px 0"><tr><th style="padding:8px;border-bottom:2px solid #16C79A;text-align:start">عمر التاير (من التركيب)</th><th style="padding:8px;border-bottom:2px solid #16C79A;text-align:start">توصية ميشلان</th></tr><tr><td style="padding:8px;border-bottom:1px solid #ddd">0 – 5 سنين</td><td style="padding:8px;border-bottom:1px solid #ddd">فحص شهري بنفسك: الهوا والمداس والجنب</td></tr><tr><td style="padding:8px;border-bottom:1px solid #ddd">أكثر من 5 سنين</td><td style="padding:8px;border-bottom:1px solid #ddd">فحص عند مختص مرة كل سنة على الأقل</td></tr><tr><td style="padding:8px;border-bottom:1px solid #ddd">10 سنين من التصنيع</td><td style="padding:8px;border-bottom:1px solid #ddd">التبديل حتى لو شكله سليم (ويشمل الاحتياط)</td></tr></table></div><div class="box">🇦🇪 في الإمارات، القانون يحدد عمر التاير بـ5 سنين من تاريخ التصنيع. وفي حر عُمان والخليج، الفحص الدوري أهم.</div>
+<h2>علامات إن التاير كبر</h2>
+<img src="/news/tyre-sidewall-cracks.jpg" alt="" style="width:100%;border-radius:12px;margin:8px 0"><p style="font-size:.85em;opacity:.7">صورة توضيحية</p>
+<ul><li><b>تشققات صغيرة</b> في الجنب أو بين خطوط المداس</li>
+<li><b>انتفاخ أو فقاعة</b> في الجنب: خطر ولازم يتفحص فورًا</li>
+<li><b>المطاط صار قاسي</b> ولونه باهت ورمادي</li>
+<li>رجّة أو صوت غريب وقت السواقة</li></ul>
+<h2>لا تنسى الاحتياط</h2>
+<img src="/news/spare-tyre.jpg" alt="" style="width:100%;border-radius:12px;margin:8px 0"><p style="font-size:.85em;opacity:.7">صورة توضيحية</p>
+<p>الاحتياط غالبًا أقدم تاير في سيارتك، لأنه يقعد سنين في الصندوق. شيّك تاريخه بعد، وشيّك هواه مرة على الأقل كل سنة. وتوصية ميشلان بالـ10 سنين تشمل الاحتياط بعد.</p>
+<h2>الخلاصة</h2>
+<ul><li>آخر أربع أرقام في رمز <span class="ltr">DOT</span>: أول رقمين الأسبوع، وآخر رقمين السنة.</li>
+<li>التاير مو موز: عمره يبدأ من يوم التركيب، ومو لازم يكون «طازة اليوم».</li>
+<li>بعد 5 سنين استخدام: فحص عند مختص كل سنة؛ وبعد 10 سنين من التصنيع: بدّله.</li>
+<li>شيّك الاحتياط بعد.</li></ul>`},
+  en:{t:"How old is your tyre? Reading the DOT code (and why tyres aren't bananas)", s:"The last four DOT digits are the production week and year. But per Michelin, ageing starts at fitment. A full guide: the 5- and 10-year advice, ageing signs, and the spare.", b:`<p>Every tyre carries a code on its sidewall that says when it was made. Reading it takes five seconds. What matters more is understanding what that date <b>really</b> means.</p>
+<h2>Step 1: find the word DOT</h2>
+<img src="/news/tyre-dot-code-2.jpg" alt="" style="width:100%;border-radius:12px;margin:8px 0"><p style="font-size:.85em;opacity:.7">Real photo from our shop</p>
+<p>Look for the letters <b>DOT</b> on the sidewall. They are followed by letters and numbers identifying the factory and specification, and the <b>last four digits</b>, often inside an oval, are the production date. The full code is usually on one side only; if you can't find it, check the inner sidewall.</p>
+<h2>Step 2: read the four digits</h2><div style="text-align:center;margin:14px 0" class="ltr"><span style="background:#16C79A;color:#0a0a0a;font-weight:900;font-size:2.2em;padding:6px 18px;border-radius:12px 0 0 12px">26</span><span style="background:#eee;color:#0a0a0a;font-weight:900;font-size:2.2em;padding:6px 18px;border-radius:0 12px 12px 0">26</span></div>
+<p><b>The first two digits are the week</b> (01 to 52), and <b>the last two are the year</b>.</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin:10px 0"><tr><th style="padding:8px;border-bottom:2px solid #16C79A;text-align:start">Code</th><th style="padding:8px;border-bottom:2px solid #16C79A;text-align:start">Meaning</th></tr><tr><td style="padding:8px;border-bottom:1px solid #ddd"><span class="ltr">2626</span></td><td style="padding:8px;border-bottom:1px solid #ddd">Week 26 of 2026 (late June)</td></tr><tr><td style="padding:8px;border-bottom:1px solid #ddd"><span class="ltr">0125</span></td><td style="padding:8px;border-bottom:1px solid #ddd">Week 1 of 2025 (early January)</td></tr><tr><td style="padding:8px;border-bottom:1px solid #ddd"><span class="ltr">4824</span></td><td style="padding:8px;border-bottom:1px solid #ddd">Week 48 of 2024 (late November)</td></tr></table></div><img src="/news/tyre-dot-code.jpg" alt="" style="width:100%;border-radius:12px;margin:8px 0"><p style="font-size:.85em;opacity:.7">Real photo from our shop</p>
+<h2>Tyres are not bananas! 🍌</h2>
+<img src="/news/tyre-warehouse.jpg" alt="" style="width:100%;border-radius:12px;margin:8px 0"><p style="font-size:.85em;opacity:.7">Illustrative photo</p>
+<p>Many drivers assume the newer a tyre, the better, as if it had an expiry date like a banana. Michelin ran a campaign called <b>"Tyres Are Not Bananas"</b> to correct this.</p>
+<ul><li>According to Michelin, a tyre starts to age <b>once it is inflated and fitted to a vehicle</b>, not from its manufacture date.</li>
+<li>A new tyre stored properly (cool, dark, away from sunlight and oils) doesn't endure the stress and heat of one in service.</li>
+<li>So what matters is a <b>reasonable</b> date; it doesn't need to be "made this month".</li></ul>
+<div class="box">More important than the manufacture date is <b>proper care</b>: correct pressure, alignment, tyre rotation, and checking tread and damage.</div>
+<h2>How long does a tyre last?</h2><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin:10px 0"><tr><th style="padding:8px;border-bottom:2px solid #16C79A;text-align:start">Age in service</th><th style="padding:8px;border-bottom:2px solid #16C79A;text-align:start">Michelin's advice</th></tr><tr><td style="padding:8px;border-bottom:1px solid #ddd">0–5 years</td><td style="padding:8px;border-bottom:1px solid #ddd">Monthly self-check: pressure, tread, sidewall</td></tr><tr><td style="padding:8px;border-bottom:1px solid #ddd">5+ years</td><td style="padding:8px;border-bottom:1px solid #ddd">Professional inspection at least yearly</td></tr><tr><td style="padding:8px;border-bottom:1px solid #ddd">10 years from manufacture</td><td style="padding:8px;border-bottom:1px solid #ddd">Replace even if it looks fine (spare included)</td></tr></table></div><div class="box">🇦🇪 In the UAE, the law limits a tyre's life to five years from manufacture. In Gulf heat, regular checks matter even more.</div>
+<h2>Signs a tyre is ageing</h2>
+<img src="/news/tyre-sidewall-cracks.jpg" alt="" style="width:100%;border-radius:12px;margin:8px 0"><p style="font-size:.85em;opacity:.7">Illustrative photo</p>
+<ul><li><b>Fine cracks</b> on the sidewall or between tread blocks</li>
+<li><b>A bulge or blister</b> on the sidewall: dangerous, have it checked immediately</li>
+<li><b>Hardened rubber</b> with a faded, greyish colour</li>
+<li>Unusual vibration or noise while driving</li></ul>
+<h2>Don't forget the spare</h2>
+<img src="/news/spare-tyre.jpg" alt="" style="width:100%;border-radius:12px;margin:8px 0"><p style="font-size:.85em;opacity:.7">Illustrative photo</p>
+<p>The spare is often the oldest tyre on your car, sitting in the boot for years. Check its date too, and check its pressure at least once a year. Michelin's 10-year advice includes spares.</p>
+<h2>Summary</h2>
+<ul><li>Last four digits of the DOT code: first two are the week, last two the year.</li>
+<li>Tyres aren't bananas: ageing starts at fitment, and they don't need to be "made today".</li>
+<li>After 5 years in use, a yearly professional check; at 10 years from manufacture, replace.</li>
+<li>Check the spare too.</li></ul>`}
 },
 {
   slug:"tires-oman-heat", kind:"guide", date:"2026-10-27", color:"#7A3B00", min:4,
