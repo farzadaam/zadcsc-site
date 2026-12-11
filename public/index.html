@@ -157,6 +157,9 @@ a.spc{cursor:pointer}
 .gso svg{width:15px;height:15px;color:#1b75bc;flex:none}
 .gso .ga{font-size:11px;font-weight:900;line-height:16px;padding:0 8px 0 5px;clip-path:polygon(0 0,72% 0,100% 50%,72% 100%,0 100%)}
 .gso .gn{font-size:11px;font-weight:800;color:#1b75bc}
+.prc{direction:ltr;text-align:start;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.prc b{font-size:20px;font-weight:900;color:var(--ink)}
+.prc span{font-size:12px;color:var(--sub);font-weight:600}
 .blogo{height:18px;max-width:72px;object-fit:contain;vertical-align:middle;margin-inline-end:6px}
 .lblimg{display:block;max-width:150px;border-radius:10px;border:1px solid #e5e2d8;margin-top:8px}
 .utqh{font-size:12px;color:var(--sub);margin-top:6px}
@@ -3681,6 +3684,7 @@ function specChips(x){
   if(x.label_img&&okUrl(x.label_img))c.push(`<a class="spc" target="_blank" rel="noopener" href="${esc(x.label_img)}" title="${esc(t("label_l"))}">🏷 ${esc(t("label_s"))}</a>`);
   return c.length?`<div class="spcs">${c.join("")}</div>`:"";
 }
+const priceTag=x=>(+x.price>0)?`<div class="prc"><b>${(+x.price).toFixed(3)}</b><span>${esc(t("omr_tyre"))}</span></div>`:"";
 function specRows(x){
   return [
     [t("origin_l"),x.origin?country(x.origin):""],
@@ -3701,6 +3705,7 @@ function card(x){
       <div class="br">${brandLine(x)}${esc(x.brand)}${x.oeType&&CATS[x.oeType]?` · <span style="text-transform:none;font-weight:500">${esc(catT(x.oeType))}</span>`:""}</div>
       <h3 data-open="${x.id}">${esc(x.pattern||x.sizeText)}</h3>
       <div class="szr"><div class="sz">${esc(sizeOf(x))}</div>${specChips(x)}</div>
+      ${priceTag(x)}
       ${x.reviews?`<div class="stars">${stars(x.rating)} <small>(${x.reviews} ${t("reviews")})</small></div>`:""}
       ${x.warranty?`<span class="war">${esc(x.warranty)}</span>`:""}
       <div class="act">${x.out?`<a class="btn wa" target="_blank" rel="noopener" href="${waURL(t("wa_oos")+"\n"+x.brand+" "+(x.pattern||"")+" — "+(x.sizeText||sizeOf(x)))}">${t("ask")}</a>`:`<button class="btn y" data-add="${x.id}">+ ${t("add")}</button>`}<button class="btn o" style="color:var(--txt);border-color:#ccc" data-open="${x.id}">${t("details")}</button></div>
@@ -3763,6 +3768,7 @@ function openTire(id){
     <div class="br" style="font-size:12px;font-weight:700;color:var(--sub)">${brandLine(x)}${esc(x.brand)}</div>
     <h2 style="font-size:22px;line-height:1.4">${esc(x.pattern||"")}</h2>
     <div class="szr"><div class="sz" style="direction:ltr;text-align:start;font-size:22px;font-weight:900">${esc(x.sizeText||sizeOf(x))}</div>${specChips(x)}</div>
+    ${priceTag(x)}
     <p style="color:var(--sub);margin:8px 0">${esc(desc(x))}</p>
     <table class="spec">
       ${x.warranty?`<tr><td>${t("warranty")}</td><td>${esc(x.warranty)}</td></tr>`:""}
@@ -3838,6 +3844,7 @@ function renderItem(type,id){
       ${imgs.length>1?`<div class="th">${imgs.map((u,i)=>`<button data-gi="${i}" class="${i===ITEM.img?"on":""}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join("")}</div>`:""}</div>
     <div class="pi">
       <div class="brd">${type==="tire"?brandLine(x):""}${esc(x.brand)}</div><h1>${esc(title)}</h1><div class="szr"><div class="bigsz">${esc(sz)}</div>${type==="tire"?specChips(x):""}</div>
+      ${type==="tire"?priceTag(x):""}
       <div class="rt">${x.reviews?`<b>${stars(x.rating)}</b> ${(+x.rating).toFixed(1)} · <a href="#rvs" data-goto="rvs">${x.reviews} ${t("reviews")}</a>`:`<a href="#rvs" data-goto="rvs">${t("rev_first")}</a>`}</div>
       ${x.warranty?`<span class="war" style="display:inline-block;margin-top:6px;font-size:12px;background:#FFF1E3;color:#8a4300;padding:4px 9px;border-radius:8px;font-weight:600">${esc(x.warranty)}</span>`:""}
       ${x.out?`<div><span class="oosbig">${t("oos")}</span><p style="color:var(--sub);margin-top:8px">${t("oos_p")}</p></div>`:""}
@@ -3900,9 +3907,9 @@ ar:{qs_ph:"اسم السيارة أو مقاس الإطار، مثلاً لان�
 en:{qs_ph:"Car name or tyre size, e.g. Land Cruiser or 265/65R17",qs_or:"or pick the size from the list:",qs_h:"Search by car name or tyre size",qs_size:"Tyres in size",qs_none:"No match. Type the car name in English or Arabic, or ask us on WhatsApp.",qs_cars:"Car",fit_tires:"Tyres in stock for this car",fit_nostock:"None of these sizes are in stock right now, but we can source them.",fit_year:"For a more exact answer, pick the car's year too and search again.",fit_all:"All tyres in this size",maps_open:"Shop on Google Maps"}};
 Object.keys(T4).forEach(l=>Object.assign(T[l],T4[l]));
 const T5={
-fa:{origin_l:"کشور سازنده",tw_l:"عمر آج (Treadwear)",tr_l:"چسبندگی ترمز روی خیس (Traction)",tp_l:"مقاومت در برابر گرما (Temperature)",fuel_l:"مصرف سوخت (برچسب GSO)",wet_l:"چسبندگی روی جاده خیس (برچسب GSO)",noise_l:"صدای بیرونی",label_l:"عکس برچسب لاستیک",label_s:"برچسب",src_l:"منبع مشخصات",utqg_h:"UTQG: عدد Treadwear بالاتر یعنی آج عمر بیشتری دارد. Traction از AA (بهترین) تا C و Temperature از A (بهترین) تا C است."},
-ar:{origin_l:"بلد الصنع",tw_l:"عمر المداس (Treadwear)",tr_l:"التماسك عند الفرملة على المبلل (Traction)",tp_l:"مقاومة الحرارة (Temperature)",fuel_l:"كفاءة الوقود (بطاقة GSO)",wet_l:"التماسك على السطح الرطب (بطاقة GSO)",noise_l:"الضجيج الخارجي",label_l:"صورة بطاقة الإطار",label_s:"البطاقة",src_l:"مصدر المواصفات",utqg_h:"UTQG: كلما زاد رقم Treadwear طال عمر المداس. Traction من AA (الأفضل) إلى C، وTemperature من A (الأفضل) إلى C."},
-en:{origin_l:"Made in",tw_l:"Treadwear",tr_l:"Traction (wet braking)",tp_l:"Temperature (heat resistance)",fuel_l:"Fuel efficiency (GSO label)",wet_l:"Wet grip (GSO label)",noise_l:"External noise",label_l:"Tyre label photo",label_s:"Label",src_l:"Spec source",utqg_h:"UTQG: a higher Treadwear number means longer tread life. Traction runs from AA (best) to C, Temperature from A (best) to C."}};
+fa:{omr_tyre:"ریال عمانی / هر حلقه",origin_l:"کشور سازنده",tw_l:"عمر آج (Treadwear)",tr_l:"چسبندگی ترمز روی خیس (Traction)",tp_l:"مقاومت در برابر گرما (Temperature)",fuel_l:"مصرف سوخت (برچسب GSO)",wet_l:"چسبندگی روی جاده خیس (برچسب GSO)",noise_l:"صدای بیرونی",label_l:"عکس برچسب لاستیک",label_s:"برچسب",src_l:"منبع مشخصات",utqg_h:"UTQG: عدد Treadwear بالاتر یعنی آج عمر بیشتری دارد. Traction از AA (بهترین) تا C و Temperature از A (بهترین) تا C است."},
+ar:{omr_tyre:"ر.ع. / للإطار",origin_l:"بلد الصنع",tw_l:"عمر المداس (Treadwear)",tr_l:"التماسك عند الفرملة على المبلل (Traction)",tp_l:"مقاومة الحرارة (Temperature)",fuel_l:"كفاءة الوقود (بطاقة GSO)",wet_l:"التماسك على السطح الرطب (بطاقة GSO)",noise_l:"الضجيج الخارجي",label_l:"صورة بطاقة الإطار",label_s:"البطاقة",src_l:"مصدر المواصفات",utqg_h:"UTQG: كلما زاد رقم Treadwear طال عمر المداس. Traction من AA (الأفضل) إلى C، وTemperature من A (الأفضل) إلى C."},
+en:{omr_tyre:"OMR / tyre",origin_l:"Made in",tw_l:"Treadwear",tr_l:"Traction (wet braking)",tp_l:"Temperature (heat resistance)",fuel_l:"Fuel efficiency (GSO label)",wet_l:"Wet grip (GSO label)",noise_l:"External noise",label_l:"Tyre label photo",label_s:"Label",src_l:"Spec source",utqg_h:"UTQG: a higher Treadwear number means longer tread life. Traction runs from AA (best) to C, Temperature from A (best) to C."}};
 Object.keys(T5).forEach(l=>Object.assign(T[l],T5[l]));
 
 /* router */
