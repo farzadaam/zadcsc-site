@@ -98,6 +98,7 @@ function openDlg(title,html,onSubmit){
   d.innerHTML=`<form method="dialog" id="dlgF"><h3 style="margin-bottom:12px">${title}</h3>${html}<div class="row" style="margin-top:14px"><button class="btn y" value="ok">ذخیره</button><button class="btn" value="cancel" formnovalidate>انصراف</button></div></form>`;
   d.showModal();
   const im=d.querySelector('[name=images]');if(im)addUploader(im);
+  const li=d.querySelector('[name=label_img]');if(li)addUploader(li,true);
   $("#dlgF").onsubmit=async e=>{if(e.submitter&&e.submitter.value==="cancel")return;e.preventDefault();try{await onSubmit(form(e.target));d.close()}catch(er){}};
 }
 
@@ -169,7 +170,7 @@ async function bookings(){const l=await api("/bookings");$("#main").innerHTML=`<
 async function orders(){const l=await api("/orders");$("#main").innerHTML=`<div class="panel"><h3>سفارش‌ها (${l.length})</h3>${l.length?ordersTable(l):`<p class="muted">سفارشی نیست.</p>`}</div>`;bindStatus()}
 
 /* ---------- tires & fitments ---------- */
-const TIRE_F=[["in_stock","موجودی","select",[["1","خودکار (بر اساس سال تولید)"],["2","موجود (حتی اگر قدیمی باشد)"],["0","اتمام موجودی"]]],["brand","برند"],["pattern","مدل آج"],["width","پهنا","number"],["profile","ارتفاع","number"],["rim","رینگ (مثلاً R21)"],["sizeText","عنوان کامل سایز (مثلاً 275/50R21 113V XL)"],["dotYear","سال تولید DOT"],["warranty","ضمانت"],["utqg","بار / تأییدیه"],["oeType","دسته","select",[["Passenger / SUV","سواری و شاسی‌بلند"],["Light truck / Van","وانت و ون"],["Off-road","آفرود"],["Truck & Bus","کامیون و اتوبوس"],["OTR / Industrial","صنعتی و معدنی"]]],["sku","کد کالا (SKU)"],["rating","امتیاز","number"],["reviews","تعداد نظر","number"],["vehicles","خودروهای مناسب (JSON، مثلاً [\"Lexus LX600\"])","textarea"],["images","عکس‌ها (با دکمه‌ی آپلود زیر اضافه کنید)","textarea"],["desc_fa","توضیح فارسی","textarea"],["desc_ar","توضیح عربی","textarea"],["desc_en","توضیح انگلیسی","textarea"]];
+const TIRE_F=[["in_stock","موجودی","select",[["1","خودکار (بر اساس سال تولید)"],["2","موجود (حتی اگر قدیمی باشد)"],["0","اتمام موجودی"]]],["brand","برند"],["pattern","مدل آج"],["width","پهنا","number"],["profile","ارتفاع","number"],["rim","رینگ (مثلاً R21)"],["sizeText","عنوان کامل سایز (مثلاً 275/50R21 113V XL)"],["dotYear","سال تولید DOT"],["origin","کشور سازنده","select",[["","—"],["CN","چین"],["TH","تایلند"],["JP","ژاپن"],["KR","کره جنوبی"],["ID","اندونزی"],["MY","مالزی"],["VN","ویتنام"],["TW","تایوان"],["IN","هند"],["PH","فیلیپین"],["TR","ترکیه"],["DE","آلمان"],["FR","فرانسه"],["IT","ایتالیا"],["ES","اسپانیا"],["PL","لهستان"],["HU","مجارستان"],["RS","صربستان"],["RO","رومانی"],["CZ","چک"],["SK","اسلواکی"],["US","آمریکا"],["MX","مکزیک"],["BR","برزیل"],["ZA","آفریقای جنوبی"],["SA","عربستان"],["AE","امارات"],["OM","عمان"],["IR","ایران"],["RU","روسیه"]]],["treadwear","UTQG: Treadwear (عدد، مثلاً 600)"],["traction","UTQG: Traction","select",[["","—"],["AA","AA"],["A","A"],["B","B"],["C","C"]]],["temperature","UTQG: Temperature","select",[["","—"],["A","A"],["B","B"],["C","C"]]],["lbl_fuel","برچسب GSO: مصرف سوخت","select",[["","—"],["A","A"],["B","B"],["C","C"],["D","D"],["E","E"],["F","F"]]],["lbl_wet","برچسب GSO: چسبندگی خیس","select",[["","—"],["A","A"],["B","B"],["C","C"],["D","D"],["E","E"],["F","F"]]],["lbl_noise","برچسب GSO: صدا (dB، مثلاً 73)","number"],["label_img","عکس برچسب لاستیک (با دکمه‌ی آپلود زیر)"],["spec_src","منبع مشخصات (لینک https)"],["warranty","ضمانت"],["utqg","بار / تأییدیه"],["oeType","دسته","select",[["Passenger / SUV","سواری و شاسی‌بلند"],["Light truck / Van","وانت و ون"],["Off-road","آفرود"],["Truck & Bus","کامیون و اتوبوس"],["OTR / Industrial","صنعتی و معدنی"]]],["sku","کد کالا (SKU)"],["rating","امتیاز","number"],["reviews","تعداد نظر","number"],["vehicles","خودروهای مناسب (JSON، مثلاً [\"Lexus LX600\"])","textarea"],["images","عکس‌ها (با دکمه‌ی آپلود زیر اضافه کنید)","textarea"],["desc_fa","توضیح فارسی","textarea"],["desc_ar","توضیح عربی","textarea"],["desc_en","توضیح انگلیسی","textarea"]];
 const FIT_F=[["make","برند"],["model","مدل"],["year_from","از سال","number"],["year_to","تا سال","number"],["engine","موتور"],["oil_grade","گرید روغن"],["oil_capacity_l","حجم روغن (لیتر)","number"],["tire_sizes","سایز تایرها (JSON، مثلاً [\"265/65R18\"])","textarea"],["notes","یادداشت"]];
 async function tires(){
   const [all,st]=await Promise.all([api("/tires"),api("/settings")]),tq=(window.__tq||"").toLowerCase();
@@ -197,13 +198,14 @@ async function fitments(){
 }
 
 /* ---------- image upload (resized in browser, stored on site) ---------- */
-function addUploader(ta){
+function addUploader(ta,single){
   const box=document.createElement("div");box.style.cssText="grid-column:1/-1;margin-top:-4px";
   box.innerHTML=`<div id="upPrev" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"></div><label class="btn s" style="cursor:pointer">📷 آپلود عکس<input type="file" accept="image/*" multiple hidden></label> <span class="muted" id="upSt"></span>`;
   ta.closest(".fld").after(box);
-  const list=()=>{try{const v=JSON.parse(ta.value||"[]");return Array.isArray(v)?v:[]}catch(e){return []}};
+  const list=()=>{if(single)return ta.value?[ta.value]:[];try{const v=JSON.parse(ta.value||"[]");return Array.isArray(v)?v:[]}catch(e){return []}};
+  const save=l=>{ta.value=single?(l[l.length-1]||""):JSON.stringify(l)};
   const draw=()=>{box.querySelector("#upPrev").innerHTML=list().map((u,i)=>`<div style="position:relative"><img src="${esc(u)}" style="width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #ddd"><button type="button" data-rm="${i}" style="position:absolute;top:-6px;left:-6px;border:0;border-radius:50%;width:22px;height:22px;background:#c00;color:#fff;cursor:pointer">×</button>${i===0?'<small style="position:absolute;bottom:2px;right:4px;background:#000;color:#fff;font-size:10px;padding:0 4px;border-radius:4px">اصلی</small>':""}</div>`).join("");
-    box.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const l=list();l.splice(+b.dataset.rm,1);ta.value=JSON.stringify(l);draw()})};
+    box.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const l=list();l.splice(+b.dataset.rm,1);save(l);draw()})};
   ta.addEventListener("input",draw);draw();
   box.querySelector("input").onchange=async e=>{
     const st=box.querySelector("#upSt");
@@ -216,7 +218,7 @@ function addUploader(ta){
         let q=.85,blob;do{blob=await new Promise(r=>c.toBlob(r,"image/jpeg",q));q-=.1}while(blob.size>1400000&&q>.3);
         const r=await fetch("/api/admin/upload",{method:"POST",credentials:"same-origin",headers:{"content-type":"image/jpeg"},body:blob});
         const j=await r.json();if(!r.ok)throw new Error(j.error);
-        const l=list();l.push(j.url);ta.value=JSON.stringify(l);draw();st.textContent="آپلود شد ✓";
+        const l=list();l.push(j.url);save(l);draw();st.textContent="آپلود شد ✓";
       }catch(er){st.textContent="خطا در آپلود: "+(er.message||"")}
     }
     e.target.value="";
