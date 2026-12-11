@@ -145,6 +145,7 @@ function showCar(car,fits){
   wsFill(car);
   const sc=$("#saveCar");if(sc)sc.onclick=async()=>{await call("/api/me/vehicles",{method:"POST",body:{vin:car.vin,make:car.make,model:car.model,year:car.year}}).catch(()=>{});sc.textContent=t("saved");sc.disabled=true};
   $("#carRes").querySelectorAll("[data-size]").forEach(b=>b.addEventListener("click",()=>{location.hash="#/tires"},{once:false}));
+  if(window.afterShowCar)window.afterShowCar(car,fits);
 }
 
 async function wsFill(car){

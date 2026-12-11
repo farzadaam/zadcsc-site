@@ -1,8 +1,9 @@
 // repo: github.com/farzadaam/zadcsc-site (deployed by GitHub Actions)
 // Zad CSC — API worker (Cloudflare Workers + D1)
-// Static pages (public/) are served by Workers Assets; this script answers /api/*.
+// Static pages (public/) are served by Workers Assets; this script answers /api/* and the home page (language, see lang.js).
 
 import { GCC_MODELS, MAKES } from "./vehicles.js";
+import { homePage } from "./lang.js";
 
 const SESSION_DAYS = 30;
 const PBKDF2_ITER = 25000;
@@ -630,6 +631,10 @@ export default {
       }
       try { return await api(req, env, url); }
       catch (e) { return json({ error: "server_error" }, 500); }
+    }
+    if ((url.pathname === "/" || url.pathname === "/index.html") && (req.method === "GET" || req.method === "HEAD")) {
+      try { return await homePage(req, env, url); }
+      catch (e) { return env.ASSETS.fetch(req); }
     }
     return env.ASSETS.fetch(req);
   }
