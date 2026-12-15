@@ -3886,7 +3886,7 @@ function filtered(){
   const q=$("#fq").value.trim().toLowerCase(),w=$("#fw").value,p=$("#fp").value,r=$("#fr").value,b=$("#fb").value,v=$("#fv").value,c=$("#fc").value;
   const qn=/^[\d\s\/.rR-]+$/.test(q)?q.replace(/\D/g,""):"";
   return TIRES.filter(x=>(!w||x.width==w)&&(!p||x.profile==p)&&(!r||x.rim==r)&&(!b||x.brand==b)&&(!c||x.oeType==c)&&(!v||x.vehicles.includes(v))&&
-    (!q||[x.brand,x.pattern,x.sizeText,sizeOf(x),x.sku,...x.vehicles].join(" ").toLowerCase().includes(q)||(qn.length>=5&&String(x.sizeText||"").replace(/\D/g,"").includes(qn)))).sort((a,b)=>a.out-b.out);
+    (!q||[x.brand,x.pattern,x.sizeText,sizeOf(x),x.sku,...x.vehicles].join(" ").toLowerCase().includes(q)||(qn.length>=5&&String(x.sizeText||"").replace(/\D/g,"").includes(qn)))).sort((a,b)=>a.out-b.out||((+b.price>0)-(+a.price>0)));
 }
 function renderTires(keep){
   if(keep!==true)SHOWN=48;
