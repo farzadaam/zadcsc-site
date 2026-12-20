@@ -4170,7 +4170,7 @@ function renderItem(type,id){
       ${imgs.length>1?`<div class="th">${imgs.map((u,i)=>`<button data-gi="${i}" class="${i===ITEM.img?"on":""}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join("")}</div>`:""}</div>
     <div class="pi">
       <div class="brd">${type==="tire"?brandLine(x):""}${esc(x.brand)}</div><h1>${esc(title)}</h1><div class="szr"><div class="bigsz">${esc(sz)}</div>${type==="tire"?specChips(x):""}</div>
-      ${type==="tire"?priceTag(x):""}
+      ${type==="tire"?priceTag(x)+offerTag(x):""}
       <div class="rt">${x.reviews?`<b>${stars(x.rating)}</b> ${(+x.rating).toFixed(1)} · <a href="#rvs" data-goto="rvs">${x.reviews} ${t("reviews")}</a>`:`<a href="#rvs" data-goto="rvs">${t("rev_first")}</a>`}</div>
       ${x.warranty?`<span class="war" style="display:inline-block;margin-top:6px;font-size:12px;background:#FFF1E3;color:#8a4300;padding:4px 9px;border-radius:8px;font-weight:600">${esc(x.warranty)}</span>`:""}
       ${x.out?`<div><span class="oosbig">${t("oos")}</span><p style="color:var(--sub);margin-top:8px">${t("oos_p")}</p></div>`:""}
