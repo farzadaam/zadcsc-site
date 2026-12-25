@@ -30,8 +30,9 @@
 "makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Tire sales and fitting"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Oil change"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Wheel alignment and balancing"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Vazirmatn:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <style>
+/* Home redesign: Unslop direction + Hallmark floor (Dec 2026). Tokens in :root; tyre sizes in Barlow Condensed as the signature. */
 :root{
   --y:#FF8000; --y2:#FF9A33; --ink:#0E0E0E; --ink2:#1A1A1A; --ink3:#262626;
   --line:#2E2E2E; --mut:#A3A3A3; --bg:#F6F5F1; --card:#FFFFFF; --txt:#151515; --sub:#5C5C5C;
@@ -160,6 +161,7 @@ a.spc{cursor:pointer}
 .prc{direction:ltr;text-align:start;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .prc b{font-size:20px;font-weight:900;color:var(--ink)}
 .prc span{font-size:12px;color:var(--sub);font-weight:600}
+.ic-s{width:14px;height:14px;vertical-align:-2px;display:inline-block}
 .ofr{align-self:flex-start;font-size:13px;font-weight:800;background:#FF8000;color:#fff;padding:5px 10px;border-radius:8px;margin:4px 0}
 .blogo{height:18px;max-width:72px;object-fit:contain;vertical-align:middle;margin-inline-end:6px}
 .lblimg{display:block;max-width:150px;border-radius:10px;border:1px solid #e5e2d8;margin-top:8px}
@@ -411,6 +413,167 @@ table.lst th{color:var(--sub);font-weight:600;font-size:12px}
 .stpick button.on{color:var(--y)}
 .crumb{font-size:14px;color:var(--sub);margin-bottom:14px}
 .crumb a{color:var(--sub)}
+
+/* ===== home, redesign Dec 2026 (unslop + hallmark pass) =====
+   direction: a tyre shop in Salalah's industrial area. sturdy, direct, workshop-warm.
+   world: black rubber, the orange of the brand, sidewall lettering.
+   signature: tyre sizes set like moulded sidewall type (--f-size). */
+:root{
+  --f-size:"Barlow Condensed","Vazirmatn",system-ui,sans-serif;
+  --y-ink:#A64B00;           /* brand orange darkened for text on light paper (5.3:1) */
+  --paper:#F6F5F1; --paper2:#EFECE4;
+  --hair-l:rgba(21,21,21,.09); --hair-d:rgba(255,255,255,.09);
+  --t2-d:#B5B2AA; --t3-d:#8C897F;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --on-d:#F7F5F0; --hair-d2:rgba(255,255,255,.22); --hair-d3:rgba(255,255,255,.5); --wash-d:rgba(255,255,255,.08);
+  --wa-h:#1a9c4b; --lift:rgba(0,0,0,.06); --scrim:rgba(14,14,14,.82);
+}
+html,body{overflow-x:clip}
+:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* header: quieter active link */
+nav.main a.on{background:transparent;color:var(--on-d);box-shadow:inset 0 -2px 0 var(--y);border-radius:0}
+@media (max-width:1120px){nav.main a.on{box-shadow:none;color:var(--y)}}
+.fab.ig{background:var(--ink2);border:1px solid var(--hair-d)}
+
+/* hero */
+.hx{background:var(--ink);color:var(--on-d);border-bottom:1px solid var(--hair-d)}
+.hx-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:64px;align-items:center;padding-top:72px;padding-bottom:72px}
+.hx-h{font-size:clamp(30px,4.2vw,52px);line-height:1.3;font-weight:700;letter-spacing:0;max-width:15ch;overflow-wrap:break-word;min-width:0}
+[lang=en] .hx-h{line-height:1.1;letter-spacing:-.02em}
+.hx-p{color:var(--t2-d);font-size:18px;line-height:1.75;max-width:36rem;margin-top:16px}
+.hx-act{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hx-act .btn{height:48px;padding:0 24px;font-weight:600}
+.btn.q{background:transparent;color:var(--on-d);box-shadow:inset 0 0 0 1px var(--hair-d2)}
+.btn.q:hover{box-shadow:inset 0 0 0 1px var(--hair-d3)}
+.btn.q2{background:var(--card);color:var(--txt);box-shadow:inset 0 0 0 1px var(--hair-l)}
+.btn{transition:transform .15s var(--ease),background-color .15s var(--ease),box-shadow .15s var(--ease)}
+.btn.wa:hover{background:var(--wa-h)}
+.hx-facts{list-style:none;margin-top:40px;display:grid;gap:12px;border-top:1px solid var(--hair-d);padding-top:24px;max-width:36rem}
+.hx-facts li{display:flex;align-items:center;gap:12px;color:var(--t2-d);font-size:15px}
+.hx-facts svg,.hq svg,.ustabs button svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hx-facts svg{color:var(--y)}
+
+/* search panel: the one bright moment */
+.hx .finder{background:var(--ink2);border:1px solid var(--hair-d);border-radius:20px;padding:24px}
+.us-h{font-size:18px;font-weight:600;margin-bottom:4px}
+.hx .ustabs{display:flex;gap:4px;background:var(--ink);border:1px solid var(--hair-d);border-radius:12px;padding:4px;margin:12px 0 20px}
+.hx .ustabs button{flex:1;flex-direction:row;justify-content:center;gap:8px;padding:8px;border-radius:8px;color:var(--t2-d);font-weight:500;font-size:14px;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.hx .ustabs button:hover{color:var(--on-d)}
+.hx .ustabs button.on{background:var(--ink3);color:var(--on-d);box-shadow:inset 0 1px 0 var(--wash-d),inset 0 -2px 0 var(--y)}
+.hx .qsin{border:1px solid transparent;border-radius:10px;height:48px;padding:0 16px}
+.hx .qsin:focus{box-shadow:0 0 0 2px var(--y)}
+.hx .finder p.qsor{margin:16px 0 8px;font-size:13px;color:var(--t3-d)}
+.hx .sizerow label,.hx .usrow label,.hx .uslbl{font-size:12px;color:var(--t3-d)}
+.hx select.s{background:var(--ink3);border:1px solid var(--hair-d);border-radius:10px;height:44px;padding:0 12px;font-family:var(--f-size);font-size:19px;font-weight:600}
+.hx .finder input.s{border-radius:10px;border-color:var(--hair-d)}
+.sizehint{font-family:var(--f-size);font-weight:600;font-size:44px;line-height:1;letter-spacing:.02em;margin:20px 0;color:var(--on-d);font-variant-numeric:tabular-nums}
+.hx .finder .btn{height:48px;font-weight:600}
+.hx .uslink{color:var(--t2-d);font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--hair-d2)}
+.hx .uslink:hover{color:var(--on-d)}
+.hx .uspanel>p{color:var(--t2-d);font-size:14px;margin-bottom:12px}
+
+/* quick links */
+.hq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:-1px;border:1px solid var(--hair-l);border-top:0;border-radius:0 0 16px 16px;background:var(--card)}
+.hq a{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:20px 24px;transition:background-color .15s var(--ease)}
+.hq a+a{border-inline-start:1px solid var(--hair-l)}
+.hq a:hover{background:var(--paper)}
+.hq svg{grid-row:1/3;width:20px;height:20px;color:var(--y-ink)}
+.hq b{font-weight:600;font-size:16px}
+.hq span{font-size:13px;color:var(--sub);line-height:1.5}
+
+/* sections */
+.hs{padding:64px 0 0}
+.hs-hd{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:24px}
+.hs-hd h2,.svc-copy h2,.visit-copy h2{font-size:clamp(22px,2.6vw,30px);font-weight:700;line-height:1.35}
+.hs-hd .more{font-weight:500;font-size:15px;color:var(--y-ink);text-decoration:underline;text-underline-offset:4px;border:0;white-space:nowrap}
+#p-home .pc{transition:box-shadow .15s var(--ease);border-color:var(--hair-l)}
+#p-home .pc:hover{box-shadow:0 8px 24px var(--lift)}
+#p-home .pc .br{letter-spacing:0;text-transform:none;font-weight:500}
+#p-home .pc .sz,.pi .bigsz{font-family:var(--f-size);font-weight:600;font-size:22px;letter-spacing:.02em}
+#p-home .pc h3{font-weight:600}
+#p-home .prc b{font-family:var(--f-size);font-weight:600;font-size:26px;letter-spacing:.01em}
+#p-home .badge{background:var(--scrim);color:var(--on-d);font-weight:500}
+
+/* workshop services */
+.hs-svc{padding-top:80px}
+.svc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start;background:var(--ink);color:var(--on-d);border-radius:20px;padding:48px}
+.svc-copy p{color:var(--t2-d);margin:12px 0 24px;max-width:30ch}
+.svc-copy .btn{height:48px;padding:0 24px;font-weight:600}
+.svc-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.svc-list li{padding:16px 0;border-bottom:1px solid var(--hair-d);font-size:16px;display:flex;align-items:center;gap:12px}
+.svc-list li:before{content:"";width:6px;height:6px;border-radius:2px;background:var(--y);flex:none}
+
+/* brands: a quiet logo wall */
+#p-home .brands{grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border:1px solid var(--hair-l);border-radius:16px;overflow:hidden;background:var(--card)}
+#p-home .bt{border:0;border-radius:0;box-shadow:inset -1px -1px 0 var(--hair-l);padding:20px 12px;transition:background-color .15s var(--ease)}
+#p-home .bt:hover{transform:none;box-shadow:inset -1px -1px 0 var(--hair-l);background:var(--paper)}
+#p-home .bt.stock{background:var(--card)}
+#p-home .bt .st{background:transparent;color:var(--y-ink);padding:0;font-size:12px;font-weight:500}
+#p-home .bt b{font-weight:600;letter-spacing:0}
+
+/* facts band */
+#p-home .why{background:transparent;color:var(--txt);border-radius:0;padding:0;border-top:1px solid var(--hair-l);border-bottom:1px solid var(--hair-l);gap:0}
+#p-home .why .it{padding:28px 24px}
+#p-home .why .it+.it{border-inline-start:1px solid var(--hair-l)}
+#p-home .why dt{font-family:var(--f-size);font-size:30px;font-weight:600;line-height:1.2;color:var(--txt)}
+#p-home .why dd{color:var(--sub);font-size:14px;margin-top:8px}
+
+/* news */
+#p-home .ac{transition:box-shadow .15s var(--ease);border-color:var(--hair-l)}
+#p-home .ac:hover{transform:none;box-shadow:0 8px 24px var(--lift)}
+#p-home .ac .kind{background:transparent;color:var(--y-ink);padding:0;font-weight:600}
+#p-home .ac h3{font-weight:600}
+
+/* visit */
+.visit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding-bottom:16px}
+.visit-copy p{color:var(--sub);margin-top:8px}
+.visit-act{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.visit-act .btn{height:48px;padding:0 24px;font-weight:600}
+.visit-tel{display:inline-block;margin-top:20px;font-family:var(--f-size);font-size:24px;font-weight:600;color:var(--txt)}
+#p-home .map{border-color:var(--hair-l)}
+
+@media (max-width:1020px){
+  .hx-in{grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:40px}
+  #p-home .brands{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .hx-in{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:28px;padding-bottom:32px}
+  .hx .wrap>div:not(.finder){display:block}
+  .hx-h{font-size:28px;max-width:none}
+  .hx-p{font-size:15px;margin-top:8px}
+  .hx-act{order:3;margin-top:0;display:grid;grid-template-columns:1.4fr 1fr}
+  .hx-act .btn{justify-content:center;padding:0 12px;white-space:nowrap;font-size:15px}
+  .hx-facts{display:none}
+  .hx-copy{display:contents}
+  .hx-copy>.hx-h{order:1}.hx-copy>.hx-p{order:1}
+  .hx .finder{order:2;padding:20px}
+  .hx .finder{margin-top:0}
+  .sizehint{font-size:36px;margin:16px 0}
+  .hq{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:0 0 16px 16px}
+  .hq a{padding:16px}
+  .hq a:nth-child(3){border-inline-start:0}
+  .hq a:nth-child(n+3){border-top:1px solid var(--hair-l)}
+  .hq span{display:none}
+  .hq svg{grid-row:auto}
+  .hs{padding-top:48px}
+  .hrow{display:grid;grid-auto-flow:column;grid-auto-columns:78%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}
+  .hrow::-webkit-scrollbar{display:none}
+  .hrow>*{scroll-snap-align:start}
+  .svc{grid-template-columns:minmax(0,1fr);gap:24px;padding:28px 20px;border-radius:16px}
+  .svc-list{column-gap:16px}
+  .svc-list li{font-size:15px;padding:12px 0}
+  #p-home .brands{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #p-home .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #p-home .why .it{padding:20px 16px}
+  #p-home .why .it:nth-child(3){border-inline-start:0}
+  #p-home .why .it:nth-child(n+3){border-top:1px solid var(--hair-l)}
+  .visit{grid-template-columns:minmax(0,1fr);gap:24px}
+}
+
+
+.hx-h,#p-home h2{text-wrap:balance}
 </style>
 </head>
 <body>
@@ -447,32 +610,35 @@ table.lst th{color:var(--sub);font-weight:600;font-size:12px}
 <main>
 <!-- HOME -->
 <div class="page" id="p-home">
-  <div class="hero">
-    <div class="wrap">
-      <div>
-        <span class="tag">● <span data-t="hero_tag"></span></span>
-        <h1 data-t="hero_h" data-html></h1>
-        <p class="lead" data-t="hero_p"></p>
-        <div class="btns">
-          <a href="#/tires" class="btn y" data-t="hero_cta1"></a>
-          <a href="#/car" class="btn o"><span data-t="hero_cta3"></span></a>
-          <a href="#/booking" class="btn o"><span data-t="hero_cta4"></span></a>
+  <section class="hx">
+    <div class="wrap hx-in">
+      <div class="hx-copy">
+        <h1 class="hx-h" data-t="hx_h"></h1>
+        <p class="hx-p" data-t="hx_p"></p>
+        <div class="hx-act">
+          <a class="btn wa waLink" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span data-t="hero_cta2"></span></a>
+          <a href="#/booking" class="btn q"><span data-t="hero_cta4"></span></a>
         </div>
+        <ul class="hx-facts">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-t="hx_f1"></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg><span data-t="hx_f2"></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-t="addr"></span></li>
+        </ul>
       </div>
       <div class="finder" id="usearch">
-        <h3 data-t="us_h"></h3>
-        <div class="ustabs" id="ustabs">
-          <button data-k="tire" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg><span data-t="c_tire"></span></button>
-          <button data-k="oil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><span data-t="c_oil"></span></button>
-          <button data-k="bat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M7 7V4h3v3M14 7V4h3v3M7 13h4M15 11v4M13 13h4"/></svg><span data-t="c_bat"></span></button>
+        <h2 class="us-h" data-t="us_h"></h2>
+        <div class="ustabs" id="ustabs" role="tablist">
+          <button data-k="tire" class="on" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg><span data-t="c_tire"></span></button>
+          <button data-k="oil" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><span data-t="c_oil"></span></button>
+          <button data-k="bat" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M7 7V4h3v3M14 7V4h3v3M7 13h4M15 11v4M13 13h4"/></svg><span data-t="c_bat"></span></button>
         </div>
         <div class="uspanel on" data-k="tire">
           <div class="qs"><input class="qsin" id="qsHome" data-ph="qs_ph" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" inputmode="search"><div class="qsl"></div></div>
           <p class="qsor" data-t="qs_or"></p>
           <div class="sizerow">
-            <div><label data-t="width"></label><select class="s" id="hw"></select></div>
-            <div><label data-t="profile"></label><select class="s" id="hp"></select></div>
-            <div><label data-t="rim"></label><select class="s" id="hr"></select></div>
+            <div><label for="hw" data-t="width"></label><select class="s" id="hw"></select></div>
+            <div><label for="hp" data-t="profile"></label><select class="s" id="hp"></select></div>
+            <div><label for="hr" data-t="rim"></label><select class="s" id="hr"></select></div>
           </div>
           <div class="sizehint" id="hsz">— / — R—</div>
           <button class="btn y" id="hgo" data-t="finder_btn"></button>
@@ -481,17 +647,17 @@ table.lst th{color:var(--sub);font-weight:600;font-size:12px}
         <div class="uspanel" data-k="oil">
           <p data-t="us_oil_p"></p>
           <div class="usrow">
-            <div><label data-t="us_type"></label><select class="s" id="uoT"></select></div>
-            <div><label data-t="us_visc"></label><select class="s" id="uoG"></select></div>
+            <div><label for="uoT" data-t="us_type"></label><select class="s" id="uoT"></select></div>
+            <div><label for="uoG" data-t="us_visc"></label><select class="s" id="uoG"></select></div>
           </div>
-          <label class="uslbl" data-t="us_brand"></label><select class="s" id="uoB" style="margin-bottom:14px"></select>
+          <label class="uslbl" for="uoB" data-t="us_brand"></label><select class="s" id="uoB" style="margin-bottom:16px"></select>
           <button class="btn y" id="uoGo" data-t="us_oil_btn"></button>
         </div>
         <div class="uspanel" data-k="bat">
           <p data-t="us_bat_p"></p>
           <div class="usrow">
-            <div><label data-t="us_cap"></label><select class="s" id="ubA"></select></div>
-            <div><label data-t="us_btype"></label><select class="s" id="ubT"></select></div>
+            <div><label for="ubA" data-t="us_cap"></label><select class="s" id="ubA"></select></div>
+            <div><label for="ubT" data-t="us_btype"></label><select class="s" id="ubT"></select></div>
           </div>
           <input class="s" id="ubC" data-ph="us_car_ph">
           <a class="btn y" id="ubGo" target="_blank" rel="noopener" href="#" data-t="us_bat_btn"></a>
@@ -499,62 +665,79 @@ table.lst th{color:var(--sub);font-weight:600;font-size:12px}
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <section class="blk" style="padding-bottom:0">
+  <nav class="hq wrap" aria-label="shop">
+    <a href="#/tires"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg><b data-t="c1"></b><span data-t="c1p"></span></a>
+    <a href="#/oils"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><b data-t="c2"></b><span data-t="c2p"></span></a>
+    <a href="#/batteries"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M7 7V4h3v3M14 7V4h3v3M7 13h4M15 11v4M13 13h4"/></svg><b data-t="c_bat"></b><span data-t="hx_batp"></span></a>
+    <a href="#/services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><b data-t="nav_services"></b><span data-t="c3p"></span></a>
+  </nav>
+
+  <section class="hs">
     <div class="wrap">
-      <div class="sh"><div><h2 data-t="news_h"></h2><p data-t="news_p"></p></div><a href="#/news" class="more" data-t="see_all"></a></div>
-      <div class="arts" id="homeArts"></div>
+      <div class="hs-hd"><h2 data-t="hx_feat"></h2><a href="#/tires" class="more" data-t="see_all"></a></div>
+      <div class="grid hrow" id="featGrid"></div>
     </div>
   </section>
-  <section class="blk">
-    <div class="wrap">
-      <div class="sh"><div><h2 data-t="cats_h"></h2><p data-t="cats_p"></p></div></div>
-      <div class="cats">
-        <a href="#/tires" class="cat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg></div><h3 data-t="c1"></h3><p data-t="c1p"></p></a>
-        <a href="#/oils" class="cat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div><h3 data-t="c2"></h3><p data-t="c2p"></p></a>
-        <a href="#/services" class="cat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l4-8 4 5 3-3 7 6"/><path d="M3 21h18"/></svg></div><h3 data-t="c3"></h3><p data-t="c3p"></p></a>
-        <a href="#/news" class="cat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3 data-t="c4"></h3><p data-t="c4p"></p></a>
+
+  <section class="hs hs-svc">
+    <div class="wrap svc">
+      <div class="svc-copy">
+        <h2 data-t="hx_svc"></h2>
+        <p data-t="hx_svcp"></p>
+        <a href="#/booking" class="btn y" data-t="hero_cta4"></a>
       </div>
+      <ul class="svc-list">
+        <li data-t="sv1"></li><li data-t="sv2"></li><li data-t="sv3"></li><li data-t="sv4"></li>
+        <li data-t="sv5"></li><li data-t="sv6"></li><li data-t="sv7"></li><li data-t="sv8"></li>
+      </ul>
     </div>
   </section>
 
-  <section class="blk" style="padding-top:0">
+  <section class="hs" style="display:none" id="igSec">
     <div class="wrap">
-      <div class="sh"><div><h2 data-t="feat_h"></h2><p data-t="feat_p"></p></div><a href="#/tires" class="more" data-t="see_all"></a></div>
-      <div class="grid" id="featGrid"></div>
-    </div>
-  </section>
-
-  <section class="blk" style="padding-top:0;display:none" id="igSec">
-    <div class="wrap">
-      <div class="sh"><div><h2 id="igH"></h2><p style="direction:ltr;display:inline-block">@zad_tires</p></div><a href="https://instagram.com/zad_tires" target="_blank" rel="noopener" class="more" id="igF"></a></div>
+      <div class="hs-hd"><div><h2 id="igH"></h2><p style="direction:ltr;display:inline-block">@zad_tires</p></div><a href="https://instagram.com/zad_tires" target="_blank" rel="noopener" class="more" id="igF"></a></div>
       <div class="igrid" id="igGrid"></div>
     </div>
   </section>
 
-  <section class="blk" style="padding-top:0">
+  <section class="hs">
     <div class="wrap">
-      <div class="sh"><div><h2 data-t="tb_h"></h2><p data-t="tb_p"></p></div><a href="#/brands" class="more" data-t="see_all"></a></div>
+      <div class="hs-hd"><h2 data-t="tb_h"></h2><a href="#/brands" class="more" data-t="see_all"></a></div>
       <div class="brands" id="homeBrands"></div>
     </div>
   </section>
 
-  <section class="blk" style="padding-top:0">
+  <section class="hs">
     <div class="wrap">
-      <div class="why">
-        <div class="it"><b data-t="w1"></b><span data-t="w1p"></span></div>
-        <div class="it"><b data-t="w2"></b><span data-t="w2p"></span></div>
-        <div class="it"><b data-t="w3"></b><span data-t="w3p"></span></div>
-        <div class="it"><b data-t="w4"></b><span data-t="w4p"></span></div>
-      </div>
+      <dl class="why">
+        <div class="it"><dt data-t="w1"></dt><dd data-t="w1p"></dd></div>
+        <div class="it"><dt data-t="w2"></dt><dd data-t="w2p"></dd></div>
+        <div class="it"><dt data-t="w3"></dt><dd data-t="w3p"></dd></div>
+        <div class="it"><dt data-t="w4"></dt><dd data-t="w4p"></dd></div>
+      </dl>
     </div>
   </section>
 
-
-  <section class="blk" style="padding-top:0">
+  <section class="hs">
     <div class="wrap">
-      <div class="sh"><div><h2 data-t="visit_h"></h2><p data-t="addr"></p></div><a href="https://www.google.com/maps/dir/?api=1&amp;destination=17.082458%2C54.1914133&amp;destination_place_id=ChIJG5WAJODn0z0R6MNkwa-qSXg" target="_blank" rel="noopener" class="more" data-t="directions"></a></div>
+      <div class="hs-hd"><h2 data-t="news_h"></h2><a href="#/news" class="more" data-t="see_all"></a></div>
+      <div class="arts hrow" id="homeArts"></div>
+    </div>
+  </section>
+
+  <section class="hs">
+    <div class="wrap visit">
+      <div class="visit-copy">
+        <h2 data-t="visit_h"></h2>
+        <p data-t="addr"></p>
+        <div class="visit-act">
+          <a class="btn y" href="https://www.google.com/maps/dir/?api=1&amp;destination=17.082458%2C54.1914133&amp;destination_place_id=ChIJG5WAJODn0z0R6MNkwa-qSXg" target="_blank" rel="noopener" data-t="directions"></a>
+          <a class="btn q2" href="https://maps.app.goo.gl/rAVxtum4hyQSAJ4B7" target="_blank" rel="noopener" data-t="maps_open"></a>
+        </div>
+        <a class="visit-tel" href="tel:+96896569646"><bdi dir="ltr">+968 9656 9646</bdi></a>
+      </div>
       <div class="map"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=17.082458,54.1914133&z=16&hl=en&output=embed" title="Zad CSC map"></iframe></div>
     </div>
   </section>
@@ -4006,11 +4189,11 @@ function specChips(x){
   if(hasUtqg(x))c.push(`<span class="spc" title="UTQG — Treadwear · Traction · Temperature">UTQG ${[x.treadwear,x.traction,x.temperature].map(v=>esc(v||"–")).join(" ")}</span>`);
   if(x.lbl_fuel||x.lbl_wet||x.lbl_noise)c.push(gsoBadge(x));
   if(x.origin)c.push(`<span class="spc" title="${esc(t("origin_l"))}">${esc(country(x.origin))}</span>`);
-  if(x.label_img&&okUrl(x.label_img))c.push(`<a class="spc" target="_blank" rel="noopener" href="${esc(x.label_img)}" title="${esc(t("label_l"))}">🏷 ${esc(t("label_s"))}</a>`);
+  if(x.label_img&&okUrl(x.label_img))c.push(`<a class="spc" target="_blank" rel="noopener" href="${esc(x.label_img)}" title="${esc(t("label_l"))}"><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg> ${esc(t("label_s"))}</a>`);
   return c.length?`<div class="spcs">${c.join("")}</div>`:"";
 }
 const priceTag=x=>(+x.price>0)?`<div class="prc"><b>${(+x.price).toFixed(3)}</b><span>${esc(t("omr_tyre"))}</span></div>`:"";
-const offerTag=x=>x.offer==="3+1"?`<div class="ofr">🎁 ${esc(t("offer_3p1"))}</div>`:"";
+const offerTag=x=>x.offer==="3+1"?`<div class="ofr"><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg> ${esc(t("offer_3p1"))}</div>`:"";
 function specRows(x){
   return [
     [t("origin_l"),x.origin?country(x.origin):""],
@@ -4080,6 +4263,7 @@ function renderServices(){
 }
 function renderAll(){
   const feat=[...TIRES.filter(x=>!x.out&&x.oeType==="Passenger / SUV"&&+x.dotYear>=2026),...TIRES.filter(x=>!x.out)].filter((x,i,a)=>a.indexOf(x)===i);
+  feat.sort((a,b)=>((+b.price>0)-(+a.price>0)));
   $("#featGrid").innerHTML=feat.slice(0,8).map(card).join("")||`<div class="empty">${t("none")}</div>`;
   renderTires(); renderNews(); renderServices(); renderCart(); renderBrands(); renderOils(); renderAllSizes();
   const m=location.hash.match(/^#\/article\/(.+)$/); if(m)renderPost(m[1]);
@@ -4237,6 +4421,11 @@ fa:{omr_tyre:"ریال عمانی / هر حلقه",offer_3p1:"۳ حلقه بخر
 ar:{omr_tyre:"ر.ع. / للإطار",offer_3p1:"اشترِ 3 إطارات واحصل على الرابع مجاناً",origin_l:"بلد الصنع",tw_l:"عمر المداس (Treadwear)",tr_l:"التماسك عند الفرملة على المبلل (Traction)",tp_l:"مقاومة الحرارة (Temperature)",fuel_l:"كفاءة الوقود (بطاقة GSO)",wet_l:"التماسك على السطح الرطب (بطاقة GSO)",noise_l:"الضجيج الخارجي",label_l:"صورة بطاقة الإطار",label_s:"البطاقة",src_l:"مصدر المواصفات",utqg_h:"UTQG: كلما زاد رقم Treadwear طال عمر المداس. Traction من AA (الأفضل) إلى C، وTemperature من A (الأفضل) إلى C."},
 en:{omr_tyre:"OMR / tyre",offer_3p1:"Buy 3 tyres, get the 4th free",origin_l:"Made in",tw_l:"Treadwear",tr_l:"Traction (wet braking)",tp_l:"Temperature (heat resistance)",fuel_l:"Fuel efficiency (GSO label)",wet_l:"Wet grip (GSO label)",noise_l:"External noise",label_l:"Tyre label photo",label_s:"Label",src_l:"Spec source",utqg_h:"UTQG: a higher Treadwear number means longer tread life. Traction runs from AA (best) to C, Temperature from A (best) to C."}};
 Object.keys(T5).forEach(l=>Object.assign(T[l],T5[l]));
+const T6={
+ar:{hx_h:"تواير أصلية في صلالة بضمان الوكيل",hx_p:"ابحث باسم سيارتك أو مقاس الإطار، وركّبه عندنا في صناعية صحلنوت.",hx_f1:"ضمان من سنة إلى 5 سنوات حسب الماركة",hx_f2:"تركيب وترصيص وميزان في الموقع",hx_batp:"فحص وتركيب في المحل",hx_feat:"تواير متوفرة الآن",hx_svc:"في الورشة",hx_svcp:"صيانة سيارتك في مكان واحد، في صناعية صحلنوت.",sv1:"تبديل الزيت",sv2:"تواير وتركيب",sv3:"ميزان وترصيص",sv4:"بطاريات",sv5:"كهرباء السيارات",sv6:"مكيف السيارة",sv7:"نظام التعليق",sv8:"الفرامل وخرط الديسكات",us_bycar:"أو دوّر الإطار حسب موديل سيارتك",us_bat_more:"دليل اختيار البطارية"},
+fa:{hx_h:"تایر اصل در صلاله، با ضمانت نمایندگی",hx_p:"با اسم ماشین یا سایز تایر بگردید و همین‌جا در صنعیه صحلنوت نصبش کنید.",hx_f1:"ضمانت ۱ تا ۵ سال، بسته به برند",hx_f2:"نصب، بالانس و تنظیم فرمان در محل",hx_batp:"تست و نصب در محل",hx_feat:"تایرهای موجود",hx_svc:"در کارگاه",hx_svcp:"سرویس ماشین‌تان در یک جا، در صنعیه صحلنوت.",sv1:"تعویض روغن",sv2:"تایر و نصب",sv3:"تنظیم فرمان و بالانس",sv4:"باتری",sv5:"برق خودرو",sv6:"کولر خودرو",sv7:"جلوبندی و سیستم تعلیق",sv8:"ترمز و تراش دیسک",us_bycar:"یا لاستیک را با مدل خودرو پیدا کنید",us_bat_more:"راهنمای انتخاب باتری"},
+en:{hx_h:"Genuine tyres in Salalah, with dealer warranty",hx_p:"Search by car or tyre size, then have it fitted at our shop in Sahalnoot.",hx_f1:"1 to 5 years warranty, by brand",hx_f2:"Fitting, balancing and alignment on site",hx_batp:"Tested and fitted on site",hx_feat:"Tyres in stock",hx_svc:"In the workshop",hx_svcp:"Your car's service in one place, in Sahalnoot.",sv1:"Oil change",sv2:"Tyres and fitting",sv3:"Alignment and balancing",sv4:"Batteries",sv5:"Auto electrics",sv6:"Car AC",sv7:"Suspension",sv8:"Brakes and disc machining",us_bycar:"Or find tyres by car model",us_bat_more:"Battery buying guide"}};
+Object.keys(T6).forEach(l=>Object.assign(T[l],T6[l]));
 
 /* router */
 function route(){
