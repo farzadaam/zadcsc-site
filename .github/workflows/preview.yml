@@ -2,6 +2,9 @@ name: Preview screenshots (design review)
 on:
   push:
     branches: ["claude/**"]
+    paths-ignore: ["preview/shots/**"]
+permissions:
+  contents: write
 jobs:
   shots:
     runs-on: ubuntu-latest
@@ -11,8 +14,11 @@ jobs:
         with:
           node-version: 22
       - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
-      - run: node preview/serve.mjs & sleep 2 && node preview/shoot.mjs shots
-      - uses: actions/upload-artifact@v4
-        with:
-          name: shots
-          path: shots
+      - run: node preview/serve.mjs & sleep 2 && node preview/shoot.mjs preview/shots
+      - name: Save screenshots on this branch (review only)
+        run: |
+          git config user.name "preview-bot"
+          git config user.email "preview-bot@users.noreply.github.com"
+          git add preview/shots
+          git commit -m "Preview screenshots [skip ci]" || exit 0
+          git push origin HEAD:${GITHUB_REF_NAME}
