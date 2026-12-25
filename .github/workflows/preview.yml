@@ -1,16 +1,18 @@
-name: Preview (design review)
+name: Preview screenshots (design review)
 on:
   push:
     branches: ["claude/**"]
 jobs:
-  preview:
+  shots:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Deploy preview worker (not the live site)
-        uses: cloudflare/wrangler-action@v3
+      - uses: actions/setup-node@v4
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: 7f9a42226e0dfde5ece658ea7d8c7194
-          wranglerVersion: "4"
-          command: deploy --config preview/wrangler.jsonc
+          node-version: 22
+      - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: node preview/serve.mjs & sleep 2 && node preview/shoot.mjs shots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots
