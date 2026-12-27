@@ -1,0 +1,210 @@
+{
+ "errors": [],
+ "checks": [
+  {
+   "tag": "phone-fa-home",
+   "overflowX": 0,
+   "cls": 0.528,
+   "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
+   "rubikLoaded": [
+    "100 799",
+    "800 1000"
+   ]
+  },
+  {
+   "tag": "phone-fa-list",
+   "results": 11,
+   "firstCardH": 518
+  },
+  {
+   "tag": "phone-fa-list",
+   "overflowX": 0,
+   "cls": 0.528,
+   "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
+   "rubikLoaded": [
+    "100 799",
+    "800 1000"
+   ]
+  },
+  {
+   "tag": "phone-fa-details",
+   "overflowX": 0,
+   "cls": 0.528,
+   "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
+   "rubikLoaded": [
+    "100 799",
+    "800 1000"
+   ]
+  },
+  {
+   "tag": "phone-fa-car",
+   "overflowX": 0,
+   "cls": 0.528,
+   "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
+   "rubikLoaded": [
+    "100 799",
+    "800 1000"
+   ]
+  },
+  {
+   "tag": "phone-fa-contact",
+   "overflowX": 0,
+   "cls": 0.528,
+   "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
+   "rubikLoaded": [
+    "100 799",
+    "800 1000"
+   ]
+  },
+  {
+   "tag": "phone-fa-booking",
+   "overflowX": 0,
+   "cls": 0.528,
+   "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
+   "rubikLoaded": [
+    "100 799",
+    "800 1000"
+   ]
+  },
+  {
+   "tag": "phone-fa-account",
+   "overflowX": 0,
+   "cls": 0.528,
+   "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
+   "rubikLoaded": [
+    "100 799",
+    "800 1000"
+   ]
+  },
+  {
+   "tag": "phone-fa-news",
+   "overflowX": 0,
+   "cls": 0.528,
+   "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
+   "rubikLoaded": [
+    "100 799",
+    "800 1000"
+   ]
+  },
+  {
+   "tag": "phone-fa-oils",
+   "overflowX": 0,
+   "cls": 0.528,
+   "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
+   "rubikLoaded": [
+    "100 799",
+    "800 1000"
+   ]
+  },
+  {
+   "tag": "phone-fa-brands",
+   "overflowX": 0,
+   "cls": 0.528,
+   "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
+   "rubikLoaded": [
+    "100 799",
+    "800 1000"
+   ]
+  },
+  {
+   "tag": "phone-fa-services",
+   "overflowX": 0,
+   "cls": 0.528,
+   "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
+   "rubikLoaded": [
+    "100 799",
+    "800 1000"
+   ]
+  },
+  {
+   "tag": "phone-ar-home",
+   "overflowX": 0,
+   "cls": 0.528,
+   "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
+   "rubikLoaded": [
+    "100 799",
+    "800 1000"
+   ]
+  },
+  {
+   "tag": "phone-ar-list",
+   "results": 11,
+   "firstCardH": 518
+  },
+  {
+   "tag": "phone-ar-list",
+   "overflowX": 0,
+   "cls": 0.528,
+   "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
+   "rubikLoaded": [
+    "100 799",
+    "800 1000"
+   ]
+  },
+  {
+   "tag": "phone-ar-details",
+   "overflowX": 0,
+   "cls": 0.528,
+   "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
+   "rubikLoaded": [
+    "100 799",
+    "800 1000"
+   ]
+  },
+  {
+   "tag": "phone-en-home",
+   "overflowX": 0,
+   "cls": 0.642,
+   "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
+   "rubikLoaded": [
+    "100 799",
+    "800 1000"
+   ]
+  },
+  {
+   "tag": "phone-en-list",
+   "results": 11,
+   "firstCardH": 544
+  },
+  {
+   "tag": "phone-en-list",
+   "overflowX": 0,
+   "cls": 0.642,
+   "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
+   "rubikLoaded": [
+    "100 799",
+    "800 1000"
+   ]
+  },
+  {
+   "tag": "phone360-fa-home",
+   "overflowX": 0,
+   "cls": 0.603,
+   "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
+   "rubikLoaded": [
+    "100 799",
+    "800 1000"
+   ]
+  },
+  {
+   "tag": "desktop-ar-home",
+   "overflowX": 0,
+   "cls": 0.299,
+   "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
+   "rubikLoaded": [
+    "100 799",
+    "800 1000"
+   ]
+  },
+  {
+   "tag": "desktop-en-home",
+   "overflowX": 0,
+   "cls": 0.339,
+   "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
+   "rubikLoaded": [
+    "100 799",
+    "800 1000"
+   ]
+  }
+ ]
+}
