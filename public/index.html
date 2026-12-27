@@ -626,7 +626,7 @@ nav.main a{color:#ddd}
 @media (max-width:860px){
   .hx:before{width:520px;height:520px;top:auto;bottom:-140px;inset-inline-end:50%;transform:translateX(50%)}
   [dir=rtl] .hx:before{transform:translateX(-50%)}
-  .hx-pills{order:0;margin-bottom:0}
+  .hx-pills{order:0;margin-bottom:6px}
   .hx-h{font-size:30px}
   .sizehint{font-size:40px}
 }
@@ -658,8 +658,8 @@ nav.main a{color:#ddd}
 .stars small{color:var(--sub)}
 /* white logo files: show them on a small white plate so they stay readable */
 .blogo{background:#fff;border-radius:4px;padding:2px 4px;height:20px;box-sizing:border-box}
-.bt .lgw{background:#fff;border-radius:10px;padding:6px 8px;height:60px}
-.bt .lg{max-height:48px}
+.bt .lgw{background:#fff;border-radius:10px;padding:6px 8px;height:60px;overflow:hidden;box-sizing:border-box}
+.bt .lg{max-height:48px;max-width:100%}
 .bt .mono{background:var(--y);color:#0A0A0A}
 #p-home .brands{background:var(--card);border-color:var(--hair-l)}
 #p-home .bt,#p-home .bt.stock{background:var(--card)}
@@ -671,6 +671,7 @@ nav.main a{color:#ddd}
 /* workshop services + facts */
 .svc{background:var(--card);border:1px solid var(--hair-l);background-image:radial-gradient(500px 300px at 0% 0%,rgba(255,128,0,.12),transparent 70%)}
 #p-home .why dt{font-weight:900;color:var(--y);font-size:34px}
+@media (max-width:860px){#p-home .why dt{font-size:26px}}
 #p-home .why{border-color:var(--hair-l)}
 #p-home .why .it+.it,#p-home .why .it:nth-child(n+3){border-color:var(--hair-l)}
 

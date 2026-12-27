@@ -16,7 +16,9 @@ jobs:
       - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
       - run: |
           node preview/serve.mjs "$PWD/public/" 8080 &
-          sleep 2 && node preview/shoot.mjs preview/shots
+          git fetch --depth=1 origin main && git worktree add /tmp/old FETCH_HEAD
+          node preview/serve.mjs "/tmp/old/public/" 8081 &
+          sleep 2 && node preview/shoot.mjs preview/shots && node preview/cls.mjs preview/shots
       - name: Save screenshots on this branch (review only)
         run: |
           git config user.name "preview-bot"
