@@ -4,7 +4,7 @@
   {
    "tag": "phone-fa-home",
    "overflowX": 0,
-   "cls": 0.528,
+   "cls": 0,
    "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
    "rubikLoaded": [
     "100 799",
@@ -19,7 +19,7 @@
   {
    "tag": "phone-fa-list",
    "overflowX": 0,
-   "cls": 0.528,
+   "cls": 0,
    "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
    "rubikLoaded": [
     "100 799",
@@ -29,7 +29,7 @@
   {
    "tag": "phone-fa-details",
    "overflowX": 0,
-   "cls": 0.528,
+   "cls": 0,
    "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
    "rubikLoaded": [
     "100 799",
@@ -39,7 +39,7 @@
   {
    "tag": "phone-fa-car",
    "overflowX": 0,
-   "cls": 0.528,
+   "cls": 0,
    "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
    "rubikLoaded": [
     "100 799",
@@ -49,7 +49,7 @@
   {
    "tag": "phone-fa-contact",
    "overflowX": 0,
-   "cls": 0.528,
+   "cls": 0,
    "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
    "rubikLoaded": [
     "100 799",
@@ -59,7 +59,7 @@
   {
    "tag": "phone-fa-booking",
    "overflowX": 0,
-   "cls": 0.528,
+   "cls": 0,
    "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
    "rubikLoaded": [
     "100 799",
@@ -69,7 +69,7 @@
   {
    "tag": "phone-fa-account",
    "overflowX": 0,
-   "cls": 0.528,
+   "cls": 0,
    "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
    "rubikLoaded": [
     "100 799",
@@ -79,7 +79,7 @@
   {
    "tag": "phone-fa-news",
    "overflowX": 0,
-   "cls": 0.528,
+   "cls": 0,
    "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
    "rubikLoaded": [
     "100 799",
@@ -89,7 +89,7 @@
   {
    "tag": "phone-fa-oils",
    "overflowX": 0,
-   "cls": 0.528,
+   "cls": 0,
    "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
    "rubikLoaded": [
     "100 799",
@@ -99,7 +99,7 @@
   {
    "tag": "phone-fa-brands",
    "overflowX": 0,
-   "cls": 0.528,
+   "cls": 0,
    "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
    "rubikLoaded": [
     "100 799",
@@ -109,7 +109,7 @@
   {
    "tag": "phone-fa-services",
    "overflowX": 0,
-   "cls": 0.528,
+   "cls": 0,
    "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
    "rubikLoaded": [
     "100 799",
@@ -119,7 +119,7 @@
   {
    "tag": "phone-ar-home",
    "overflowX": 0,
-   "cls": 0.528,
+   "cls": 0,
    "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
    "rubikLoaded": [
     "100 799",
@@ -134,7 +134,7 @@
   {
    "tag": "phone-ar-list",
    "overflowX": 0,
-   "cls": 0.528,
+   "cls": 0,
    "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
    "rubikLoaded": [
     "100 799",
@@ -144,7 +144,7 @@
   {
    "tag": "phone-ar-details",
    "overflowX": 0,
-   "cls": 0.528,
+   "cls": 0,
    "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
    "rubikLoaded": [
     "100 799",
@@ -154,7 +154,7 @@
   {
    "tag": "phone-en-home",
    "overflowX": 0,
-   "cls": 0.642,
+   "cls": 0.043,
    "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
    "rubikLoaded": [
     "100 799",
@@ -169,7 +169,7 @@
   {
    "tag": "phone-en-list",
    "overflowX": 0,
-   "cls": 0.642,
+   "cls": 0.043,
    "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
    "rubikLoaded": [
     "100 799",
@@ -179,7 +179,7 @@
   {
    "tag": "phone360-fa-home",
    "overflowX": 0,
-   "cls": 0.603,
+   "cls": 0,
    "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
    "rubikLoaded": [
     "100 799",
@@ -189,7 +189,7 @@
   {
    "tag": "desktop-ar-home",
    "overflowX": 0,
-   "cls": 0.299,
+   "cls": 0.006,
    "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
    "rubikLoaded": [
     "100 799",
@@ -199,7 +199,7 @@
   {
    "tag": "desktop-en-home",
    "overflowX": 0,
-   "cls": 0.339,
+   "cls": 0.093,
    "font": "Rubik, system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
    "rubikLoaded": [
     "100 799",
