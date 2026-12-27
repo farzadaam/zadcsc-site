@@ -670,6 +670,8 @@ nav.main a{color:#ddd}
 
 /* workshop services + facts */
 .svc{background:var(--card);border:1px solid var(--hair-l);background-image:radial-gradient(500px 300px at 0% 0%,rgba(255,128,0,.12),transparent 70%)}
+/* keep the footer below the first screen while the page builds, so nothing jumps */
+main{min-height:100vh;min-height:100svh}
 #p-home .why dt{font-weight:900;color:var(--y);font-size:34px}
 @media (max-width:860px){#p-home .why dt{font-size:26px}}
 #p-home .why{border-color:var(--hair-l)}
