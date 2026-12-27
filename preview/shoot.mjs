@@ -12,7 +12,7 @@ async function cardInfo(p, sel) {
   return p.$eval(sel, el => { const r = el.getBoundingClientRect(); const im = el.querySelector(".img").getBoundingClientRect(); return { cardH: Math.round(r.height), imgW: Math.round(im.width), imgH: Math.round(im.height), vh: innerHeight }; }).catch(e => ({ err: String(e) }));
 }
 async function showCard(p, sel) {
-  await p.$eval(sel, el => { el.scrollIntoView({ block: "start" }); scrollBy(0, -80); }).catch(() => {});
+  await p.$eval(sel, el => { document.documentElement.style.scrollBehavior = "auto"; scrollTo({ top: el.getBoundingClientRect().top + scrollY - 76, behavior: "instant" }); }).catch(() => {});
   await p.waitForTimeout(700);
 }
 for (const s of sites) for (const z of sizes) for (const lang of ["fa", "ar", "en"]) {
@@ -38,7 +38,7 @@ for (const s of sites) for (const z of sizes) for (const lang of ["fa", "ar", "e
   if (z.n === "390" && lang !== "en") {
     await p.click("#tireGrid .pc [data-open]").catch(() => {});
     await p.waitForTimeout(1200);
-    await p.evaluate(() => scrollTo(0, 0));
+    await p.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; scrollTo({ top: 0, behavior: "instant" }); });
     await p.waitForTimeout(300);
     await p.screenshot({ path: `${OUT}/${tag}-detail.png` });
   }
