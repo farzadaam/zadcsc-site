@@ -1,0 +1,65 @@
+// Pure logic for the tyre builder page (/build): prices, the WhatsApp message, safe text.
+// No DOM here, so it is tested with node (test/builder.test.mjs).
+
+export const WA = "96896569646";
+export const QTYS = [1, 2, 4];
+
+export function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// small card photo: /tyres/x.jpg -> /tyres/t/x.jpg (the page falls back to the full photo if it is missing)
+export function thumbOf(img) {
+  const m = /^\/tyres\/([A-Za-z0-9_\-.]+\.jpe?g)$/i.exec(String(img || ""));
+  return m ? `/tyres/t/${m[1]}` : img || null;
+}
+
+export const money = n => (Math.round(n * 1000) / 1000).toFixed(3);
+
+// qty tyres at price each; "3+1" = every 4th tyre is free
+export function quote(tyre, qty) {
+  const q = QTYS.includes(+qty) ? +qty : 4;
+  if (!tyre || !(+tyre.price > 0)) return { qty: q, free: 0, paid: 0, total: 0 };
+  const free = tyre.offer === "3+1" ? Math.floor(q / 4) : 0;
+  const paid = q - free;
+  return { qty: q, free, paid, total: Math.round(paid * tyre.price * 1000) / 1000 };
+}
+
+// The message that opens in WhatsApp. s = { car, size, tyre, qty, align, tpms, tpmsN }, t = text for the page language
+export function waText(s, t) {
+  const q = quote(s.tyre, s.qty);
+  const L = [t.wa_hi, ""];
+  if (s.car) L.push(`${t.wa_car}: ${s.car}`);
+  if (s.size) L.push(`${t.wa_size}: ${s.size}`);
+  if (s.tyre) {
+    L.push(`${t.wa_tyre}: ${s.tyre.brand} ${s.tyre.pattern}`.trim());
+    L.push(`${t.wa_qty}: ${q.qty} × ${money(s.tyre.price)} ${t.omr}`);
+    if (q.free) L.push(`${t.free_line} (${q.free})`);
+    L.push(`${t.bal}: ${t.included}`);
+  }
+  const ex = [];
+  if (s.align) ex.push(t.align);
+  if (s.tpms) ex.push(`${t.tpms} × ${Math.min(4, Math.max(1, +s.tpmsN || q.qty))}`);
+  if (ex.length) L.push(`${t.wa_extras}: ${ex.join(t.sep || ", ")} (${t.on_request})`);
+  if (s.tyre) L.push(`${t.wa_total}: ${money(q.total)} ${t.omr}${ex.length ? " + " + t.wa_extras_after : ""}`);
+  L.push("", t.wa_from);
+  return L.join("\n");
+}
+
+export const waURL = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+
+// page language, in the same order as the home page (src/lang.js): ?lang=, the visitor's saved choice,
+// a Persian phone, the visitor's region (by time zone), an Arabic phone, any other phone language -> English, else Arabic
+const ARAB_TZ = /^(Asia\/(Muscat|Dubai|Riyadh|Qatar|Kuwait|Bahrain|Aden|Baghdad|Amman|Beirut|Damascus|Gaza|Hebron)|Africa\/(Cairo|Tripoli|Tunis|Algiers|Casablanca|Khartoum|Nouakchott|Mogadishu|Djibouti)|Indian\/Comoro)$/;
+export function pickLang(param, saved, navLangs, tz) {
+  const ok = l => (["ar", "fa", "en"].includes(l) ? l : null);
+  if (ok(param)) return param;
+  if (ok(saved)) return saved;
+  const phone = (navLangs || []).map(n => String(n || "").toLowerCase().split("-")[0]).find(Boolean) || null;
+  if (phone === "fa" || phone === "prs") return "fa";
+  if (ARAB_TZ.test(tz || "")) return "ar";
+  if (/^Asia\/(Tehran|Kabul)$/.test(tz || "")) return "fa";
+  if (phone === "ar") return "ar";
+  if (phone) return "en";
+  return "ar";
+}
