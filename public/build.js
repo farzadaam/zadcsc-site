@@ -8,6 +8,7 @@ const TX = {
     s0: "السيارة", s1: "المقاس", s2: "الإطار", s3: "الإضافات", s4: "الطلب",
     car_h: "اختر سيارتك", car_p: "نعرض لك السيارات اللي عندنا لها تواير بسعر واضح.", know_size: "أعرف مقاس الإطار",
     car_none: "سيارتك مو في القائمة؟ اسألنا واتساب", years: "موديل",
+    search_ph: "اكتب سيارتك: كامري، باترول، تاهو…", popular: "الأكثر طلباً", brands: "أو اختر الشركة", no_match: "ما لقينا سيارة بهذا الاسم.", sizes_hit: "مقاسات",
     size_h: "اختر المقاس", size_p: "المقاس مكتوب على جنب الإطار، مثل 235/45R18.", size_car: "المقاسات المناسبة لسيارتك", all_sizes: "عرض كل المقاسات",
     from: "من", tyres_n: n => n === 1 ? "إطار واحد" : n === 2 ? "إطاران" : `${n} إطارات`,
     tyre_h: "اختر الإطار", tyre_p: "السعر للإطار الواحد، شامل التركيب والترصيص.", warranty: "ضمان", made: "صنع",
@@ -29,6 +30,7 @@ const TX = {
     s0: "ماشین", s1: "سایز", s2: "تایر", s3: "اضافه‌ها", s4: "سفارش",
     car_h: "ماشینت را انتخاب کن", car_p: "ماشین‌هایی را نشان می‌دهیم که برایشان تایر با قیمت مشخص داریم.", know_size: "سایز تایر را می‌دانم",
     car_none: "ماشینت در فهرست نیست؟ در واتساپ بپرس", years: "مدل",
+    search_ph: "اسم ماشین را بنویس: کمری، پاترول، تاهو…", popular: "پرطرفدار", brands: "یا شرکت را انتخاب کن", no_match: "ماشینی با این اسم پیدا نشد.", sizes_hit: "سایزها",
     size_h: "سایز را انتخاب کن", size_p: "سایز روی دیواره‌ی تایر نوشته شده، مثل 235/45R18.", size_car: "سایزهای مناسب ماشینت", all_sizes: "همه‌ی سایزها",
     from: "از", tyres_n: n => `${n.toLocaleString("fa")} تایر`,
     tyre_h: "تایر را انتخاب کن", tyre_p: "قیمت هر حلقه، با نصب و بالانس.", warranty: "ضمانت", made: "ساخت",
@@ -50,6 +52,7 @@ const TX = {
     s0: "Car", s1: "Size", s2: "Tyre", s3: "Extras", s4: "Order",
     car_h: "Choose your car", car_p: "We show the cars we have priced tyres for.", know_size: "I know my tyre size",
     car_none: "Car not listed? Ask us on WhatsApp", years: "Years",
+    search_ph: "Type your car: Camry, Patrol, Tahoe…", popular: "Most asked", brands: "Or pick the brand", no_match: "No car found with that name.", sizes_hit: "Sizes",
     size_h: "Choose the size", size_p: "The size is printed on the tyre's side, like 235/45R18.", size_car: "Sizes that fit your car", all_sizes: "Show all sizes",
     from: "from", tyres_n: n => `${n} tyre${n === 1 ? "" : "s"}`,
     tyre_h: "Choose your tyre", tyre_p: "Price per tyre, fitting and balancing included.", warranty: "Warranty", made: "Made in",
@@ -76,7 +79,7 @@ let L = pickLang(qs.get("lang"), store.get("zad_lang"), navigator.languages || [
 const t = k => TX[L][k] ?? TX.ar[k] ?? k;
 
 let D = { tyres: [], sizes: [], cars: [] };
-const S = { step: 0, make: null, car: null, size: null, allSizes: false, tyre: null, qty: 4, align: false, tpms: false, tpmsN: 4 };
+const S = { step: 0, q: "", make: null, car: null, size: null, allSizes: false, tyre: null, qty: 4, align: false, tpms: false, tpmsN: 4 };
 
 const WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
 const TYRE_SVG = size => `<svg viewBox="0 0 200 200" role="img" aria-label="tyre"><defs><radialGradient id="tg" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#2b2b2b"/><stop offset="1" stop-color="#0c0c0c"/></radialGradient></defs>
@@ -164,18 +167,63 @@ function stepsBar() {
   }).join("");
 }
 
+/* car search: Latin, Arabic and Persian names (typed any way) */
+const AL = {
+  toyota: "تويوتا تويتا", landcruiser: "لاندكروزر لندكروز لندكروزر لاندكروز", land: "لاند", cruiser: "كروزر", camry: "كامري كمري", avalon: "افالون اوالون",
+  lexus: "لكزس لكسوس", nissan: "نيسان", patrol: "باترول پاترول", altima: "التيما", armada: "ارمادا", infiniti: "انفينيتي انفينيتي",
+  hyundai: "هيونداي هيوندا", sonata: "سوناتا", kona: "كونا", kia: "كيا", optima: "اوبتيما اپتيما", seltos: "سيلتوس سلتوس", soul: "سول",
+  honda: "هوندا", accord: "اكورد", chevrolet: "شفروليه شيفروليه شفر شورلت شورولت", tahoe: "تاهو", suburban: "سوبربان سابربن", silverado: "سلفرادو سيلفرادو سيلورادو",
+  gmc: "جمس جي ام سي جيام سي", yukon: "يوكن", sierra: "سييرا سيرا", ford: "فورد", f150: "اف150", fusion: "فيوجن فيوژن",
+  volkswagen: "فولكس فاجن فولكس", passat: "باسات پاسات", tank: "تانك", jetour: "جيتور جتور", dodge: "دودج دوج", ram: "رام",
+  porsche: "بورش پورشه", cayman: "كايمن كيمن", boxster: "بوكستر باكستر", volvo: "فولفو ولوو", peugeot: "بيجو پژو", renault: "رينو رنو",
+  talisman: "تاليسمان", skoda: "سكودا اشكودا", superb: "سوبيرب", tesla: "تسلا", hongqi: "هونشي هونگچي"
+};
+function norm(v) {
+  return String(v || "").toLowerCase()
+    .replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0) - 0x660).replace(/[\u06F0-\u06F9]/g, d => d.charCodeAt(0) - 0x6F0)
+    .replace(/[أإآٱ]/g, "ا").replace(/[ىیئ]/g, "ي").replace(/ک/g, "ك").replace(/ة/g, "ه").replace(/ؤ/g, "و")
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[^\p{L}\p{N}]/gu, "");
+}
+const hayCache = new Map();
+function hay(c) {
+  if (!hayCache.has(c)) {
+    const words = `${c.make} ${c.model}`.toLowerCase().split(/[\s\-]+/);
+    words.push(norm(c.model), norm(c.make + c.model));
+    hayCache.set(c, norm(`${c.make} ${c.model} ${words.map(w => AL[norm(w)] || "").join(" ")}`) + "|" + words.map(w => norm(AL[norm(w)] || "")).join("|"));
+  }
+  return hayCache.get(c);
+}
+const POPULAR = ["Land Cruiser", "Patrol", "Camry", "Tahoe", "Yukon", "LX", "Altima", "Sonata"];
+const carRow = c => `<button class="crow${S.car === c ? " on" : ""}" data-car="${D.cars.indexOf(c)}"><span class="cm"><b dir="ltr">${esc(c.make)} ${esc(c.model)}</b><small><span class="ltr">${esc(carYears(c))}</span></small></span><span class="cs">${c.sizes.map(esc).join("<br>")}</span></button>`;
+function carList() {
+  const q = norm(S.q);
+  if (q) {
+    const out = [];
+    if (/^\d{2,}/.test(q)) {
+      const hit = D.sizes.filter(z => norm(z.size).startsWith(q));
+      if (hit.length) out.push(`<p class="lbl2">${esc(t("sizes_hit"))}</p><div class="clist">${hit.map(z => `<button class="crow" data-size="${esc(z.size)}"><span class="cm"><b dir="ltr">${esc(z.size)}</b><small>${esc(t("tyres_n")(z.count))}</small></span><span class="cs">${esc(t("from"))} <span class="ltr">${esc(num(z.from))}</span></span></button>`).join("")}</div>`);
+    }
+    const cars = D.cars.filter(c => hay(c).includes(q))
+      .sort((a, b) => (norm(b.model).startsWith(q) - norm(a.model).startsWith(q)) || a.model.localeCompare(b.model)).slice(0, 14);
+    if (cars.length) out.push(`<div class="clist">${cars.map(carRow).join("")}</div>`);
+    if (!out.length) out.push(`<p class="empty">${esc(t("no_match"))}</p><div class="alt"><button class="lnk" data-skip>${esc(t("know_size"))}</button><a class="lnk wa" target="_blank" rel="noopener" href="${esc(waURL(t("wa_q")))}">${esc(t("car_none"))}</a></div>`);
+    return out.join("");
+  }
+  const makes = [...new Set(D.cars.map(c => c.make))];
+  const pop = POPULAR.flatMap(m => D.cars.filter(c => c.model === m)).slice(0, 6);
+  if (!S.make || !makes.includes(S.make)) S.make = S.car ? S.car.make : null;
+  return `${pop.length ? `<p class="lbl2">${esc(t("popular"))}</p><div class="clist">${pop.map(carRow).join("")}</div>` : ""}
+  <p class="lbl2">${esc(t("brands"))}</p>
+  <div class="makes wrap">${makes.map(m => `<button class="chip${m === S.make ? " on" : ""}" data-make="${esc(m)}" dir="ltr">${esc(m)}</button>`).join("")}</div>
+  ${S.make ? `<div class="clist">${D.cars.filter(c => c.make === S.make).map(carRow).join("")}</div>` : ""}
+  <div class="alt"><a class="lnk wa" target="_blank" rel="noopener" href="${esc(waURL(t("wa_q")))}">${esc(t("car_none"))}</a></div>`;
+}
 function vCar() {
   if (!D.cars.length) return `<h1>${esc(t("car_h"))}</h1><p class="sub">${esc(t("car_p"))}</p><div class="alt"><button class="lnk" data-skip>${esc(t("know_size"))}</button></div>`;
-  const makes = [...new Set(D.cars.map(c => c.make))];
-  if (!S.make || !makes.includes(S.make)) S.make = S.car ? S.car.make : makes.includes("Toyota") ? "Toyota" : makes[0];
-  const cars = D.cars.filter(c => c.make === S.make);
-  return `<h1>${esc(t("car_h"))}</h1><p class="sub">${esc(t("car_p"))}</p>
-  <div class="makes" role="tablist">${makes.map(m => `<button class="chip${m === S.make ? " on" : ""}" data-make="${esc(m)}" dir="ltr">${esc(m)}</button>`).join("")}</div>
-  <div class="cars">${cars.map(c => {
-    const i = D.cars.indexOf(c);
-    return `<button class="card${S.car === c ? " on" : ""}" data-car="${i}"><b dir="ltr" style="text-align:start">${esc(c.model)}</b><small>${esc(t("years"))} <span class="ltr">${esc(carYears(c))}</span></small><div class="szs">${c.sizes.map(esc).join(" · ")}</div></button>`;
-  }).join("")}</div>
-  <div class="alt"><button class="lnk" data-skip>${esc(t("know_size"))}</button><a class="lnk wa" target="_blank" rel="noopener" href="${esc(waURL(t("wa_q")))}">${esc(t("car_none"))}</a></div>`;
+  return `<h1>${esc(t("car_h"))}</h1>
+  <div class="srch"><label class="sb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="carQ" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="${esc(t("search_ph"))}" aria-label="${esc(t("search_ph"))}" value="${esc(S.q)}"></label></div>
+  <button class="skip" data-skip>${esc(t("know_size"))} ›</button>
+  <div id="carList">${carList()}</div>`;
 }
 
 function vSize() {
@@ -234,6 +282,7 @@ const waState = () => ({ car: S.car ? `${carName(S.car)} ${carYears(S.car)}` : "
 
 function render() {
   stepsBar();
+  document.body.dataset.step = S.step;
   $("#body").innerHTML = `<div class="step on">${[vCar, vSize, vTyre, vExtras, vSum][S.step]()}</div>`;
   if (S.step === 2) {
     for (const x of tyresNow()) {
@@ -279,16 +328,17 @@ $("#body").addEventListener("click", e => {
   const b = e.target.closest("button,a");
   if (!b) return;
   const d = b.dataset;
-  if (d.make) { S.make = d.make; render(); return; }
+  if (d.make) { S.make = S.make === d.make ? null : d.make; $("#carList").innerHTML = carList(); return; }
   if (d.car !== undefined) {
     const c = D.cars[+d.car]; if (!c) return;
     S.car = c; S.allSizes = false;
     if (!c.sizes.includes(S.size)) { S.size = c.sizes.length === 1 ? c.sizes[0] : null; S.tyre = null; }
-    go(1); return;
+    go(c.sizes.length === 1 ? 2 : 1); return;
   }
   if (d.skip !== undefined) { S.car = null; S.allSizes = true; go(1); return; }
   if (d.all !== undefined) { S.allSizes = true; render(); return; }
   if (d.size) {
+    if (S.step === 0) { S.car = null; S.allSizes = true; }
     if (S.size !== d.size) { S.size = d.size; S.tyre = null; }
     go(2); return;
   }
@@ -297,6 +347,11 @@ $("#body").addEventListener("click", e => {
   if (d.x === "align") { S.align = !S.align; render(); return; }
   if (d.x === "tpms") { S.tpms = !S.tpms; S.tpmsN = S.qty; render(); return; }
   if (d.tp) { S.tpmsN = Math.min(4, Math.max(1, S.tpmsN + +d.tp)); render(); return; }
+});
+$("#body").addEventListener("input", e => {
+  if (e.target.id !== "carQ") return;
+  S.q = e.target.value.slice(0, 40);
+  $("#carList").innerHTML = carList();
 });
 $("#steps").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b && !b.disabled) go(+b.dataset.go); });
 $("#back").onclick = () => go(S.step - 1);

@@ -77,6 +77,25 @@ header{position:sticky;top:0;z-index:20;background:rgba(14,14,14,.94);backdrop-f
 .chip{flex:none;border:1.5px solid #3a3a3a;border-radius:999px;padding:7px 16px;font-size:14px;color:#ddd;background:var(--ink2)}
 .chip.on{background:var(--y);border-color:var(--y);color:var(--ink)}
 .cars{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.srch{margin:10px 0 8px}
+.sb{display:flex;align-items:center;gap:8px;height:52px;padding:0 14px;background:var(--ink2);border:1.5px solid #3a3a3a;border-radius:16px}
+.sb:focus-within{border-color:var(--y)}
+.sb svg{width:20px;height:20px;color:var(--y);flex:none}
+.sb input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:16px}
+.sb input::placeholder{color:#8a8a8a}
+.sb input::-webkit-search-cancel-button{filter:invert(1)}
+.skip{display:block;width:100%;text-align:center;height:44px;border:1.5px dashed #4a4a4a;border-radius:14px;color:var(--y);font-weight:700;font-size:15px;margin-bottom:14px}
+.lbl2{font-size:13px;color:var(--mut);font-weight:700;margin:14px 0 6px}
+.clist{background:var(--ink2);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:54px;padding:9px 14px;text-align:start;border-top:1px solid var(--line)}
+.crow:first-child{border-top:0}
+.crow:active,.crow.on{background:#2a1a0a}
+.crow .cm{min-width:0}
+.crow b{display:block;font-size:15px;text-align:start}
+.crow small{display:block;color:var(--mut);font-size:12px;font-weight:700}
+.crow .cs{direction:ltr;color:var(--y);font-size:12px;font-weight:700;text-align:end;flex:none;line-height:1.5}
+.makes.wrap{flex-wrap:wrap;overflow:visible;padding-bottom:0}
+.makes.wrap .chip{padding:6px 12px;font-size:13px}
 .card{display:block;width:100%;text-align:start;background:var(--ink2);border:1.5px solid var(--line);border-radius:16px;padding:14px;transition:border-color .15s,transform .1s}
 .card:active{transform:scale(.98)}
 .card.on{border-color:var(--y);box-shadow:0 0 0 1px var(--y) inset}
@@ -166,6 +185,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(14,14,14,.94);backdrop-f
   .stg-img svg{width:auto;height:100%}
   .stg-cap{min-height:0;padding:10px 16px 12px}
   .stg-cap .sz{font-size:22px}
+  body[data-step="0"] .stage{display:none}
+  body[data-step="1"] .stage{flex-direction:row;align-items:center}
+  body[data-step="1"] .stg-img{height:84px;width:96px;padding:8px}
+  body[data-step="1"] .stg-cap{border-top:0;background:none;flex:1}
   .step h1,.step h2{font-size:21px}
   .steps .lb{font-size:11px}
 }
