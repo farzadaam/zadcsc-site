@@ -60,7 +60,7 @@ test("builderData: Land Cruiser keeps its unpriced sizes in more, never a priced
 });
 
 test("builderData copes with empty input", () => {
-  assert.deepEqual(builderData(null, null), { tyres: [], sizes: [], cars: [] });
+  assert.deepEqual(builderData(null, null), { tyres: [], sizes: [], cars: [], known: [] });
 });
 
 test("quote: per tyre price, 3+1 offer, bad quantity falls back to 4", () => {

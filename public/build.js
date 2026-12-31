@@ -1,6 +1,6 @@
 // Tyre builder page (/build): car -> size -> tyre -> quantity and extras -> summary -> WhatsApp.
 // Data comes from GET /api/builder (only priced, in-stock tyres). No writes: booking happens in WhatsApp.
-import { esc, thumbOf, money, quote, waText, waURL, pickLang, QTYS } from "./build-core.js";
+import { esc, thumbOf, money, quote, waText, waURL, pickLang, QTYS, parseSize, digits } from "./build-core.js";
 
 const TX = {
   ar: {
@@ -10,7 +10,7 @@ const TX = {
     car_none: "سيارتك مو في القائمة؟ اسألنا واتساب", years: "موديل",
     search_ph: "اكتب سيارتك: كامري، باترول، تاهو…", popular: "الأكثر طلباً", brands: "أو اختر الشركة", no_match: "ما لقينا سيارة بهذا الاسم.", sizes_hit: "مقاسات",
     size_h: "اختر المقاس", size_p: "المقاس مكتوب على جنب الإطار، مثل 235/45R18.", size_car: "المقاسات المناسبة لسيارتك", all_sizes: "عرض كل المقاسات",
-    more_h: "مقاسات أخرى لسيارتك", more_p: "ما عندنا سعرها على الموقع الحين. اسألنا واتساب عن السعر والتوفر.", ask_price: "اسأل عن السعر",
+    more_h: "مقاسات أخرى لسيارتك", more_p: "ما عندنا سعرها على الموقع الحين. اسألنا واتساب عن السعر والتوفر.", ask_price: "اسأل عن السعر", find_h: "اكتب مقاس إطارك", ask_h: "اسأل عن هذا المقاس", find_p: "اكتبه مثل ما هو على جنب الإطار، أو اختر العرض والارتفاع والقطر.", find_ph: "مثلاً 265/65R17", w_l: "العرض", p_l: "الارتفاع", r_l: "القطر", priced_h: "مقاسات بسعر على الموقع", find_hint: "اكتب المقاس كامل مثل 265/65R17 أو 2656517.", ask_p: "سعرها مو على الموقع الحين. اسألنا واتساب.",
     from: "من", tyres_n: n => n === 1 ? "إطار واحد" : n === 2 ? "إطاران" : `${n} إطارات`,
     tyre_h: "اختر الإطار", tyre_p: "السعر للإطار الواحد، شامل التركيب والترصيص.", warranty: "ضمان", made: "صنع",
     offer: "3+1 مجاناً",
@@ -33,7 +33,7 @@ const TX = {
     car_none: "ماشینت در فهرست نیست؟ در واتساپ بپرس", years: "مدل",
     search_ph: "اسم ماشین را بنویس: کمری، پاترول، تاهو…", popular: "پرطرفدار", brands: "یا شرکت را انتخاب کن", no_match: "ماشینی با این اسم پیدا نشد.", sizes_hit: "سایزها",
     size_h: "سایز را انتخاب کن", size_p: "سایز روی دیواره‌ی تایر نوشته شده، مثل 235/45R18.", size_car: "سایزهای مناسب ماشینت", all_sizes: "همه‌ی سایزها",
-    more_h: "سایزهای دیگر ماشینت", more_p: "قیمتشان هنوز روی سایت نیست. قیمت و موجودی را در واتساپ بپرس.", ask_price: "قیمت را بپرس",
+    more_h: "سایزهای دیگر ماشینت", more_p: "قیمتشان هنوز روی سایت نیست. قیمت و موجودی را در واتساپ بپرس.", ask_price: "قیمت را بپرس", find_h: "سایز تایرت را بنویس", ask_h: "این سایز را بپرس", find_p: "همان‌طور که روی بغل تایر نوشته بنویس، یا عرض و ارتفاع و رینگ را انتخاب کن.", find_ph: "مثلاً 265/65R17", w_l: "عرض", p_l: "ارتفاع", r_l: "رینگ", priced_h: "سایزهای قیمت‌دار روی سایت", find_hint: "سایز را کامل بنویس، مثل 265/65R17 یا 2656517.", ask_p: "قیمتش هنوز روی سایت نیست. در واتساپ بپرس.",
     from: "از", tyres_n: n => `${n.toLocaleString("fa")} تایر`,
     tyre_h: "تایر را انتخاب کن", tyre_p: "قیمت هر حلقه، با نصب و بالانس.", warranty: "ضمانت", made: "ساخت",
     offer: "۳+۱ رایگان",
@@ -56,7 +56,7 @@ const TX = {
     car_none: "Car not listed? Ask us on WhatsApp", years: "Years",
     search_ph: "Type your car: Camry, Patrol, Tahoe…", popular: "Most asked", brands: "Or pick the brand", no_match: "No car found with that name.", sizes_hit: "Sizes",
     size_h: "Choose the size", size_p: "The size is printed on the tyre's side, like 235/45R18.", size_car: "Sizes that fit your car", all_sizes: "Show all sizes",
-    more_h: "Other sizes for your car", more_p: "Not priced on the site yet. Ask us on WhatsApp for price and stock.", ask_price: "Ask for price",
+    more_h: "Other sizes for your car", more_p: "Not priced on the site yet. Ask us on WhatsApp for price and stock.", ask_price: "Ask for price", find_h: "Type your tyre size", ask_h: "Ask about this size", find_p: "Type it as written on the tyre wall, or pick width, profile and rim.", find_ph: "e.g. 265/65R17", w_l: "Width", p_l: "Profile", r_l: "Rim", priced_h: "Priced on the site", find_hint: "Type the full size, like 265/65R17 or 2656517.", ask_p: "Not priced on the site yet. Ask us on WhatsApp.",
     from: "from", tyres_n: n => `${n} tyre${n === 1 ? "" : "s"}`,
     tyre_h: "Choose your tyre", tyre_p: "Price per tyre, fitting and balancing included.", warranty: "Warranty", made: "Made in",
     offer: "3+1 free",
@@ -81,8 +81,8 @@ let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; 
 let L = pickLang(qs.get("lang"), store.get("zad_lang"), navigator.languages || [navigator.language], tz);
 const t = k => TX[L][k] ?? TX.ar[k] ?? k;
 
-let D = { tyres: [], sizes: [], cars: [] };
-const S = { step: 0, q: "", make: null, car: null, size: null, allSizes: false, tyre: null, qty: 4, align: false, tpms: false, tpmsN: 4 };
+let D = { tyres: [], sizes: [], cars: [], known: [] };
+const S = { step: 0, q: "", make: null, car: null, size: null, allSizes: false, tyre: null, qty: 4, align: false, tpms: false, tpmsN: 4, sq: "" };
 
 const WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
 const TYRE_SVG = size => `<svg viewBox="0 0 200 200" role="img" aria-label="tyre"><defs><radialGradient id="tg" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#2b2b2b"/><stop offset="1" stop-color="#0c0c0c"/></radialGradient></defs>
@@ -232,9 +232,38 @@ function vCar() {
 function vSize() {
   const list = sizesNow();
   return `<h2>${esc(t("size_h"))}</h2><p class="sub">${esc(S.car && !S.allSizes ? t("size_car") + ": " + carName(S.car) : t("size_p"))}</p>
-  <div class="sizes">${list.map(s => `<button class="card${S.size === s.size ? " on" : ""}" data-size="${esc(s.size)}"><div class="s">${esc(s.size)}</div><div class="p">${esc(t("from"))} <span class="ltr">${esc(num(s.from))}</span> ${esc(t("omr"))}</div><small>${esc(t("tyres_n")(s.count))}</small></button>`).join("")}</div>
+  ${S.car && !S.allSizes ? `<div class="sizes">${list.map(pricedCard).join("")}</div>` : finder()}
   ${moreSizes()}
   ${S.car && !S.allSizes && D.sizes.length > list.length ? `<div class="alt"><button class="lnk" data-all>${esc(t("all_sizes"))}</button></div>` : ""}`;
+}
+const pricedCard = s => `<button class="card${S.size === s.size ? " on" : ""}" data-size="${esc(s.size)}"><div class="s">${esc(s.size)}</div><div class="p">${esc(t("from"))} <span class="ltr">${esc(num(s.from))}</span> ${esc(t("omr"))}</div><small>${esc(t("tyres_n")(s.count))}</small></button>`;
+const askCard = sz => `<a class="card ask" target="_blank" rel="noopener" href="${esc(waURL(`${t("wa_q")}\n${t("wa_size")}: ${sz}\n\n${t("wa_from")}`))}"><div class="s">${esc(sz)}</div><div class="p">${esc(t("ask_price"))}</div></a>`;
+const uniq = a => [...new Set(a)];
+// "I know my size": type it, or pick width / profile / rim; priced sizes first, any other size goes to a WhatsApp "ask for price" card
+function finder() {
+  const p = parseSize(S.sq) ? parseSize(S.sq).match(/^(\d{3})\/(\d{2})R(\d{2})$/) : null;
+  const [w, pr, r] = p ? [p[1], p[2], p[3]] : [S.pw || "", S.pp || "", S.pr || ""];
+  const all = uniq([...D.known, ...D.sizes.map(s => s.size)]);
+  const ws = uniq(all.map(k => k.slice(0, 3))).sort();
+  const ps = uniq(all.filter(k => k.startsWith(w + "/")).map(k => k.slice(4, 6))).sort();
+  const rs = uniq(all.filter(k => k.startsWith(`${w}/${pr}R`)).map(k => k.slice(-2))).sort();
+  const sel = (id, lab, opts, v, dis) => `<label class="pk"><span>${esc(t(lab))}</span><select id="${id}" ${dis ? "disabled" : ""}><option value="">—</option>${uniq(v && !opts.includes(v) ? [v, ...opts] : opts).map(o => `<option${o === v ? " selected" : ""}>${esc(o)}</option>`).join("")}</select></label>`;
+  return `<p class="lbl2">${esc(t("find_h"))}</p><p class="sub">${esc(t("find_p"))}</p>
+  <div class="sb"><input id="sizeQ" type="search" dir="ltr" autocomplete="off" inputmode="text" maxlength="20" placeholder="${esc(t("find_ph"))}" value="${esc(S.sq)}"></div>
+  <div class="pks" dir="ltr">${sel("pkW", "w_l", ws, w)}${sel("pkP", "p_l", ps, pr, !w)}${sel("pkR", "r_l", rs, r, !w || !pr)}</div>
+  <div id="sizeRes">${sizeRes()}</div>`;
+}
+function sizeRes() {
+  const full = parseSize(S.sq), dg = digits(S.sq);
+  const priced = D.sizes.filter(s => !dg || digits(s.size).startsWith(dg));
+  let ask = [];
+  if (full) ask = D.sizes.some(s => s.size === full) ? [] : [full];
+  else if (dg.length >= 3) ask = D.known.filter(k => digits(k).startsWith(dg) && !D.sizes.some(s => s.size === k)).slice(0, 6);
+  let out = "";
+  if (priced.length) out += `<p class="lbl2">${esc(t("priced_h"))}</p><div class="sizes">${priced.map(pricedCard).join("")}</div>`;
+  if (ask.length) out += `<p class="lbl2">${esc(t("ask_h"))}</p><p class="sub">${esc(t("ask_p"))}</p><div class="sizes">${ask.map(askCard).join("")}</div>`;
+  if (!priced.length && !ask.length) out += `<p class="empty">${esc(t("find_hint"))}</p>`;
+  return out;
 }
 // the car's sizes that have no priced tyre on the site: offered with a WhatsApp question, not a price
 function moreSizes() {
@@ -362,9 +391,26 @@ $("#body").addEventListener("click", e => {
   if (d.tp) { S.tpmsN = Math.min(4, Math.max(1, S.tpmsN + +d.tp)); render(); return; }
 });
 $("#body").addEventListener("input", e => {
+  if (e.target.id === "sizeQ") {
+    S.sq = e.target.value.slice(0, 20);
+    const res = $("#sizeRes"); if (res) res.innerHTML = sizeRes();
+    if (parseSize(S.sq)) { const at = e.target.selectionStart; render(); const i = $("#sizeQ"); if (i) { i.focus(); i.setSelectionRange(at, at); } }
+    return;
+  }
   if (e.target.id !== "carQ") return;
   S.q = e.target.value.slice(0, 40);
   $("#carList").innerHTML = carList();
+});
+$("#body").addEventListener("change", e => {
+  const id = e.target.id; if (!/^pk[WPR]$/.test(id)) return;
+  const p = (parseSize(S.sq) || "").match(/^(\d{3})\/(\d{2})R(\d{2})$/);
+  if (p) { S.pw = p[1]; S.pp = p[2]; S.pr = p[3]; }
+  const v = e.target.value;
+  if (id === "pkW") { S.pw = v; S.pp = ""; S.pr = ""; }
+  if (id === "pkP") { S.pp = v; S.pr = ""; }
+  if (id === "pkR") S.pr = v;
+  S.sq = S.pw ? S.pw + (S.pp ? "/" + S.pp + (S.pr ? "R" + S.pr : "") : "") : "";
+  render();
 });
 $("#steps").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b && !b.disabled) go(+b.dataset.go); });
 $("#back").onclick = () => go(S.step - 1);
@@ -395,7 +441,7 @@ stage();
 fetch("/api/builder", { headers: { accept: "application/json" } })
   .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
   .then(d => {
-    D = { tyres: Array.isArray(d.tyres) ? d.tyres : [], sizes: Array.isArray(d.sizes) ? d.sizes : [], cars: Array.isArray(d.cars) ? d.cars : [] };
+    D = { tyres: Array.isArray(d.tyres) ? d.tyres : [], sizes: Array.isArray(d.sizes) ? d.sizes : [], cars: Array.isArray(d.cars) ? d.cars : [], known: Array.isArray(d.known) ? d.known.filter(k => /^\d{3}\/\d{2}R\d{2}$/.test(k)) : [] };
     const sz = qs.get("size");
     if (sz && D.sizes.some(s => s.size === sz)) { S.size = sz; S.allSizes = true; S.step = 2; }
     applyLang();

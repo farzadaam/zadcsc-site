@@ -63,3 +63,10 @@ export function pickLang(param, saved, navLangs, tz) {
   if (phone) return "en";
   return "ar";
 }
+
+// "2656517", "265/65R17", "265 65 17", "265/65/r17", "265/65ZR17" -> "265/65R17"; anything else -> null
+export const parseSize = q => {
+  const m = String(q || "").toUpperCase().replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).match(/^\s*(\d{3})\s*[\/\-\s]?\s*(\d{2})\s*[\/\-\s]?\s*Z?R?\s*[\/\-\s]?\s*(\d{2})\s*$/);
+  return m ? `${m[1]}/${m[2]}R${m[3]}` : null;
+};
+export const digits = q => String(q || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/\D/g, "");

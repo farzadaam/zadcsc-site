@@ -47,3 +47,15 @@ test("builderData joins overlapping rows of one generation, keeps model changes 
     [2007, 2026, ["285/50R20"], ["265/65R17", "265/65R18", "275/65R17", "285/60R18", "285/65R17"]],
   ]);
 });
+
+test("I know my size: typed sizes are read in any common way, and every known size is offered", async () => {
+  const { parseSize } = await import("../public/build-core.js");
+  for (const q of ["2656517", "265/65R17", "265 65 17", "265/65/r17", "265/65ZR17", "٢٦٥٦٥١٧", "۲۶۵/۶۵R۱۷"]) assert.equal(parseSize(q), "265/65R17", q);
+  for (const q of ["26565", "abc", "", null, "265/65R17<script>"]) assert.equal(parseSize(q), null, String(q));
+  const d = builderData(
+    [{ id: 1, sizeText: "235/45R18", price: 43 }, { id: 2, sizeText: "265/65R17", price: 0 }, { id: 3, width: null, profile: null, rim: "R17" }],
+    [{ make: "Toyota", model: "Camry", year_from: 2017, year_to: 2024, tire_sizes: '["235/45R18","215/55R17"]' }]
+  );
+  assert.deepEqual(d.known, ["215/55R17", "265/65R17", "235/45R18"]);
+  assert.deepEqual(d.sizes.map(s => s.size), ["235/45R18"]);
+});

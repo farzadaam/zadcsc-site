@@ -80,5 +80,10 @@ export function builderData(tires, fits, inStock = () => true) {
     else cars.set(key, { make, model, y1, y2, sizes: ss, more: more.sort() });
   }
   const carList = [...cars.values()].sort((a, b) => a.make.localeCompare(b.make) || a.model.localeCompare(b.model) || a.y1 - b.y1);
-  return { tyres, sizes, cars: carList };
+  // every size we know of (all tyres in the list, priced or not, and all car fitments), for "I know my size"
+  const known = new Set();
+  for (const t of tires || []) { const k = sizeKey(t.sizeText) || sizeKey(`${t.width}/${t.profile}${t.rim}`); if (k) known.add(k); }
+  for (const g of gens) g.sizes.forEach(k => known.add(k));
+  const knownList = [...known].sort((a, b) => +a.slice(-2) - +b.slice(-2) || a.localeCompare(b));
+  return { tyres, sizes, cars: carList, known: knownList };
 }
