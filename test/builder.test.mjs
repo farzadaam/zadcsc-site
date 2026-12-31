@@ -47,9 +47,16 @@ test("builderData keeps only priced, in-stock tyres with a real size", () => {
 test("builderData lists cars only when a size has a priced tyre, merging year ranges", () => {
   const d = builderData(T, F, inStock);
   assert.deepEqual(d.cars, [
-    { make: "Toyota", model: "Camry", y1: 2018, y2: 2026, sizes: ["235/45R18"] },
-    { make: "Toyota", model: "Land Cruiser", y1: 2008, y2: 2021, sizes: ["285/50R20"] },
+    { make: "Toyota", model: "Camry", y1: 2018, y2: 2026, sizes: ["235/45R18"], more: ["215/55R17", "235/40R19"] },
+    { make: "Toyota", model: "Land Cruiser", y1: 2008, y2: 2021, sizes: ["285/50R20"], more: ["285/60R18"] },
   ]);
+});
+
+test("builderData: Land Cruiser keeps its unpriced sizes in more, never a priced one, no bad sizes", () => {
+  const fits = [{ make: "Toyota", model: "Land Cruiser", year_from: 2008, year_to: 2021, tire_sizes: '["285/60R18","285/50R20","275/65R17","junk",null]' }];
+  const [lc] = builderData(T, fits, inStock).cars;
+  assert.deepEqual(lc.sizes, ["285/50R20"]);
+  assert.deepEqual(lc.more, ["275/65R17", "285/60R18"]);
 });
 
 test("builderData copes with empty input", () => {

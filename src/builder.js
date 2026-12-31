@@ -46,17 +46,38 @@ export function builderData(tires, fits, inStock = () => true) {
     return { size: s, count: ts.length, from: Math.min(...ts.map(t => t.price)) };
   }).sort((a, b) => +a.size.slice(-2) - +b.size.slice(-2) || a.size.localeCompare(b.size));
 
-  const cars = new Map();
+  // a car is listed when one of its sizes has a priced tyre; its other sizes come along in "more"
+  // so the page can offer them with "ask us for the price" (e.g. Land Cruiser 2008-2021: 285/50R20 priced, 285/60R18 and 275/65R17 not)
+  // first join the rows of one model whose years overlap (one generation, several sources or trims) into one set of sizes
+  const gens = [];
+  const byModel = new Map();
   for (const f of fits || []) {
-    const ss = [...new Set(list(f.tire_sizes).map(sizeKey).filter(s => s && priced.has(s)))].sort();
-    if (!ss.length) continue;
     const make = text(f.make, 40), model = text(f.model, 60);
     if (!make || !model) continue;
+    const k = `${make.toLowerCase()}|${model.toLowerCase()}`;
+    if (!byModel.has(k)) byModel.set(k, []);
+    byModel.get(k).push({ make, model, y1: +f.year_from || 0, y2: +f.year_to || 0, sizes: list(f.tire_sizes).map(sizeKey).filter(Boolean) });
+  }
+  for (const rows of byModel.values()) {
+    rows.sort((a, b) => a.y1 - b.y1 || a.y2 - b.y2);
+    let cur = null;
+    for (const r of rows) {
+      // a shared end year (2015 and 2015) is a model change, not an overlap
+      if (cur && r.y1 < cur.y2) { cur.y2 = Math.max(cur.y2, r.y2); r.sizes.forEach(s => cur.sizes.add(s)); }
+      else { cur = { ...r, sizes: new Set(r.sizes) }; gens.push(cur); }
+    }
+  }
+  const cars = new Map();
+  for (const g of gens) {
+    const all = [...g.sizes];
+    const ss = all.filter(s => priced.has(s)).sort();
+    if (!ss.length) continue;
+    const { make, model, y1, y2 } = g;
     const key = `${make.toLowerCase()}|${model.toLowerCase()}|${ss.join(",")}`;
-    const y1 = +f.year_from || 0, y2 = +f.year_to || 0;
+    const more = all.filter(s => !priced.has(s));
     const c = cars.get(key);
-    if (c) { c.y1 = Math.min(c.y1, y1); c.y2 = Math.max(c.y2, y2); }
-    else cars.set(key, { make, model, y1, y2, sizes: ss });
+    if (c) { c.y1 = Math.min(c.y1, y1); c.y2 = Math.max(c.y2, y2); c.more = [...new Set([...c.more, ...more])].sort(); }
+    else cars.set(key, { make, model, y1, y2, sizes: ss, more: more.sort() });
   }
   const carList = [...cars.values()].sort((a, b) => a.make.localeCompare(b.make) || a.model.localeCompare(b.model) || a.y1 - b.y1);
   return { tyres, sizes, cars: carList };

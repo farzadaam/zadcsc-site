@@ -1066,6 +1066,7 @@ footer h5{font-weight:900}
         <h3 data-t="qs_h"></h3>
         <div class="qs light"><input class="qsin" id="qsCar" data-ph="qs_ph" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" inputmode="search"><div class="qsl"></div></div>
       </div>
+      <div id="carRes" style="scroll-margin-top:84px"></div>
       <div class="box2">
         <h3 data-t="vin_h"></h3>
         <div class="vinbox"><input id="vinIn" maxlength="17" placeholder="JTMHV05J..." autocomplete="off"><button class="btn y" id="vinGo" data-t="search"></button></div>
@@ -1076,11 +1077,10 @@ footer h5{font-weight:900}
         <div class="fg2">
           <div class="fld"><label data-t="make"></label><select id="mkSel"></select></div>
           <div class="fld"><label data-t="model"></label><select id="mdSel"></select></div>
-          <div class="fld"><label data-t="year"></label><select id="yrSel"></select></div>
+          <div class="fld"><label data-t="year_opt"></label><select id="yrSel"></select></div>
         </div>
         <div style="margin-top:12px"><button class="btn y" id="mmGo" data-t="search"></button></div>
       </div>
-      <div id="carRes"></div>
     </div>
   </section>
 </div>
@@ -4287,9 +4287,12 @@ function applyLang(){
 const uniq=(k)=>[...new Set(TIRES.map(x=>x[k]).filter(Boolean))].sort((a,b)=>parseFloat(String(a).replace(/\D/g,""))-parseFloat(String(b).replace(/\D/g,"")));
 function fillSel(el,vals,label){const cur=el.value;el.innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join("");if(vals.includes(cur))el.value=cur}
 /* all sizes = catalogue + whatever is in stock */
+/* only real numbers: a tyre saved without width/profile/rim must not add a "null" or empty choice */
+const okNum=v=>/^\d{2,3}(\.\d{1,2})?$/.test(String(v??"").trim());
+const okRim=v=>/^R\d{2}(\.5)?$/.test(String(v??"").trim().toUpperCase());
 function allSizes(){
   const m=new Map();
-  [...SIZES,...TIRES.map(x=>({w:String(x.width),p:String(x.profile),r:x.rim}))].forEach(s=>{if(s.w&&s.p&&s.r)m.set(`${s.w}/${s.p}${s.r}`,s)});
+  [...SIZES,...TIRES.map(x=>({w:String(x.width??"").trim(),p:String(x.profile??"").trim(),r:String(x.rim??"").trim().toUpperCase()}))].forEach(s=>{if(okNum(s.w)&&okNum(s.p)&&okRim(s.r))m.set(`${s.w}/${s.p}${s.r}`,s)});
   return [...m.values()];
 }
 const numSort=a=>[...new Set(a)].sort((x,y)=>parseFloat(String(x).replace(/[^\d.]/g,""))-parseFloat(String(y).replace(/[^\d.]/g,"")));

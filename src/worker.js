@@ -183,8 +183,13 @@ async function wsLookup(env, make, model, year) {
 async function ensureFitImport(env, origin) {
   await importFitFile(env, origin, "fitments_import_v2", "/data/fitments.json", "DELETE FROM fitments WHERE id <= 43");
   await importFitFile(env, origin, "fitments_import_v3", "/data/fitments_v3.json", null);
+  // v4: factory tyre sizes for every model by generation (Dec 2026); no oil data in these rows
+  await importFitFile(env, origin, "fitments_import_v4", "/data/fitments_v4.json", null);
 }
 async function importFitFile(env, origin, KEY, file, pre) {
+  // a read first, so a finished import costs no write on every request
+  const seen = await env.DB.prepare("SELECT v FROM meta WHERE k=?").bind(KEY).first();
+  if (seen) return;
   const lock = await env.DB.prepare("INSERT OR IGNORE INTO meta (k, v) VALUES (?, 'running')").bind(KEY).run();
   if (lock.meta.changes !== 1) return;
   try {
@@ -253,6 +258,7 @@ async function api(req, env, url) {
     return json(results.map(t => ({ ...t, in_stock: effStock(t, cut), vehicles: safeJSON(t.vehicles, []), images: safeJSON(t.images, []) })));
   }
   if (p === "/api/builder" && M === "GET") {
+    await ensureFitImport(env, url.origin);
     const [tq, fq, cut] = await Promise.all([
       DB.prepare("SELECT id, brand, pattern, sizeText, width, profile, rim, price, in_stock, dotYear, offer, warranty, origin, images FROM tires WHERE price > 0").all(),
       DB.prepare("SELECT make, model, year_from, year_to, tire_sizes FROM fitments").all(),
@@ -261,6 +267,7 @@ async function api(req, env, url) {
     return json(builderData(tq.results, fq.results, t => effStock(t, cut) === 1), 200, { "cache-control": "public, max-age=300" });
   }
   if (p === "/api/makes" && M === "GET") {
+    await ensureFitImport(env, url.origin);
     const { results } = await DB.prepare("SELECT make, model, MIN(year_from) y1, MAX(year_to) y2 FROM fitments GROUP BY make, model ORDER BY make, model").all();
     return json(results);
   }

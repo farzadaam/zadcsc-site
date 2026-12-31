@@ -10,6 +10,7 @@ const TX = {
     car_none: "سيارتك مو في القائمة؟ اسألنا واتساب", years: "موديل",
     search_ph: "اكتب سيارتك: كامري، باترول، تاهو…", popular: "الأكثر طلباً", brands: "أو اختر الشركة", no_match: "ما لقينا سيارة بهذا الاسم.", sizes_hit: "مقاسات",
     size_h: "اختر المقاس", size_p: "المقاس مكتوب على جنب الإطار، مثل 235/45R18.", size_car: "المقاسات المناسبة لسيارتك", all_sizes: "عرض كل المقاسات",
+    more_h: "مقاسات أخرى لسيارتك", more_p: "ما عندنا سعرها على الموقع الحين. اسألنا واتساب عن السعر والتوفر.", ask_price: "اسأل عن السعر",
     from: "من", tyres_n: n => n === 1 ? "إطار واحد" : n === 2 ? "إطاران" : `${n} إطارات`,
     tyre_h: "اختر الإطار", tyre_p: "السعر للإطار الواحد، شامل التركيب والترصيص.", warranty: "ضمان", made: "صنع",
     offer: "3+1 مجاناً",
@@ -32,6 +33,7 @@ const TX = {
     car_none: "ماشینت در فهرست نیست؟ در واتساپ بپرس", years: "مدل",
     search_ph: "اسم ماشین را بنویس: کمری، پاترول، تاهو…", popular: "پرطرفدار", brands: "یا شرکت را انتخاب کن", no_match: "ماشینی با این اسم پیدا نشد.", sizes_hit: "سایزها",
     size_h: "سایز را انتخاب کن", size_p: "سایز روی دیواره‌ی تایر نوشته شده، مثل 235/45R18.", size_car: "سایزهای مناسب ماشینت", all_sizes: "همه‌ی سایزها",
+    more_h: "سایزهای دیگر ماشینت", more_p: "قیمتشان هنوز روی سایت نیست. قیمت و موجودی را در واتساپ بپرس.", ask_price: "قیمت را بپرس",
     from: "از", tyres_n: n => `${n.toLocaleString("fa")} تایر`,
     tyre_h: "تایر را انتخاب کن", tyre_p: "قیمت هر حلقه، با نصب و بالانس.", warranty: "ضمانت", made: "ساخت",
     offer: "۳+۱ رایگان",
@@ -54,6 +56,7 @@ const TX = {
     car_none: "Car not listed? Ask us on WhatsApp", years: "Years",
     search_ph: "Type your car: Camry, Patrol, Tahoe…", popular: "Most asked", brands: "Or pick the brand", no_match: "No car found with that name.", sizes_hit: "Sizes",
     size_h: "Choose the size", size_p: "The size is printed on the tyre's side, like 235/45R18.", size_car: "Sizes that fit your car", all_sizes: "Show all sizes",
+    more_h: "Other sizes for your car", more_p: "Not priced on the site yet. Ask us on WhatsApp for price and stock.", ask_price: "Ask for price",
     from: "from", tyres_n: n => `${n} tyre${n === 1 ? "" : "s"}`,
     tyre_h: "Choose your tyre", tyre_p: "Price per tyre, fitting and balancing included.", warranty: "Warranty", made: "Made in",
     offer: "3+1 free",
@@ -194,7 +197,7 @@ function hay(c) {
   return hayCache.get(c);
 }
 const POPULAR = ["Land Cruiser", "Patrol", "Camry", "Tahoe", "Yukon", "LX", "Altima", "Sonata"];
-const carRow = c => `<button class="crow${S.car === c ? " on" : ""}" data-car="${D.cars.indexOf(c)}"><span class="cm"><b dir="ltr">${esc(c.make)} ${esc(c.model)}</b><small><span class="ltr">${esc(carYears(c))}</span></small></span><span class="cs">${c.sizes.map(esc).join("<br>")}</span></button>`;
+const carRow = c => `<button class="crow${S.car === c ? " on" : ""}" data-car="${D.cars.indexOf(c)}"><span class="cm"><b dir="ltr">${esc(c.make)} ${esc(c.model)}</b><small><span class="ltr">${esc(carYears(c))}</span></small></span><span class="cs">${c.sizes.map(esc).join("<br>")}${(c.more || []).length ? `<br><span class="mo">${(c.more || []).map(esc).join("<br>")}</span>` : ""}</span></button>`;
 function carList() {
   const q = norm(S.q);
   if (q) {
@@ -230,7 +233,16 @@ function vSize() {
   const list = sizesNow();
   return `<h2>${esc(t("size_h"))}</h2><p class="sub">${esc(S.car && !S.allSizes ? t("size_car") + ": " + carName(S.car) : t("size_p"))}</p>
   <div class="sizes">${list.map(s => `<button class="card${S.size === s.size ? " on" : ""}" data-size="${esc(s.size)}"><div class="s">${esc(s.size)}</div><div class="p">${esc(t("from"))} <span class="ltr">${esc(num(s.from))}</span> ${esc(t("omr"))}</div><small>${esc(t("tyres_n")(s.count))}</small></button>`).join("")}</div>
+  ${moreSizes()}
   ${S.car && !S.allSizes && D.sizes.length > list.length ? `<div class="alt"><button class="lnk" data-all>${esc(t("all_sizes"))}</button></div>` : ""}`;
+}
+// the car's sizes that have no priced tyre on the site: offered with a WhatsApp question, not a price
+function moreSizes() {
+  const more = S.car && !S.allSizes ? (S.car.more || []) : [];
+  if (!more.length) return "";
+  const ask = sz => waURL(`${t("wa_q")}\n${t("wa_car")}: ${carName(S.car)} ${carYears(S.car)}\n${t("wa_size")}: ${sz}\n\n${t("wa_from")}`);
+  return `<p class="lbl2">${esc(t("more_h"))}</p><p class="sub">${esc(t("more_p"))}</p>
+  <div class="sizes">${more.map(sz => `<a class="card ask" target="_blank" rel="noopener" href="${esc(ask(sz))}"><div class="s">${esc(sz)}</div><div class="p">${esc(t("ask_price"))}</div></a>`).join("")}</div>`;
 }
 
 function vTyre() {
@@ -332,8 +344,9 @@ $("#body").addEventListener("click", e => {
   if (d.car !== undefined) {
     const c = D.cars[+d.car]; if (!c) return;
     S.car = c; S.allSizes = false;
-    if (!c.sizes.includes(S.size)) { S.size = c.sizes.length === 1 ? c.sizes[0] : null; S.tyre = null; }
-    go(c.sizes.length === 1 ? 2 : 1); return;
+    const one = c.sizes.length === 1 && !(c.more || []).length;
+    if (!c.sizes.includes(S.size)) { S.size = one ? c.sizes[0] : null; S.tyre = null; }
+    go(one ? 2 : 1); return;
   }
   if (d.skip !== undefined) { S.car = null; S.allSizes = true; go(1); return; }
   if (d.all !== undefined) { S.allSizes = true; render(); return; }

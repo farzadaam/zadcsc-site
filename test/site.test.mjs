@@ -1,0 +1,49 @@
+// node --test test/*.mjs  (no packages needed)
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { builderData } from "../src/builder.js";
+
+const html = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
+
+test("home size list: tyres with missing numbers add no 'null' or empty choice", () => {
+  const src = html.slice(html.indexOf("const okNum="), html.indexOf("const numSort="));
+  const allSizes = new Function("SIZES", "TIRES", src + "; return allSizes();");
+  const out = allSizes([{ w: "235", p: "45", r: "R18" }], [
+    { width: null, profile: null, rim: "" },
+    { width: "null", profile: "55", rim: "R17" },
+    { width: 265, profile: 65, rim: "r17" },
+    { width: "", profile: "", rim: "R" },
+    { width: "31", profile: "10.50", rim: "R15" },
+  ]);
+  assert.deepEqual(out.map(s => `${s.w}/${s.p}${s.r}`), ["235/45R18", "265/65R17", "31/10.50R15"]);
+  for (const s of out) for (const v of [s.w, s.p, s.r]) assert.ok(v && !/null|undefined/i.test(v), v);
+});
+
+test("fitments_v4.json: every row has a real model, years and well-formed sizes", () => {
+  const rows = JSON.parse(readFileSync(new URL("../public/data/fitments_v4.json", import.meta.url), "utf8"));
+  assert.ok(rows.length > 1000);
+  for (const r of rows) {
+    assert.ok(r.make && r.model, JSON.stringify(r));
+    assert.ok(r.year_from >= 1980 && r.year_to <= 2026 && r.year_from <= r.year_to, JSON.stringify(r));
+    const sizes = JSON.parse(r.tire_sizes);
+    assert.ok(sizes.length > 0 && sizes.every(s => /^\d{3}\/\d{2}R\d{2}$/.test(s)), r.tire_sizes);
+    assert.equal(r.oil_grade, null);
+  }
+  const camry = rows.filter(r => r.make === "Toyota" && r.model === "Camry" && r.year_to >= 2018).flatMap(r => JSON.parse(r.tire_sizes));
+  for (const s of ["215/55R17", "235/45R18", "235/40R19"]) assert.ok(camry.includes(s), s);
+});
+
+test("builderData joins overlapping rows of one generation, keeps model changes apart", () => {
+  const T = [{ id: 1, brand: "A", pattern: "B", sizeText: "285/50R20", price: 77, in_stock: 1 }];
+  const F = [
+    { make: "Toyota", model: "Land Cruiser", year_from: 2007, year_to: 2015, tire_sizes: '["275/65R17","285/60R18","285/50R20"]' },
+    { make: "Toyota", model: "Land Cruiser", year_from: 2008, year_to: 2021, tire_sizes: '["265/65R17","285/60R18"]' },
+    { make: "Toyota", model: "Land Cruiser", year_from: 2015, year_to: 2021, tire_sizes: '["285/65R17"]' },
+    { make: "Toyota", model: "Land Cruiser", year_from: 2021, year_to: 2026, tire_sizes: '["265/65R18","285/50R20"]' },
+  ];
+  const cars = builderData(T, F).cars;
+  assert.deepEqual(cars.map(c => [c.y1, c.y2, c.sizes, c.more]), [
+    [2007, 2026, ["285/50R20"], ["265/65R17", "265/65R18", "275/65R17", "285/60R18", "285/65R17"]],
+  ]);
+});

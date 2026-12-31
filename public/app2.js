@@ -2,7 +2,7 @@
 (function(){
 const T2={
 fa:{nav_car:"خودروی من",hero_cta3:"جستجو با VIN / مدل خودرو",hero_cta4:"رزرو نوبت",car_p:"VIN یا مدل خودرو را وارد کنید تا روغن و سایز تایر مناسب را ببینید.",
-vin_h:"جستجو با شماره شاسی (VIN)",vin_hint:"VIN عدد ۱۷ رقمی روی کارت خودرو (ملکیه) یا پایین شیشه‌ی جلوست.",mm_h:"یا انتخاب دستی مدل",make:"برند",model:"مدل",year:"سال",
+vin_h:"جستجو با شماره شاسی (VIN)",vin_hint:"VIN عدد ۱۷ رقمی روی کارت خودرو (ملکیه) یا پایین شیشه‌ی جلوست.",mm_h:"یا انتخاب دستی مدل",make:"برند",model:"مدل",year:"سال",year_opt:"سال (اختیاری)",
 bk_p:"زمان مراجعه را انتخاب کنید؛ تأیید نوبت را در واتساپ دریافت می‌کنید.",f_name:"نام",f_service:"نوع خدمت",f_date:"تاریخ",f_time:"ساعت",f_note:"توضیحات",bk_send:"ثبت نوبت",bk_ok:"نوبت شما ثبت شد. به‌زودی برای تأیید تماس می‌گیریم.",
 acct_h:"حساب کاربری",acct_p:"سوابق خودرو، سرویس‌ها، سفارش‌ها و نوبت‌های شما.",login:"ورود",register:"ثبت‌نام",password:"رمز عبور",email:"ایمیل (اختیاری)",logout:"خروج",
 my_vehicles:"خودروهای من",add_vehicle:"افزودن خودرو",plate:"پلاک",mileage:"کیلومتر",svc_history:"سابقه‌ی سرویس",my_orders:"سفارش‌ها",my_bookings:"نوبت‌ها",reminders:"سرویس‌های پیش رو",
@@ -15,7 +15,7 @@ svc_tire:"تعویض / نصب تایر",svc_oil:"تعویض روغن",svc_balanc
 e_invalid_phone:"شماره موبایل معتبر نیست.",e_password_short:"رمز باید حداقل ۶ کاراکتر باشد.",e_phone_taken:"این شماره قبلاً ثبت شده؛ وارد شوید.",e_wrong_login:"شماره یا رمز اشتباه است.",e_name_required:"نام را وارد کنید.",e_invalid_vin:"VIN باید ۱۷ کاراکتر باشد (بدون I، O، Q).",e_generic:"خطایی رخ داد؛ دوباره تلاش کنید.",e_invalid_datetime:"تاریخ و ساعت را انتخاب کنید.",
 save_car:"ذخیره در حساب من",saved:"ذخیره شد.",vin_pick:"مدل دقیق از روی VIN مشخص نشد؛ لطفاً مدل و سال را از فهرست بالا انتخاب کنید."},
 ar:{nav_car:"سيارتي",hero_cta3:"ابحث برقم الشاصي / الطراز",hero_cta4:"احجز موعداً",car_p:"أدخل رقم الشاصي أو طراز السيارة لترى الزيت ومقاس الإطار المناسب.",
-vin_h:"البحث برقم الشاصي (VIN)",vin_hint:"رقم VIN مكوّن من 17 خانة، موجود في ملكية السيارة أو أسفل الزجاج الأمامي.",mm_h:"أو اختر الطراز يدوياً",make:"العلامة",model:"الطراز",year:"السنة",
+vin_h:"البحث برقم الشاصي (VIN)",vin_hint:"رقم VIN مكوّن من 17 خانة، موجود في ملكية السيارة أو أسفل الزجاج الأمامي.",mm_h:"أو اختر الطراز يدوياً",make:"العلامة",model:"الطراز",year:"السنة",year_opt:"السنة (اختياري)",
 bk_p:"اختر موعد الزيارة؛ ستصلك رسالة التأكيد عبر واتساب.",f_name:"الاسم",f_service:"نوع الخدمة",f_date:"التاريخ",f_time:"الوقت",f_note:"ملاحظات",bk_send:"تأكيد الحجز",bk_ok:"تم تسجيل موعدك. سنتواصل معك قريباً للتأكيد.",
 acct_h:"حسابي",acct_p:"سجل سياراتك وخدماتك وطلباتك ومواعيدك.",login:"تسجيل الدخول",register:"إنشاء حساب",password:"كلمة المرور",email:"البريد (اختياري)",logout:"خروج",
 my_vehicles:"سياراتي",add_vehicle:"إضافة سيارة",plate:"اللوحة",mileage:"العداد (كم)",svc_history:"سجل الخدمات",my_orders:"الطلبات",my_bookings:"المواعيد",reminders:"الخدمات القادمة",
@@ -28,7 +28,7 @@ svc_tire:"تغيير / تركيب إطارات",svc_oil:"تغيير الزيت",
 e_invalid_phone:"رقم الهاتف غير صحيح.",e_password_short:"كلمة المرور 6 أحرف على الأقل.",e_phone_taken:"الرقم مسجّل مسبقاً؛ سجّل الدخول.",e_wrong_login:"الرقم أو كلمة المرور غير صحيحة.",e_name_required:"أدخل الاسم.",e_invalid_vin:"رقم VIN يجب أن يكون 17 خانة (بدون I وO وQ).",e_generic:"حدث خطأ؛ حاول مجدداً.",e_invalid_datetime:"اختر التاريخ والوقت.",
 save_car:"حفظ في حسابي",saved:"تم الحفظ.",vin_pick:"لم يتحدد الطراز من رقم VIN؛ اختر الطراز والسنة من القائمة أعلاه."},
 en:{nav_car:"My car",hero_cta3:"Search by VIN / model",hero_cta4:"Book a visit",car_p:"Enter your VIN or car model to see the right oil and tire sizes.",
-vin_h:"Search by VIN",vin_hint:"The 17-character VIN is on your registration card (Mulkiya) or at the bottom of the windscreen.",mm_h:"Or choose your model",make:"Make",model:"Model",year:"Year",
+vin_h:"Search by VIN",vin_hint:"The 17-character VIN is on your registration card (Mulkiya) or at the bottom of the windscreen.",mm_h:"Or choose your model",make:"Make",model:"Model",year:"Year",year_opt:"Year (optional)",
 bk_p:"Pick a time to visit; you'll get the confirmation on WhatsApp.",f_name:"Name",f_service:"Service",f_date:"Date",f_time:"Time",f_note:"Notes",bk_send:"Book now",bk_ok:"Your booking is in. We'll contact you shortly to confirm.",
 acct_h:"My account",acct_p:"Your vehicles, service history, orders and bookings.",login:"Sign in",register:"Create account",password:"Password",email:"Email (optional)",logout:"Sign out",
 my_vehicles:"My vehicles",add_vehicle:"Add vehicle",plate:"Plate",mileage:"Mileage (km)",svc_history:"Service history",my_orders:"Orders",my_bookings:"Bookings",reminders:"Upcoming services",
@@ -132,10 +132,11 @@ function showCar(car,fits){
   const name=[car.make,car.model,car.year].filter(Boolean).join(" ");
   const sizes=[...new Set(fits.flatMap(f=>f.tire_sizes||[]))];
   const oils=[...new Set(fits.map(f=>f.oil_grade).filter(Boolean))];
+  const oilFits=fits.filter(f=>f.oil_grade||f.engine);/* rows that carry only tyre sizes have no oil line */
   $("#carRes").innerHTML=`<div class="box2"><h3>${t("car_found")}: <span style="direction:ltr;display:inline-block">${esc(name||"—")}</span></h3>
     <dl class="kv">${car.vin?`<dt>VIN</dt><dd>${esc(car.vin)}</dd>`:""}${car.engine?`<dt>${t("engine")}</dt><dd>${esc(car.engine)}</dd>`:""}${car.body?`<dt>${t("body")}</dt><dd>${esc(car.body)}</dd>`:""}</dl>
     ${fits.length?`<div class="car-res">
-      <div><h3>${t("oil_rec")}</h3>${fits.map(f=>`<div style="margin-bottom:8px"><span class="chipbtn" style="cursor:default">${esc(f.oil_grade||"—")}</span> <small style="color:var(--sub)">${esc([f.engine,f.year_from+"–"+f.year_to,f.notes].filter(Boolean).join(" · "))}${f.oil_capacity_l?` · ${f.oil_capacity_l} L`:""}</small></div>`).join("")}
+      <div><h3>${t("oil_rec")}</h3>${oilFits.map(f=>`<div style="margin-bottom:8px"><span class="chipbtn" style="cursor:default">${esc(f.oil_grade||"—")}</span> <small style="color:var(--sub)">${esc([f.engine,f.year_from+"–"+f.year_to,f.notes].filter(Boolean).join(" · "))}${f.oil_capacity_l?` · ${f.oil_capacity_l} L`:""}</small></div>`).join("")}
         <a class="btn wa" target="_blank" rel="noopener" href="${waURL(t("wa_oil")+" "+oils.join(" / ")+" — "+name)}">${t("ask_oil")}</a></div>
       <div><h3>${t("tire_rec")}</h3>${sizes.map(s=>`<span class="chipbtn" data-size="${esc(s.replace(/^(\d+\/\d+)R(\d+)$/,"$1R$2"))}">${esc(s)}</span>`).join("")}
         <p class="disclaim">${t("allsz_p")}</p></div></div>
@@ -146,6 +147,7 @@ function showCar(car,fits){
   const sc=$("#saveCar");if(sc)sc.onclick=async()=>{await call("/api/me/vehicles",{method:"POST",body:{vin:car.vin,make:car.make,model:car.model,year:car.year}}).catch(()=>{});sc.textContent=t("saved");sc.disabled=true};
   $("#carRes").querySelectorAll("[data-size]").forEach(b=>b.addEventListener("click",()=>{location.hash="#/tires"},{once:false}));
   if(window.afterShowCar)window.afterShowCar(car,fits);
+  const res=$("#carRes");if(res&&res.getBoundingClientRect().top>innerHeight*.6)res.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 }
 
 async function wsFill(car){
