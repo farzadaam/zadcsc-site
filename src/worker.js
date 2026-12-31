@@ -4,6 +4,7 @@
 
 import { GCC_MODELS, MAKES } from "./vehicles.js";
 import { homePage } from "./lang.js";
+import { builderData } from "./builder.js";
 
 const SESSION_DAYS = 30;
 const PBKDF2_ITER = 25000;
@@ -250,6 +251,14 @@ async function api(req, env, url) {
     const { results } = await DB.prepare("SELECT * FROM tires ORDER BY id DESC").all();
     const cut = await stockCutoff(DB);
     return json(results.map(t => ({ ...t, in_stock: effStock(t, cut), vehicles: safeJSON(t.vehicles, []), images: safeJSON(t.images, []) })));
+  }
+  if (p === "/api/builder" && M === "GET") {
+    const [tq, fq, cut] = await Promise.all([
+      DB.prepare("SELECT id, brand, pattern, sizeText, width, profile, rim, price, in_stock, dotYear, offer, warranty, origin, images FROM tires WHERE price > 0").all(),
+      DB.prepare("SELECT make, model, year_from, year_to, tire_sizes FROM fitments").all(),
+      stockCutoff(DB),
+    ]);
+    return json(builderData(tq.results, fq.results, t => effStock(t, cut) === 1), 200, { "cache-control": "public, max-age=300" });
   }
   if (p === "/api/makes" && M === "GET") {
     const { results } = await DB.prepare("SELECT make, model, MIN(year_from) y1, MAX(year_to) y2 FROM fitments GROUP BY make, model ORDER BY make, model").all();

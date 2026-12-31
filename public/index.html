@@ -474,6 +474,10 @@ nav.main a.on{background:transparent;color:var(--on-d);box-shadow:inset 0 -2px 0
 .hx .finder .btn{height:48px;font-weight:600}
 .hx .uslink{color:var(--t2-d);font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--hair-d2)}
 .hx .uslink:hover{color:var(--on-d)}
+.usbuild{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:11px 14px;border:1.5px solid var(--y);border-radius:999px;color:var(--y);font-size:14px;font-weight:700}
+.usbuild svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[dir=rtl] .usbuild svg{transform:scaleX(-1)}
+.usbuild:hover{background:rgba(255,128,0,.1)}
 .hx .uspanel>p{color:var(--t2-d);font-size:14px;margin-bottom:12px}
 
 /* quick links */
@@ -821,6 +825,7 @@ footer h5{font-weight:900}
           <div class="sizehint" id="hsz">— / — R—</div>
           <button class="btn y" id="hgo" data-t="finder_btn"></button>
           <a href="#/car" class="uslink" data-t="us_bycar"></a>
+          <a href="/build" class="usbuild" id="buildLink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h12M12 6l6 6-6 6"/></svg><span data-t="us_build"></span></a>
         </div>
         <div class="uspanel" data-k="oil">
           <p data-t="us_oil_p"></p>
@@ -4273,6 +4278,7 @@ function applyLang(){
   $$("[data-ph]").forEach(el=>el.placeholder=t(el.dataset.ph));
   $$("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
   $$(".waLink").forEach(a=>a.href=waURL(t("wa_hi")));
+  {const bl=document.getElementById("buildLink");if(bl)bl.href="/build?lang="+L;}
   applyTitle();
   buildSelects(); buildUS(); renderAll();
 }
@@ -4607,6 +4613,8 @@ Object.keys(T6).forEach(l=>Object.assign(T[l],T6[l]));
 /* brand kit (Dec 27 2026): location pill */
 const T7={fa:{hx_loc:"صلاله – صنعیه صحلنوت"},ar:{hx_loc:"صلالة – صناعية صحلنوت"},en:{hx_loc:"Salalah – Sahalnoot Industrial"}};
 Object.keys(T7).forEach(l=>Object.assign(T[l],T7[l]));
+const T8={fa:{us_build:"جدید: سفارش تایر قدم‌به‌قدم با قیمت"},ar:{us_build:"جديد: ابنِ طلب تواير سيارتك بالسعر"},en:{us_build:"New: build your tyre order with prices"}};
+Object.keys(T8).forEach(l=>Object.assign(T[l],T8[l]));
 
 /* router */
 function route(){
