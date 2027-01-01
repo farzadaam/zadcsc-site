@@ -789,12 +789,12 @@ footer h5{font-weight:900}
 .px .pi .brd{display:flex;align-items:center;gap:6px}
 .px .hdr{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-top:8px}
 .px .hdr .nm{min-width:0;overflow-wrap:anywhere}
-.px .hdr .bigsz{text-align:start}
+.px .hdr .bigsz{text-align:start;white-space:nowrap;font-size:clamp(24px,7.5vw,40px);line-height:1.15}
 .px .hdr h1{font-size:26px;line-height:1.3;margin:2px 0 4px}
 .px .bigp{flex:none;text-align:end;direction:ltr;line-height:1.05}
 .px .bigp b{display:block;font-size:34px;font-weight:900;color:var(--y);letter-spacing:-.5px}
 .px .bigp small{display:block;font-size:12px;color:var(--sub);font-weight:600;margin-top:4px}
-.px .bigp .ask{font-size:15px;color:#ddd;font-weight:800}
+.px .bigp .ask{display:block;max-width:110px;font-size:13px;line-height:1.35;color:#ddd;font-weight:800;direction:rtl;text-align:end}[dir=ltr] .px .bigp .ask{direction:ltr}
 .px .bigp .rt2[hidden]{display:none}
 .px .bigp .rt2{display:block;margin-top:6px;font-size:13px;color:var(--sub)}
 .px .bigp .rt2 b{display:inline;font-size:13px;color:var(--y);letter-spacing:1px}
