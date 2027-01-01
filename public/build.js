@@ -6,7 +6,7 @@ const TX = {
   ar: {
     title: "ابنِ طلب تواير سيارتك | زاد للإطارات صلالة", loading: "لحظة…", load_err: "ما قدرنا نحمّل القائمة. حدّث الصفحة أو اسألنا واتساب.",
     s0: "السيارة", s1: "المقاس", s2: "الإطار", s3: "الإضافات", s4: "الطلب",
-    car_h: "اختر سيارتك", car_p: "نعرض لك السيارات اللي عندنا لها تواير بسعر واضح.", know_size: "أعرف مقاس الإطار",
+    car_h: "اختر سيارتك", car_p: "اختر سيارتك ونعرض لك كل مقاساتها، واللي سعرها على الموقع يطلع أول.", know_size: "أعرف مقاس الإطار",
     car_none: "سيارتك مو في القائمة؟ اسألنا واتساب", years: "موديل",
     search_ph: "اكتب سيارتك: كامري، باترول، تاهو…", popular: "الأكثر طلباً", brands: "أو اختر الشركة", no_match: "ما لقينا سيارة بهذا الاسم.", sizes_hit: "مقاسات",
     size_h: "اختر المقاس", size_p: "المقاس مكتوب على جنب الإطار، مثل 235/45R18.", size_car: "المقاسات المناسبة لسيارتك", all_sizes: "عرض كل المقاسات",
@@ -29,7 +29,7 @@ const TX = {
   fa: {
     title: "سفارش تایر قدم‌به‌قدم | زاد، صلاله", loading: "یک لحظه…", load_err: "فهرست بار نشد. صفحه را تازه کنید یا در واتساپ بپرسید.",
     s0: "ماشین", s1: "سایز", s2: "تایر", s3: "اضافه‌ها", s4: "سفارش",
-    car_h: "ماشینت را انتخاب کن", car_p: "ماشین‌هایی را نشان می‌دهیم که برایشان تایر با قیمت مشخص داریم.", know_size: "سایز تایر را می‌دانم",
+    car_h: "ماشینت را انتخاب کن", car_p: "ماشینت را انتخاب کن تا همه سایزهایش را ببینی؛ سایزهای قیمت‌دار اول می‌آیند.", know_size: "سایز تایر را می‌دانم",
     car_none: "ماشینت در فهرست نیست؟ در واتساپ بپرس", years: "مدل",
     search_ph: "اسم ماشین را بنویس: کمری، پاترول، تاهو…", popular: "پرطرفدار", brands: "یا شرکت را انتخاب کن", no_match: "ماشینی با این اسم پیدا نشد.", sizes_hit: "سایزها",
     size_h: "سایز را انتخاب کن", size_p: "سایز روی دیواره‌ی تایر نوشته شده، مثل 235/45R18.", size_car: "سایزهای مناسب ماشینت", all_sizes: "همه‌ی سایزها",
@@ -52,7 +52,7 @@ const TX = {
   en: {
     title: "Build your tyre order | Zad Tires Salalah", loading: "One moment…", load_err: "We couldn't load the list. Refresh the page or ask us on WhatsApp.",
     s0: "Car", s1: "Size", s2: "Tyre", s3: "Extras", s4: "Order",
-    car_h: "Choose your car", car_p: "We show the cars we have priced tyres for.", know_size: "I know my tyre size",
+    car_h: "Choose your car", car_p: "Pick your car to see all its sizes; sizes priced on the site come first.", know_size: "I know my tyre size",
     car_none: "Car not listed? Ask us on WhatsApp", years: "Years",
     search_ph: "Type your car: Camry, Patrol, Tahoe…", popular: "Most asked", brands: "Or pick the brand", no_match: "No car found with that name.", sizes_hit: "Sizes",
     size_h: "Choose the size", size_p: "The size is printed on the tyre's side, like 235/45R18.", size_car: "Sizes that fit your car", all_sizes: "Show all sizes",
@@ -197,7 +197,16 @@ function hay(c) {
   return hayCache.get(c);
 }
 const POPULAR = ["Land Cruiser", "Patrol", "Camry", "Tahoe", "Yukon", "LX", "Altima", "Sonata"];
-const carRow = c => `<button class="crow${S.car === c ? " on" : ""}" data-car="${D.cars.indexOf(c)}"><span class="cm"><b dir="ltr">${esc(c.make)} ${esc(c.model)}</b><small><span class="ltr">${esc(carYears(c))}</span></small></span><span class="cs">${c.sizes.map(esc).join("<br>")}${(c.more || []).length ? `<br><span class="mo">${(c.more || []).map(esc).join("<br>")}</span>` : ""}</span></button>`;
+const carRow = c => `<button class="crow${S.car === c ? " on" : ""}" data-car="${D.cars.indexOf(c)}"><span class="cm"><b dir="ltr">${esc(c.make)} ${esc(c.model)}</b><small><span class="ltr">${esc(carYears(c))}</span></small></span><span class="cs">${[...c.sizes.map(esc), ...(c.more || []).slice(0, 4 - Math.min(c.sizes.length, 3)).map(s => `<span class="mo">${esc(s)}</span>`)].join("<br>")}${c.sizes.length + (c.more || []).length > 4 ? `<br><span class="mo">+${c.sizes.length + (c.more || []).length - Math.max(4, c.sizes.length)}</span>` : ""}</span></button>`;
+// after a brand: its models as chips, then the chosen model's generations
+function modelPick() {
+  const mine = D.cars.filter(c => c.make === S.make);
+  const models = [...new Set(mine.map(c => c.model))].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+  if (models.length === 1) S.model = models[0];
+  if (!models.includes(S.model)) S.model = S.car && S.car.make === S.make ? S.car.model : null;
+  return `<div class="makes wrap mdl">${models.map(m => `<button class="chip${m === S.model ? " on" : ""}" data-model="${esc(m)}" dir="ltr">${esc(m)}</button>`).join("")}</div>
+  ${S.model ? `<div class="clist">${mine.filter(c => c.model === S.model).sort((a, b) => b.y2 - a.y2 || b.y1 - a.y1).map(carRow).join("")}</div>` : ""}`;
+}
 function carList() {
   const q = norm(S.q);
   if (q) {
@@ -213,12 +222,13 @@ function carList() {
     return out.join("");
   }
   const makes = [...new Set(D.cars.map(c => c.make))];
-  const pop = POPULAR.flatMap(m => D.cars.filter(c => c.model === m)).slice(0, 6);
+  const pick = m => { const g = D.cars.filter(c => c.model === m); return g.filter(c => c.sizes.length).pop() || g.sort((a, b) => a.y2 - b.y2).pop(); };
+  const pop = POPULAR.map(pick).filter(Boolean).slice(0, 6);
   if (!S.make || !makes.includes(S.make)) S.make = S.car ? S.car.make : null;
   return `${pop.length ? `<p class="lbl2">${esc(t("popular"))}</p><div class="clist">${pop.map(carRow).join("")}</div>` : ""}
   <p class="lbl2">${esc(t("brands"))}</p>
   <div class="makes wrap">${makes.map(m => `<button class="chip${m === S.make ? " on" : ""}" data-make="${esc(m)}" dir="ltr">${esc(m)}</button>`).join("")}</div>
-  ${S.make ? `<div class="clist">${D.cars.filter(c => c.make === S.make).map(carRow).join("")}</div>` : ""}
+  ${S.make ? modelPick() : ""}
   <div class="alt"><a class="lnk wa" target="_blank" rel="noopener" href="${esc(waURL(t("wa_q")))}">${esc(t("car_none"))}</a></div>`;
 }
 function vCar() {
@@ -241,12 +251,12 @@ const askCard = sz => `<a class="card ask" target="_blank" rel="noopener" href="
 const uniq = a => [...new Set(a)];
 // "I know my size": type it, or pick width / profile / rim; priced sizes first, any other size goes to a WhatsApp "ask for price" card
 function finder() {
-  const p = parseSize(S.sq) ? parseSize(S.sq).match(/^(\d{3})\/(\d{2})R(\d{2})$/) : null;
+  const p = parseSize(S.sq) ? parseSize(S.sq).match(/^(\d{3})\/(\d{2})R(\d{2}(?:\.5)?)$/) : null;
   const [w, pr, r] = p ? [p[1], p[2], p[3]] : [S.pw || "", S.pp || "", S.pr || ""];
   const all = uniq([...D.known, ...D.sizes.map(s => s.size)]);
   const ws = uniq(all.map(k => k.slice(0, 3))).sort();
   const ps = uniq(all.filter(k => k.startsWith(w + "/")).map(k => k.slice(4, 6))).sort();
-  const rs = uniq(all.filter(k => k.startsWith(`${w}/${pr}R`)).map(k => k.slice(-2))).sort();
+  const rs = uniq(all.filter(k => k.startsWith(`${w}/${pr}R`)).map(k => k.split("R")[1])).sort((a, b) => parseFloat(a) - parseFloat(b));
   const sel = (id, lab, opts, v, dis) => `<label class="pk"><span>${esc(t(lab))}</span><select id="${id}" ${dis ? "disabled" : ""}><option value="">—</option>${uniq(v && !opts.includes(v) ? [v, ...opts] : opts).map(o => `<option${o === v ? " selected" : ""}>${esc(o)}</option>`).join("")}</select></label>`;
   return `<p class="lbl2">${esc(t("find_h"))}</p><p class="sub">${esc(t("find_p"))}</p>
   <div class="sb"><input id="sizeQ" type="search" dir="ltr" autocomplete="off" inputmode="text" maxlength="20" placeholder="${esc(t("find_ph"))}" value="${esc(S.sq)}"></div>
@@ -369,7 +379,8 @@ $("#body").addEventListener("click", e => {
   const b = e.target.closest("button,a");
   if (!b) return;
   const d = b.dataset;
-  if (d.make) { S.make = S.make === d.make ? null : d.make; $("#carList").innerHTML = carList(); return; }
+  if (d.make) { S.make = S.make === d.make ? null : d.make; S.model = null; $("#carList").innerHTML = carList(); return; }
+  if (d.model) { S.model = S.model === d.model ? null : d.model; $("#carList").innerHTML = carList(); return; }
   if (d.car !== undefined) {
     const c = D.cars[+d.car]; if (!c) return;
     S.car = c; S.allSizes = false;
@@ -403,7 +414,7 @@ $("#body").addEventListener("input", e => {
 });
 $("#body").addEventListener("change", e => {
   const id = e.target.id; if (!/^pk[WPR]$/.test(id)) return;
-  const p = (parseSize(S.sq) || "").match(/^(\d{3})\/(\d{2})R(\d{2})$/);
+  const p = (parseSize(S.sq) || "").match(/^(\d{3})\/(\d{2})R(\d{2}(?:\.5)?)$/);
   if (p) { S.pw = p[1]; S.pp = p[2]; S.pr = p[3]; }
   const v = e.target.value;
   if (id === "pkW") { S.pw = v; S.pp = ""; S.pr = ""; }
@@ -441,7 +452,7 @@ stage();
 fetch("/api/builder", { headers: { accept: "application/json" } })
   .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
   .then(d => {
-    D = { tyres: Array.isArray(d.tyres) ? d.tyres : [], sizes: Array.isArray(d.sizes) ? d.sizes : [], cars: Array.isArray(d.cars) ? d.cars : [], known: Array.isArray(d.known) ? d.known.filter(k => /^\d{3}\/\d{2}R\d{2}$/.test(k)) : [] };
+    D = { tyres: Array.isArray(d.tyres) ? d.tyres : [], sizes: Array.isArray(d.sizes) ? d.sizes : [], cars: Array.isArray(d.cars) ? d.cars : [], known: Array.isArray(d.known) ? d.known.filter(k => /^\d{3}\/\d{2}R\d{2}(\.5)?$/.test(k)) : [] };
     const sz = qs.get("size");
     if (sz && D.sizes.some(s => s.size === sz)) { S.size = sz; S.allSizes = true; S.step = 2; }
     applyLang();

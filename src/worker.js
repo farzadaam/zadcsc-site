@@ -185,6 +185,8 @@ async function ensureFitImport(env, origin) {
   await importFitFile(env, origin, "fitments_import_v3", "/data/fitments_v3.json", null);
   // v4: factory tyre sizes for every model by generation (Dec 2026); no oil data in these rows
   await importFitFile(env, origin, "fitments_import_v4", "/data/fitments_v4.json", null);
+  // v5: more models sold in Oman (new Chinese brands, trucks and buses), Jan 2027
+  await importFitFile(env, origin, "fitments_import_v5", "/data/fitments_v5.json", null);
 }
 async function importFitFile(env, origin, KEY, file, pre) {
   // a read first, so a finished import costs no write on every request

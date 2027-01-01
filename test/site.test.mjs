@@ -27,7 +27,7 @@ test("fitments_v4.json: every row has a real model, years and well-formed sizes"
     assert.ok(r.make && r.model, JSON.stringify(r));
     assert.ok(r.year_from >= 1980 && r.year_to <= 2026 && r.year_from <= r.year_to, JSON.stringify(r));
     const sizes = JSON.parse(r.tire_sizes);
-    assert.ok(sizes.length > 0 && sizes.every(s => /^\d{3}\/\d{2}R\d{2}$/.test(s)), r.tire_sizes);
+    assert.ok(sizes.length > 0 && sizes.every(s => /^\d{3}\/\d{2}R\d{2}(\.5)?$/.test(s)), r.tire_sizes);
     assert.equal(r.oil_grade, null);
   }
   const camry = rows.filter(r => r.make === "Toyota" && r.model === "Camry" && r.year_to >= 2018).flatMap(r => JSON.parse(r.tire_sizes));
@@ -44,7 +44,8 @@ test("builderData joins overlapping rows of one generation, keeps model changes 
   ];
   const cars = builderData(T, F).cars;
   assert.deepEqual(cars.map(c => [c.y1, c.y2, c.sizes, c.more]), [
-    [2007, 2026, ["285/50R20"], ["265/65R17", "265/65R18", "275/65R17", "285/60R18", "285/65R17"]],
+    [2007, 2021, ["285/50R20"], ["265/65R17", "275/65R17", "285/65R17", "285/60R18"]],
+    [2021, 2026, ["285/50R20"], ["265/65R18"]],
   ]);
 });
 
@@ -58,4 +59,14 @@ test("I know my size: typed sizes are read in any common way, and every known si
   );
   assert.deepEqual(d.known, ["215/55R17", "265/65R17", "235/45R18"]);
   assert.deepEqual(d.sizes.map(s => s.size), ["235/45R18"]);
+});
+
+test("truck sizes with .5 rims are read and sorted after the same whole rim", async () => {
+  const { sizeKey, bySize } = await import("../src/builder.js");
+  const { parseSize } = await import("../public/build-core.js");
+  assert.equal(sizeKey("215/75R17.5 126/124M"), "215/75R17.5");
+  assert.equal(sizeKey("315/80R22.5"), "315/80R22.5");
+  assert.equal(sizeKey("235/45R18 94W"), "235/45R18");
+  assert.equal(parseSize("215/75R17.5"), "215/75R17.5");
+  assert.deepEqual(["315/80R22.5", "235/45R18", "215/75R17.5", "265/65R17"].sort(bySize), ["265/65R17", "215/75R17.5", "235/45R18", "315/80R22.5"]);
 });

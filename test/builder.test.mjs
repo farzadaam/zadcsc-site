@@ -44,11 +44,12 @@ test("builderData keeps only priced, in-stock tyres with a real size", () => {
   assert.deepEqual(d.sizes, [{ size: "235/45R18", count: 2, from: 43 }, { size: "285/50R20", count: 1, from: 77 }]);
 });
 
-test("builderData lists cars only when a size has a priced tyre, merging year ranges", () => {
+test("builderData lists every car generation, priced sizes in sizes and the rest in more, merging year ranges", () => {
   const d = builderData(T, F, inStock);
   assert.deepEqual(d.cars, [
     { make: "Toyota", model: "Camry", y1: 2018, y2: 2026, sizes: ["235/45R18"], more: ["215/55R17", "235/40R19"] },
     { make: "Toyota", model: "Land Cruiser", y1: 2008, y2: 2021, sizes: ["285/50R20"], more: ["285/60R18"] },
+    { make: "Toyota", model: "Land Cruiser", y1: 2022, y2: 2026, sizes: [], more: ["265/65R18"] },
   ]);
 });
 
