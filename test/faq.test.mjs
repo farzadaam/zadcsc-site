@@ -62,6 +62,8 @@ test("structured data: shop + FAQPage parse, match the visible answers, carry no
     assert.equal(faq.mainEntity.length, 12 - waiting, l);
   }
   assert.ok(JSON.stringify(faqLd("ar", TYRES)).includes("43.000"));
+  // Zaad's answers are in: no orange placeholder box left on any page
+  for (const l of ["ar", "en", "fa"]) assert.ok(!faqPage(l, TYRES).includes('class="ph"'), l);
 });
 
 test("shop data: hours as Zaad gave them, address, phone, map", () => {

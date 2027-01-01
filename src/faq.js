@@ -20,8 +20,16 @@ export const PH = {
     en: "We're open every day from 9:00 AM to 11:30 PM, and on Friday from 5:00 PM to 11:30 PM (Oman time).",
     fa: "هر روز از ساعت ۹ صبح تا ۱۱:۳۰ شب باز هستیم، و جمعه‌ها از ساعت ۵ عصر تا ۱۱:۳۰ شب (به وقت عمان).",
   },
-  pay: { ar: null, en: null, fa: null },     // cash only, or card too (the shop has card machines)
-  oil: { ar: null, en: null, fa: null },     // oil change price
+  pay: {                                     // cash or card (card machines at Bank Sohar and Bank Dhofar), no instalments
+    ar: "تقدر تدفع نقدًا أو بالبطاقة.",
+    en: "You can pay cash or by card.",
+    fa: "می‌توانی نقدی یا با کارت پرداخت کنی.",
+  },
+  oil: {                                     // 5 rial when the customer brings the oil; free with the shop's oil (Zaad)
+    ar: "وإذا جبت الزيت معك، أجرة التبديل مع كل هذي الخدمات 5 ر.ع.",
+    en: "If you bring your own oil, the oil change with all of this costs 5 OMR.",
+    fa: "اگر روغن را خودت بیاوری، تعویض روغن با همه‌ی این خدمات ۵ ریال است.",
+  },
 };
 const PH_LABEL = {
   hours: { ar: "ساعات الدوام: بانتظار تأكيد زاد", en: "Opening hours: waiting for Zaad", fa: "ساعت کاری: منتظر تأیید زاد" },
