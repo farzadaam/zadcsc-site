@@ -5,6 +5,7 @@
 import { GCC_MODELS, MAKES } from "./vehicles.js";
 import { homePage } from "./lang.js";
 import { builderData } from "./builder.js";
+import { faqLangOf, faqPage, FAQ_PATHS, FAQ_CSP } from "./faq.js";
 
 const SESSION_DAYS = 30;
 const PBKDF2_ITER = 25000;
@@ -633,6 +634,38 @@ async function admin(req, env, url, p, M, me) {
   return bad("not_found", 404);
 }
 
+/* ---------------- FAQ page (/faq, /en/faq, /fa/faq) ---------------- */
+// Priced, in-stock tyres for the FAQ price answer: one small read, kept 5 minutes per worker.
+let faqCache = { at: 0, tyres: null };
+async function faqTyres(env) {
+  if (faqCache.tyres && Date.now() - faqCache.at < 300000) return faqCache.tyres;
+  const [tq, cut] = await Promise.all([
+    env.DB.prepare("SELECT id, brand, pattern, sizeText, width, profile, rim, price, in_stock, dotYear, offer, warranty, origin, images FROM tires WHERE price > 0").all(),
+    stockCutoff(env.DB),
+  ]);
+  const tyres = builderData(tq.results, [], t => effStock(t, cut) === 1).tyres;
+  faqCache = { at: Date.now(), tyres };
+  return tyres;
+}
+async function faqRoute(req, env, url, lang) {
+  if (url.pathname !== FAQ_PATHS[lang]) return Response.redirect(`${url.origin}${FAQ_PATHS[lang]}`, 301);
+  let tyres = [];
+  try { tyres = await faqTyres(env); } catch (e) { tyres = []; } // page still works, with "prices are on each tyre page"
+  const html = faqPage(lang, tyres);
+  return new Response(req.method === "HEAD" ? null : html, {
+    headers: {
+      "content-type": "text/html; charset=UTF-8",
+      "content-language": lang,
+      "cache-control": "public, max-age=300",
+      "content-security-policy": FAQ_CSP,
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-frame-options": "SAMEORIGIN",
+      "permissions-policy": "camera=(), microphone=(), geolocation=()",
+    },
+  });
+}
+
 /* ---------------- entry ---------------- */
 export default {
   async fetch(req, env) {
@@ -650,6 +683,8 @@ export default {
       try { return await api(req, env, url); }
       catch (e) { return json({ error: "server_error" }, 500); }
     }
+    const faqLang = faqLangOf(url.pathname);
+    if (faqLang && (req.method === "GET" || req.method === "HEAD")) return faqRoute(req, env, url, faqLang);
     if ((url.pathname === "/" || url.pathname === "/index.html") && (req.method === "GET" || req.method === "HEAD")) {
       try { return await homePage(req, env, url); }
       catch (e) { return env.ASSETS.fetch(req); }
