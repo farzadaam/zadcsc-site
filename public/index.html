@@ -788,7 +788,8 @@ footer h5{font-weight:900}
 .px .gal .th img{width:100%;height:100%;object-fit:cover}
 .px .pi .brd{display:flex;align-items:center;gap:6px}
 .px .hdr{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-top:8px}
-.px .hdr .nm{min-width:0}
+.px .hdr .nm{min-width:0;overflow-wrap:anywhere}
+.px .hdr .bigsz{text-align:start}
 .px .hdr h1{font-size:26px;line-height:1.3;margin:2px 0 4px}
 .px .bigp{flex:none;text-align:end;direction:ltr;line-height:1.05}
 .px .bigp b{display:block;font-size:34px;font-weight:900;color:var(--y);letter-spacing:-.5px}
@@ -4631,7 +4632,7 @@ function tireMain(x,imgs,title,sz,rows){
   const och=y=>`<a class="och" href="#/tire/${+y.id}"><span dir="ltr">${esc(y.brand)}${y.pattern?" "+esc(y.pattern):""}</span>${+y.price>0?`<small>${(+y.price).toFixed(3)} ${esc(t("omr_s"))}</small>`:`<small class="na">${esc(t("ask"))}</small>`}</a>`;
   return `<div class="px">
     <div class="gal">
-      <div class="main">${imgs.length?`<img src="${esc(imgs[gi])}" alt="${esc(x.brand+" "+title)}">`:tireSVG}
+      <div class="main">${imgs.length?`<img src="${esc(imgs[gi])}" alt="${esc(x.brand+" "+title)}" onerror="this.replaceWith(document.createRange().createContextualFragment(tireSVG))">`:tireSVG}
         <a class="bk2" href="#/tires" aria-label="${esc(t("nav_tires"))}">${ICO_BACK}</a>
         ${imgs.length>1?`<button class="nav2 pv" data-gs="-1" aria-label="‹">‹</button><button class="nav2 nx2" data-gs="1" aria-label="›">›</button><div class="dots">${imgs.map((u,i)=>`<button data-gi="${i}" class="${i===gi?"on":""}" aria-label="${i+1}"></button>`).join("")}</div>`:""}
       </div>
@@ -4640,7 +4641,7 @@ function tireMain(x,imgs,title,sz,rows){
     <div class="pi">
       ${tagRow(x,false)}
       <div class="hdr"><div class="nm">
-        <div class="brd">${brandLine(x)}${esc(x.brand)}</div><h1 dir="auto">${esc(title)}</h1><div class="bigsz">${esc(sz)}</div>
+        <div class="brd">${brandLine(x)}${esc(x.brand)}</div><h1 dir="auto">${esc(title)}</h1><div class="bigsz" dir="ltr">${esc(sizeOf(x)||sz)}</div>
       </div>
       <div class="bigp">${priced?`<b>${(+x.price).toFixed(3)}</b><small>${esc(t("omr_tyre"))}</small>`:`<span class="ask">${esc(t("price_ask"))}</span>`}
         <span class="rt2" id="rtp" hidden></span></div></div>
@@ -4799,7 +4800,7 @@ const T8={fa:{us_build:"جدید: سفارش تایر قدم‌به‌قدم ب�
 Object.keys(T8).forEach(l=>Object.assign(T[l],T8[l]));
 /* product page v2 */
 const T9={
-fa:{tag_3p1:"پیشنهاد ۳+۱",tag_war:n=>`ضمانت ${n.toLocaleString("fa")} سال`,price_ask:"قیمت با استعلام",incl_fit:"قیمت هر حلقه، با نصب و بالانس.",opt_sizes:"سایزهای دیگر همین تایر",opt_brands:"برندهای دیگر در همین سایز",opt_extras:"خدمات اضافه",x_bal:"بالانس چرخ",x_incl:"در قیمت",x_al:"تنظیم فرمان (میزان)",x_tp:"سنسور باد (TPMS)",x_req:"با استعلام",x_plus:"+ اضافه‌ها با استعلام",total_w:"جمع",free_w:"حلقه رایگان",free_n:n=>`${n.toLocaleString("fa")} حلقه رایگان`,omr_s:"ریال",order_wa:"سفارش در واتساپ",ask_price:"قیمت را بپرس",wa_order:"سلام، می‌خواهم این تایر را سفارش بدهم:"},
+fa:{tag_3p1:"پیشنهاد \u2066۳+۱\u2069",tag_war:n=>`ضمانت ${n.toLocaleString("fa")} سال`,price_ask:"قیمت با استعلام",incl_fit:"قیمت هر حلقه، با نصب و بالانس.",opt_sizes:"سایزهای دیگر همین تایر",opt_brands:"برندهای دیگر در همین سایز",opt_extras:"خدمات اضافه",x_bal:"بالانس چرخ",x_incl:"در قیمت",x_al:"تنظیم فرمان (میزان)",x_tp:"سنسور باد (TPMS)",x_req:"با استعلام",x_plus:"+ اضافه‌ها با استعلام",total_w:"جمع",free_w:"حلقه رایگان",free_n:n=>`${n.toLocaleString("fa")} حلقه رایگان`,omr_s:"ریال",order_wa:"سفارش در واتساپ",ask_price:"قیمت را بپرس",wa_order:"سلام، می‌خواهم این تایر را سفارش بدهم:"},
 ar:{tag_3p1:"عرض 3+1",tag_war:n=>`ضمان ${n} ${n===1?"سنة":n===2?"سنتين":"سنوات"}`,price_ask:"السعر عند الاستفسار",incl_fit:"السعر للإطار الواحد، شامل التركيب والترصيص.",opt_sizes:"مقاسات أخرى لنفس الإطار",opt_brands:"ماركات أخرى بنفس المقاس",opt_extras:"خدمات إضافية",x_bal:"ترصيص الإطارات",x_incl:"مشمول",x_al:"ضبط الميزان",x_tp:"حساس الهواء (TPMS)",x_req:"عند الاستفسار",x_plus:"+ الإضافات عند الاستفسار",total_w:"المجموع",free_w:"إطار مجاني",free_n:n=>n===1?"إطار مجاني":`${n} إطارات مجاناً`,omr_s:"ر.ع.",order_wa:"اطلب عبر واتساب",ask_price:"اسأل عن السعر",wa_order:"مرحبا، أبغى أطلب هذا الإطار:"},
 en:{tag_3p1:"3+1 offer",tag_war:n=>`${n}-year warranty`,price_ask:"Price on request",incl_fit:"Price per tyre, fitting and balancing included.",opt_sizes:"Other sizes of this tyre",opt_brands:"Other brands in this size",opt_extras:"Extra services",x_bal:"Wheel balancing",x_incl:"included",x_al:"Wheel alignment",x_tp:"Pressure sensor (TPMS)",x_req:"on request",x_plus:"+ extras on request",total_w:"Total",free_w:"free",free_n:n=>`${n} free`,omr_s:"OMR",order_wa:"Order on WhatsApp",ask_price:"Ask for price",wa_order:"Hello, I'd like to order this tyre:"}};
 Object.keys(T9).forEach(l=>Object.assign(T[l],T9[l]));
