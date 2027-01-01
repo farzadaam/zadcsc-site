@@ -344,7 +344,7 @@ function render() {
   if (S.step === 2) {
     for (const x of tyresNow()) {
       const holder = document.querySelector(`[data-ph="${x.id}"]`);
-      const im = photo(x.img || null, "", "");
+      const im = photo(thumbOf(x.img), "", "");
       if (!holder) continue;
       if (im) { im.loading = "lazy"; im.onerror = () => { im.onerror = () => { holder.innerHTML = TYRE_SVG(""); }; im.src = x.img; }; holder.appendChild(im); }
       else holder.innerHTML = TYRE_SVG("");
