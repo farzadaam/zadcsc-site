@@ -1,0 +1,84 @@
+{
+  "errors": [],
+  "checks": [
+    {
+      "lang": "ar",
+      "overflowX": 0,
+      "questions": 12,
+      "prices": [
+        "235/45R18 Nexen N'FERA Supreme 43.000 ر.ع. للإطار",
+        "235/45R18 Toyo Proxes Comfort PXCR1 53.000 ر.ع. للإطار",
+        "235/45R18 Bridgestone Turanza ER33 65.000 ر.ع. للإطار",
+        "265/55R20 MatraX DOMEC 62.500 ر.ع. للإطار",
+        "275/60R20 Continental CrossContact H/T 88.000 ر.ع. للإطار",
+        "285/50R20 Continental PremiumContact 6 77.000 ر.ع. للإطار عرض 3+1: اشترِ 3 واحصل على الرابع مجانًا"
+      ],
+      "placeholders": [
+        "[سعر تبديل الزيت: بانتظار زاد]",
+        "[نقدًا فقط أو بالبطاقة أيضًا: بانتظار تأكيد زاد]"
+      ],
+      "ld": [
+        "TireShop,AutoRepair",
+        "FAQPage:10"
+      ]
+    },
+    {
+      "lang": "fa",
+      "overflowX": 0,
+      "questions": 12,
+      "prices": [
+        "235/45R18 Nexen N'FERA Supreme ۴۳.۰۰۰ ریال هر حلقه",
+        "235/45R18 Toyo Proxes Comfort PXCR1 ۵۳.۰۰۰ ریال هر حلقه",
+        "235/45R18 Bridgestone Turanza ER33 ۶۵.۰۰۰ ریال هر حلقه",
+        "265/55R20 MatraX DOMEC ۶۲.۵۰۰ ریال هر حلقه",
+        "275/60R20 Continental CrossContact H/T ۸۸.۰۰۰ ریال هر حلقه",
+        "285/50R20 Continental PremiumContact 6 ۷۷.۰۰۰ ریال هر حلقه پیشنهاد ۳+۱: سه حلقه بخر، چهارمی رایگان"
+      ],
+      "placeholders": [
+        "[قیمت تعویض روغن: منتظر زاد]",
+        "[فقط نقدی یا کارت هم: منتظر تأیید زاد]"
+      ],
+      "ld": [
+        "TireShop,AutoRepair",
+        "FAQPage:10"
+      ]
+    },
+    {
+      "lang": "en",
+      "overflowX": 0,
+      "questions": 12,
+      "prices": [
+        "235/45R18 Nexen N'FERA Supreme 43.000 OMR per tyre",
+        "235/45R18 Toyo Proxes Comfort PXCR1 53.000 OMR per tyre",
+        "235/45R18 Bridgestone Turanza ER33 65.000 OMR per tyre",
+        "265/55R20 MatraX DOMEC 62.500 OMR per tyre",
+        "275/60R20 Continental CrossContact H/T 88.000 OMR per tyre",
+        "285/50R20 Continental PremiumContact 6 77.000 OMR per tyre 3+1 offer: buy 3, get the 4th free"
+      ],
+      "placeholders": [
+        "[Oil change price: waiting for Zaad]",
+        "[Cash only, or card too: waiting for Zaad]"
+      ],
+      "ld": [
+        "TireShop,AutoRepair",
+        "FAQPage:10"
+      ]
+    },
+    {
+      "lang": "ar",
+      "home": true,
+      "faqLink": [
+        "/faq",
+        "الأسئلة الشائعة"
+      ]
+    },
+    {
+      "lang": "en",
+      "home": true,
+      "faqLink": [
+        "/en/faq",
+        "FAQ"
+      ]
+    }
+  ]
+}
