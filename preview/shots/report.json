@@ -13,13 +13,10 @@
         "275/60R20 Continental CrossContact H/T 88.000 ر.ع. للإطار",
         "285/50R20 Continental PremiumContact 6 77.000 ر.ع. للإطار عرض 3+1: اشترِ 3 واحصل على الرابع مجانًا"
       ],
-      "placeholders": [
-        "[سعر تبديل الزيت: بانتظار زاد]",
-        "[نقدًا فقط أو بالبطاقة أيضًا: بانتظار تأكيد زاد]"
-      ],
+      "placeholders": [],
       "ld": [
         "TireShop,AutoRepair",
-        "FAQPage:10"
+        "FAQPage:12"
       ]
     },
     {
@@ -34,13 +31,10 @@
         "275/60R20 Continental CrossContact H/T ۸۸.۰۰۰ ریال هر حلقه",
         "285/50R20 Continental PremiumContact 6 ۷۷.۰۰۰ ریال هر حلقه پیشنهاد ۳+۱: سه حلقه بخر، چهارمی رایگان"
       ],
-      "placeholders": [
-        "[قیمت تعویض روغن: منتظر زاد]",
-        "[فقط نقدی یا کارت هم: منتظر تأیید زاد]"
-      ],
+      "placeholders": [],
       "ld": [
         "TireShop,AutoRepair",
-        "FAQPage:10"
+        "FAQPage:12"
       ]
     },
     {
@@ -55,13 +49,10 @@
         "275/60R20 Continental CrossContact H/T 88.000 OMR per tyre",
         "285/50R20 Continental PremiumContact 6 77.000 OMR per tyre 3+1 offer: buy 3, get the 4th free"
       ],
-      "placeholders": [
-        "[Oil change price: waiting for Zaad]",
-        "[Cash only, or card too: waiting for Zaad]"
-      ],
+      "placeholders": [],
       "ld": [
         "TireShop,AutoRepair",
-        "FAQPage:10"
+        "FAQPage:12"
       ]
     },
     {
