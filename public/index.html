@@ -768,7 +768,8 @@ footer h5{font-weight:900}
 .pc .nmr .pp{flex:none;text-align:end;direction:ltr;line-height:1.1}
 .pc .nmr .pp b{display:block;font-size:22px;font-weight:900;color:var(--y)}
 .pc .nmr .pp small{font-size:11px;color:var(--sub);font-weight:600}
-.px{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:start}
+.px{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:start}
+.px>*{min-width:0}
 .px .gal{position:relative}
 .px .gal .main{aspect-ratio:1;border-radius:var(--r);background:radial-gradient(60% 60% at 50% 50%,rgba(255,128,0,.22),transparent 70%),#0E0E0E;display:grid;place-items:center;overflow:hidden;border:1px solid var(--hair-l);position:relative}
 .px .gal .main img{width:100%;height:100%;object-fit:contain}
@@ -793,6 +794,7 @@ footer h5{font-weight:900}
 .px .bigp b{display:block;font-size:34px;font-weight:900;color:var(--y);letter-spacing:-.5px}
 .px .bigp small{display:block;font-size:12px;color:var(--sub);font-weight:600;margin-top:4px}
 .px .bigp .ask{font-size:15px;color:#ddd;font-weight:800}
+.px .bigp .rt2[hidden]{display:none}
 .px .bigp .rt2{display:block;margin-top:6px;font-size:13px;color:var(--sub)}
 .px .bigp .rt2 b{display:inline;font-size:13px;color:var(--y);letter-spacing:1px}
 .px .incl{font-size:13px;color:var(--sub);margin:6px 0 0}
@@ -835,11 +837,12 @@ body.buybar{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 body.buybar .fab{bottom:calc(132px + env(safe-area-inset-bottom))}
 body.buybar .fab.ig{display:none}
 @media (max-width:860px){
-  .px{grid-template-columns:1fr;gap:14px}
+  .px{grid-template-columns:minmax(0,1fr);gap:14px}
   body.buybar #p-item .blk{padding-top:0!important}
   body.buybar #p-item .crumb{display:none}
   .px .gal{margin-inline:-20px}
-  .px .gal .main{aspect-ratio:1/1;border-radius:0;border:0;max-height:76svh}
+  .px .gal .main{aspect-ratio:auto;height:min(100vw,50svh);border-radius:0;border:0}
+  .px .gal .main img{object-fit:cover}
   .px .gal .th{display:none}
   .px .hdr h1{font-size:22px}
   .px .bigp b{font-size:30px}
@@ -4506,8 +4509,7 @@ function card(x){
       ${tagRow(x,true)}
       <div class="nmr"><h3 data-open="${x.id}">${esc(x.pattern||x.sizeText)}</h3>${+x.price>0?`<div class="pp"><b>${(+x.price).toFixed(3)}</b><small>${esc(t("omr_tyre"))}</small></div>`:""}</div>
       <div class="szr"><div class="sz">${esc(sizeOf(x))}</div>${specChips(x)}</div>
-      ${x.reviews?`<div class="stars">${stars(x.rating)} <small>(${x.reviews} ${t("reviews")})</small></div>`:""}
-      ${x.warranty?`<span class="war">${esc(x.warranty)}</span>`:""}
+        ${x.warranty?`<span class="war">${esc(x.warranty)}</span>`:""}
       <div class="act">${x.out?`<a class="btn wa" target="_blank" rel="noopener" href="${waURL(t("wa_oos")+"\n"+x.brand+" "+(x.pattern||"")+" — "+(x.sizeText||sizeOf(x)))}">${t("ask")}</a>`:`<button class="btn y" data-add="${x.id}">+ ${t("add")}</button>`}<button class="btn o" style="color:var(--txt);border-color:#ccc" data-open="${x.id}">${t("details")}</button></div>
     </div></div>`;
 }
@@ -4641,7 +4643,7 @@ function tireMain(x,imgs,title,sz,rows){
         <div class="brd">${brandLine(x)}${esc(x.brand)}</div><h1 dir="auto">${esc(title)}</h1><div class="bigsz">${esc(sz)}</div>
       </div>
       <div class="bigp">${priced?`<b>${(+x.price).toFixed(3)}</b><small>${esc(t("omr_tyre"))}</small>`:`<span class="ask">${esc(t("price_ask"))}</span>`}
-        ${x.reviews>0?`<span class="rt2"><b>★</b> ${(+x.rating).toFixed(1)} · <a href="#rvs" data-goto="rvs">${+x.reviews} ${esc(t("reviews"))}</a></span>`:""}</div></div>
+        <span class="rt2" id="rtp" hidden></span></div></div>
       ${priced?`<p class="incl">${esc(t("incl_fit"))}</p>`:""}
       ${x.out?`<div><span class="oosbig">${t("oos")}</span><p style="color:var(--sub);margin-top:8px">${t("oos_p")}</p></div>`:""}
       <div class="szr" style="margin-top:10px">${specChips(x)}</div>
@@ -4743,14 +4745,18 @@ function renderItem(type,id){
   const ia=$("#iadd");if(ia)ia.onclick=()=>addCart(id,ITEM.q,type,ITEM.s);
   $("#rvForm").onsubmit=async e=>{e.preventDefault();const f=e.target;if(!ITEM.star){$("#rvMsg").className="msg err";$("#rvMsg").textContent=t("rev_pick");return}
     try{const r=await fetch("/api/reviews",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({type,id,rating:ITEM.star,name:f.name.value,text:f.text.value})});const j=await r.json().catch(()=>({}));
-      if(!r.ok)throw new Error(j.error||"x");f.reset();ITEM.star=0;$$("#stp button").forEach(b=>b.classList.remove("on"));$("#rvMsg").className="msg ok";$("#rvMsg").textContent=t("rev_ok")}
+      if(!r.ok)throw new Error(j.error||"x");f.reset();delete RVC[type+":"+id];ITEM.star=0;$$("#stp button").forEach(b=>b.classList.remove("on"));$("#rvMsg").className="msg ok";$("#rvMsg").textContent=t("rev_ok")}
     catch(er){$("#rvMsg").className="msg err";$("#rvMsg").textContent=er.message==="too_many_attempts"?t("rev_limit"):t("e_generic")}};
 }
+const RVC={};// reviews kept 60s so a tap on quantity or an option doesn't ask the server again
 async function loadReviews(type,id){
-  let l=[];try{const r=await fetch(`/api/reviews?type=${type}&id=${id}`);if(r.ok)l=await r.json()}catch(e){}
+  const k=type+":"+id,c=RVC[k];let l=[];
+  if(c&&Date.now()-c.at<60000)l=c.l;else{try{const r=await fetch(`/api/reviews?type=${type}&id=${id}`);if(r.ok){l=await r.json();RVC[k]={l,at:Date.now()}}}catch(e){}}
   const el=$("#rvList");if(!el)return;
   if(!l.length){el.innerHTML=`<p style="color:var(--sub)">${t("rev_none")}</p>`;return}
   const avg=l.reduce((s,r)=>s+r.rating,0)/l.length;
+  // rating next to the price: only from real approved reviews
+  const rp=$("#rtp");if(rp){rp.innerHTML=`<b>★</b> ${avg.toFixed(1)} · <a href="#rvs" data-goto="rvs">${l.length} ${esc(t("reviews"))}</a>`;rp.hidden=false}
   el.innerHTML=`<div class="rsum"><div class="n">${avg.toFixed(1)}</div><div><b style="color:var(--y);font-size:20px;letter-spacing:1px">${stars(avg)}</b><div style="color:var(--sub);font-size:14px">${l.length} ${t("reviews")}</div></div></div>`+
     l.map(r=>`<div class="rv"><div class="hd"><span><strong>${esc(r.name)}</strong> · <b>${stars(r.rating)}</b></span><small style="color:var(--sub)">${esc((r.created_at||"").slice(0,10))}</small></div>${r.text?`<p>${esc(r.text)}</p>`:""}</div>`).join("");
 }

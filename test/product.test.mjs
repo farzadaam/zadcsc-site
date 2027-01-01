@@ -30,7 +30,9 @@ test("no made-up 'best seller' tag or rating anywhere", () => {
   for (const src of [html, buildJs]) assert.doesNotMatch(src, /پرفروش|الأكثر مبيع|best ?seller|bestseller/i);
   // the rating next to the price shows only when the tyre has real reviews
   const main = cut(html, "function tireMain(", "function tyreWa(");
-  assert.match(main, /x\.reviews>0\?`<span class="rt2">/);
+  assert.match(main, /<span class="rt2" id="rtp" hidden><\/span>/);
+  assert.doesNotMatch(main, /x\.(reviews|rating)/); // the stored counts aren't real reviews
+  assert.doesNotMatch(html.slice(html.indexOf("function card(x){"), html.indexOf("function card(x){") + 2500), /x\.reviews/);
   assert.doesNotMatch(main, /google/i);
 });
 

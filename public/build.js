@@ -362,7 +362,7 @@ function bar() {
   $("#qseg").innerHTML = showQ ? `<span class="ql">${esc(t("qty_bar"))}</span>` + QTYS.map(n => `<button data-qty="${n}" class="${S.qty === n ? "on" : ""}" aria-pressed="${S.qty === n}">${n}</button>`).join("") : "";
   const nx = $("#next");
   if (S.tyre) {
-    $("#totL").textContent = `${t("total_l")} · ${t("tyres_n")(q.qty)}`;
+    $("#totL").textContent = `${t("total_l")} (${t("tyres_n")(q.qty)})`;
     $("#totV").innerHTML = `<span class="ltr">${esc(num(q.total))}</span><span class="c">${esc(t("omr"))}</span>`;
     $("#totX").textContent = S.step >= 3 && (S.align || S.tpms) ? t("plus_ext") : "";
   } else {
@@ -434,10 +434,11 @@ function pickPart(key, v) {
   if (key === "pr") S.pr = S.pr === v ? "" : v;
   S.sq = S.pw ? S.pw + (S.pp ? "/" + S.pp + (S.pr ? "R" + S.pr : "") : "") : "";
   render();
-  const on = document.querySelector(`.pkc:not(.off) [data-${key}].on`) || document.querySelector(".pkc:not(.off) .chrow");
-  const next = document.querySelector(key === "pw" ? "[data-pp]" : key === "pp" ? "[data-pr]" : null);
-  if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "center" });
-  if (next && next.parentElement && next.parentElement.scrollTo) next.parentElement.scrollTo({ left: 0 });
+  // keep each chosen chip in view inside its row (rows scroll sideways)
+  document.querySelectorAll(".chrow").forEach(row => {
+    const on = row.querySelector(".pc2.on");
+    row.scrollLeft = on ? on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2 : 0;
+  });
 }
 
 $("#steps").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b && !b.disabled) go(+b.dataset.go); });
