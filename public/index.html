@@ -755,6 +755,97 @@ footer h5{font-weight:900}
 .toast{background:var(--y);color:#0A0A0A;font-weight:900}
 .drawer,.modal{color:#fff}
 .ov{background:rgba(0,0,0,.72)}
+
+/* product page v2 (Jan 2027): big photo, tags, big price by the name, one-tap options, fixed order bar */
+.pc .tags,.px .tags{display:flex;flex-wrap:wrap;gap:6px;min-height:0}
+.tg{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;line-height:1.5;white-space:nowrap}
+.tg.of{background:var(--y);color:var(--ink)}
+.tg.ok{border:1.5px solid #2f7d4a;color:#7bd88f}
+.tg.wr{background:rgba(255,128,0,.12);color:var(--y)}
+.tg .ic-s{width:13px;height:13px}
+.pc .nmr{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pc .nmr h3{min-width:0}
+.pc .nmr .pp{flex:none;text-align:end;direction:ltr;line-height:1.1}
+.pc .nmr .pp b{display:block;font-size:22px;font-weight:900;color:var(--y)}
+.pc .nmr .pp small{font-size:11px;color:var(--sub);font-weight:600}
+.px{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:start}
+.px .gal{position:relative}
+.px .gal .main{aspect-ratio:1;border-radius:var(--r);background:radial-gradient(60% 60% at 50% 50%,rgba(255,128,0,.22),transparent 70%),#0E0E0E;display:grid;place-items:center;overflow:hidden;border:1px solid var(--hair-l);position:relative}
+.px .gal .main img{width:100%;height:100%;object-fit:contain}
+.px .gal .main .ph{width:52%}
+.px .gal .dots{position:absolute;bottom:12px;inset-inline:0;display:flex;justify-content:center;gap:6px}
+.px .gal .dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer}
+.px .gal .dots button.on{background:var(--y);width:22px;border-radius:999px}
+.px .gal .bk2{position:absolute;top:12px;inset-inline-start:12px;z-index:2;width:42px;height:42px;border-radius:50%;background:rgba(10,10,10,.7);display:grid;place-items:center;backdrop-filter:blur(6px)}
+.px .gal .bk2 svg{width:20px;height:20px}
+[dir=rtl] .px .gal .bk2 svg{transform:scaleX(-1)}
+.px .gal .nav2{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(10,10,10,.55);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.px .gal .nav2.pv{inset-inline-start:10px}.px .gal .nav2.nx2{inset-inline-end:10px}
+.px .gal .th{display:flex;gap:8px;margin-top:10px;overflow-x:auto}
+.px .gal .th button{flex:0 0 64px;height:64px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;background:var(--card);cursor:pointer}
+.px .gal .th button.on{border-color:var(--y)}
+.px .gal .th img{width:100%;height:100%;object-fit:cover}
+.px .pi .brd{display:flex;align-items:center;gap:6px}
+.px .hdr{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-top:8px}
+.px .hdr .nm{min-width:0}
+.px .hdr h1{font-size:26px;line-height:1.3;margin:2px 0 4px}
+.px .bigp{flex:none;text-align:end;direction:ltr;line-height:1.05}
+.px .bigp b{display:block;font-size:34px;font-weight:900;color:var(--y);letter-spacing:-.5px}
+.px .bigp small{display:block;font-size:12px;color:var(--sub);font-weight:600;margin-top:4px}
+.px .bigp .ask{font-size:15px;color:#ddd;font-weight:800}
+.px .bigp .rt2{display:block;margin-top:6px;font-size:13px;color:var(--sub)}
+.px .bigp .rt2 b{display:inline;font-size:13px;color:var(--y);letter-spacing:1px}
+.px .incl{font-size:13px;color:var(--sub);margin:6px 0 0}
+.opt{margin-top:18px}
+.opt>.ol{font-size:14px;color:var(--sub);font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{height:52px;border-radius:14px;border:1.5px solid #3a3a3a;background:var(--card);color:#ddd;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.seg button b{font-size:20px;font-weight:900;color:#fff;margin-inline-end:4px}
+.seg button.on{border-color:var(--y);background:#3a2410;color:#fff}
+.ochips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.ochips::-webkit-scrollbar{display:none}
+.och{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:52px;justify-content:center;padding:6px 14px;border-radius:14px;border:1.5px solid #3a3a3a;background:var(--card);color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer;text-align:start}
+.och small{font-size:12px;color:var(--y);font-weight:700;direction:ltr}
+.och small.na{color:var(--sub)}
+.och.on{border-color:var(--y);background:#3a2410}
+.xch{display:flex;flex-wrap:wrap;gap:8px}
+.xc{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:6px 14px;border-radius:999px;border:1.5px solid #3a3a3a;background:var(--card);color:#ddd;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.xc .bx2{width:20px;height:20px;border-radius:6px;border:2px solid #555;display:grid;place-items:center;flex:none;font-size:13px;line-height:1}
+.xc.on{border-color:var(--y);color:#fff}
+.xc.on .bx2{background:var(--y);border-color:var(--y);color:var(--ink)}
+.xc.lock{cursor:default;border-style:dashed}
+.xc small{font-size:11px;color:var(--sub);font-weight:700}
+.bbar{position:fixed;inset:auto 0 0 0;z-index:45;background:rgba(14,14,14,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 16px calc(10px + env(safe-area-inset-bottom));display:none}
+body.buybar .bbar{display:block}
+.bbar .in{max-width:1180px;margin:0 auto}
+.bbar .tl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:var(--sub);margin-bottom:6px;min-height:20px}
+.bbar .tl b{font-size:20px;font-weight:900;color:#fff;direction:ltr}
+.bbar .tl b i{font-style:normal;font-size:12px;color:var(--sub);font-weight:700;margin-inline-start:4px}
+.bbar .tl .fr{color:var(--y);font-weight:700}
+.bbar .rw{display:flex;align-items:center;gap:8px}
+.bbar .qs{display:flex;align-items:center;background:var(--card);border:1.5px solid #3a3a3a;border-radius:999px;height:50px;flex:none}
+.bbar .qs button{width:44px;height:100%;border:0;background:none;color:#fff;font-size:22px;font-weight:900;cursor:pointer}
+.bbar .qs output{min-width:26px;text-align:center;font-size:18px;font-weight:900}
+.bbar .go{flex:1;min-width:0;height:50px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:900;font-size:16px;background:var(--y);color:var(--ink);white-space:nowrap}
+.bbar .go.wa{background:#1FAF55;color:#fff}
+.bbar .go svg{width:20px;height:20px;flex:none}
+.bbar .ct{width:50px;height:50px;border-radius:50%;border:1.5px solid #555;background:none;color:#fff;display:grid;place-items:center;flex:none;cursor:pointer}
+.bbar .ct svg{width:22px;height:22px}
+body.buybar{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+body.buybar .fab{bottom:calc(132px + env(safe-area-inset-bottom))}
+body.buybar .fab.ig{display:none}
+@media (max-width:860px){
+  .px{grid-template-columns:1fr;gap:14px}
+  body.buybar #p-item .blk{padding-top:0!important}
+  body.buybar #p-item .crumb{display:none}
+  .px .gal{margin-inline:-20px}
+  .px .gal .main{aspect-ratio:1/1;border-radius:0;border:0;max-height:76svh}
+  .px .gal .th{display:none}
+  .px .hdr h1{font-size:22px}
+  .px .bigp b{font-size:30px}
+  body.buybar .fab{display:none}
+}
+@media (min-width:861px){.px .gal .dots{display:none}.bbar .in{max-width:620px}}
 </style>
 </head>
 <body>
@@ -1148,6 +1239,7 @@ footer h5{font-weight:900}
 
 <div class="ov" id="ov"></div>
 <div class="modal" id="modal"></div>
+<div class="bbar" id="bbar"></div>
 <aside class="drawer" id="drawer">
   <div class="hd"><h3 data-t="cart_h"></h3><button class="x" style="position:static" id="cartClose">×</button></div>
   <div class="ls" id="cartList"></div>
@@ -4392,6 +4484,18 @@ function specExtra(x){
   return `${hasUtqg(x)?`<div class="utqh">${esc(t("utqg_h"))}</div>`:""}
   ${x.label_img&&okUrl(x.label_img)?`<div style="margin-top:12px;font-size:14px;color:var(--sub)">${esc(t("label_l"))}</div><a target="_blank" rel="noopener" href="${esc(x.label_img)}"><img class="lblimg" src="${esc(x.label_img)}" alt="${esc(t("label_l"))}" loading="lazy"></a>`:""}`;
 }
+
+/* tags above the name: only from real data (3+1 offer, in stock, warranty years); nothing invented */
+function warYears(w){const m=/(\d+)\s*year/i.exec(String(w||""));return m?+m[1]:0}
+function tagRow(x,short){
+  const g=[];
+  if(x.offer==="3+1")g.push(`<span class="tg of"><svg class="ic-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18"/></svg>${esc(t("tag_3p1"))}</span>`);
+  if(!short&&!x.out)g.push(`<span class="tg ok">${esc(t("in_stock"))}</span>`);
+  const y=warYears(x.warranty);if(y&&!short)g.push(`<span class="tg wr">${esc(t("tag_war")(y))}</span>`);
+  return g.length?`<div class="tags">${g.join("")}</div>`:"";
+}
+// price for q tyres; "3+1" = every 4th tyre free (same rule as /build)
+function tyreQuote(x,q){const p=+x.price>0?+x.price:0,free=x.offer==="3+1"?Math.floor(q/4):0;return {p,free,total:Math.round((q-free)*p*1000)/1000}}
 let SHOWN=48;
 function card(x){
   const img=x.images&&x.images[0]?`<img src="${esc(x.images[0])}" alt="${esc(x.brand)}" loading="lazy" onerror="this.replaceWith(document.createRange().createContextualFragment(tireSVG))">`:tireSVG;
@@ -4399,9 +4503,9 @@ function card(x){
     <div class="img" data-open="${x.id}"${x.out?' style="opacity:.55"':""}>${img}${x.dotYear?`<span class="badge">DOT ${esc(x.dotYear)}</span>`:""}${x.out?`<span class="oos">${t("oos")}</span>`:""}</div>
     <div class="bd">
       <div class="br">${brandLine(x)}${esc(x.brand)}${x.oeType&&CATS[x.oeType]?` · <span style="text-transform:none;font-weight:500">${esc(catT(x.oeType))}</span>`:""}</div>
-      <h3 data-open="${x.id}">${esc(x.pattern||x.sizeText)}</h3>
+      ${tagRow(x,true)}
+      <div class="nmr"><h3 data-open="${x.id}">${esc(x.pattern||x.sizeText)}</h3>${+x.price>0?`<div class="pp"><b>${(+x.price).toFixed(3)}</b><small>${esc(t("omr_tyre"))}</small></div>`:""}</div>
       <div class="szr"><div class="sz">${esc(sizeOf(x))}</div>${specChips(x)}</div>
-      ${priceTag(x)}${offerTag(x)}
       ${x.reviews?`<div class="stars">${stars(x.rating)} <small>(${x.reviews} ${t("reviews")})</small></div>`:""}
       ${x.warranty?`<span class="war">${esc(x.warranty)}</span>`:""}
       <div class="act">${x.out?`<a class="btn wa" target="_blank" rel="noopener" href="${waURL(t("wa_oos")+"\n"+x.brand+" "+(x.pattern||"")+" — "+(x.sizeText||sizeOf(x)))}">${t("ask")}</a>`:`<button class="btn y" data-add="${x.id}">+ ${t("add")}</button>`}<button class="btn o" style="color:var(--txt);border-color:#ccc" data-open="${x.id}">${t("details")}</button></div>
@@ -4513,11 +4617,75 @@ const SPD={L:120,M:130,N:140,P:150,Q:160,R:170,S:180,T:190,U:200,H:210,V:240,W:2
 function parseLS(s){const m=String(s||"").match(/\b(\d{2,3})(?:\/(\d{2,3}))?\s?([LMNPQRSTUHVWYZ])\b/);if(!m)return null;return {li:m[1]+(m[2]?"/"+m[2]:""),kg:LI_KG[+m[1]],sp:m[3],kmh:SPD[m[3]],xl:/\bXL\b|\bRF\b|\bEXTRA LOAD\b/i.test(s),rf:/\bRFT\b|\bRUN.?FLAT\b|\bZP\b|\bSSR\b/i.test(s)}}
 const OTYPE={"Full synthetic":{fa:"تمام‌سنتتیک",ar:"اصطناعي بالكامل",en:"Full synthetic"},"Synthetic blend":{fa:"نیمه‌سنتتیک",ar:"شبه اصطناعي",en:"Synthetic blend"},"Mineral":{fa:"معدنی",ar:"معدني",en:"Mineral"},"Diesel":{fa:"دیزل",ar:"ديزل",en:"Diesel"},"Gear / ATF":{fa:"گیربکس / ATF",ar:"ناقل حركة / ATF",en:"Gear / ATF"}};
 let ITEM={type:"tire",id:0,q:4,s:"",img:0,star:0};
+/* tyre product page: full-width photo, tags, big price by the name, one-tap choices; the order bar is #bbar */
+const ICO_BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+const ICO_WA='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
+const ICO_CART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>';
+function tireMain(x,imgs,title,sz,rows){
+  const priced=+x.price>0;
+  const gi=Math.min(ITEM.img,Math.max(0,imgs.length-1));
+  const sameP=TIRES.filter(y=>y.id!==x.id&&y.pattern&&x.pattern&&y.brand===x.brand&&y.pattern===x.pattern&&sizeOf(y)!==sizeOf(x)&&!y.out);
+  const sameS=TIRES.filter(y=>y.id!==x.id&&!y.out&&sizeOf(y)===sizeOf(x)).sort((a,b)=>(+b.price>0)-(+a.price>0)||(+a.price||0)-(+b.price||0)).slice(0,12);
+  const och=y=>`<a class="och" href="#/tire/${+y.id}"><span dir="ltr">${esc(y.brand)}${y.pattern?" "+esc(y.pattern):""}</span>${+y.price>0?`<small>${(+y.price).toFixed(3)} ${esc(t("omr_s"))}</small>`:`<small class="na">${esc(t("ask"))}</small>`}</a>`;
+  return `<div class="px">
+    <div class="gal">
+      <div class="main">${imgs.length?`<img src="${esc(imgs[gi])}" alt="${esc(x.brand+" "+title)}">`:tireSVG}
+        <a class="bk2" href="#/tires" aria-label="${esc(t("nav_tires"))}">${ICO_BACK}</a>
+        ${imgs.length>1?`<button class="nav2 pv" data-gs="-1" aria-label="‹">‹</button><button class="nav2 nx2" data-gs="1" aria-label="›">›</button><div class="dots">${imgs.map((u,i)=>`<button data-gi="${i}" class="${i===gi?"on":""}" aria-label="${i+1}"></button>`).join("")}</div>`:""}
+      </div>
+      ${imgs.length>1?`<div class="th">${imgs.map((u,i)=>`<button data-gi="${i}" class="${i===gi?"on":""}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join("")}</div>`:""}
+    </div>
+    <div class="pi">
+      ${tagRow(x,false)}
+      <div class="hdr"><div class="nm">
+        <div class="brd">${brandLine(x)}${esc(x.brand)}</div><h1 dir="auto">${esc(title)}</h1><div class="bigsz">${esc(sz)}</div>
+      </div>
+      <div class="bigp">${priced?`<b>${(+x.price).toFixed(3)}</b><small>${esc(t("omr_tyre"))}</small>`:`<span class="ask">${esc(t("price_ask"))}</span>`}
+        ${x.reviews>0?`<span class="rt2"><b>★</b> ${(+x.rating).toFixed(1)} · <a href="#rvs" data-goto="rvs">${+x.reviews} ${esc(t("reviews"))}</a></span>`:""}</div></div>
+      ${priced?`<p class="incl">${esc(t("incl_fit"))}</p>`:""}
+      ${x.out?`<div><span class="oosbig">${t("oos")}</span><p style="color:var(--sub);margin-top:8px">${t("oos_p")}</p></div>`:""}
+      <div class="szr" style="margin-top:10px">${specChips(x)}</div>
+      ${x.out?"":`<div class="opt"><div class="ol"><span>${esc(t("qty_l"))}</span></div><div class="seg">${[1,2,4].map(n=>`<button data-qp="${n}" class="${n===ITEM.q?"on":""}"><b>${n}</b>${esc(t("u_tire"))}</button>`).join("")}</div></div>`}
+      ${sameP.length?`<div class="opt"><div class="ol"><span>${esc(t("opt_sizes"))}</span></div><div class="ochips"><span class="och on"><span dir="ltr">${esc(sizeOf(x))}</span></span>${sameP.map(y=>`<a class="och" href="#/tire/${+y.id}"><span dir="ltr">${esc(sizeOf(y))}</span>${+y.price>0?`<small>${(+y.price).toFixed(3)}</small>`:""}</a>`).join("")}</div></div>`:""}
+      ${sameS.length?`<div class="opt"><div class="ol"><span>${esc(t("opt_brands"))}</span><span dir="ltr">${esc(sizeOf(x))}</span></div><div class="ochips">${sameS.map(och).join("")}</div></div>`:""}
+      ${x.out?"":`<div class="opt"><div class="ol"><span>${esc(t("opt_extras"))}</span></div><div class="xch">
+        ${priced?`<span class="xc on lock"><span class="bx2">✓</span>${esc(t("x_bal"))} <small>${esc(t("x_incl"))}</small></span>`:""}
+        <button class="xc${ITEM.al?" on":""}" data-ix="al" aria-pressed="${ITEM.al}"><span class="bx2">${ITEM.al?"✓":"+"}</span>${esc(t("x_al"))} <small>${esc(t("x_req"))}</small></button>
+        <button class="xc${ITEM.tp?" on":""}" data-ix="tp" aria-pressed="${ITEM.tp}"><span class="bx2">${ITEM.tp?"✓":"+"}</span>${esc(t("x_tp"))} <small>${esc(t("x_req"))}</small></button>
+      </div></div>`}
+      <table class="spec" style="margin-top:18px">${rows.filter(r=>r&&r[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td${/[A-Za-z0-9]/.test(v)&&!/[؀-ۿ]/.test(v)?' style="direction:ltr;text-align:start"':""}>${esc(v)}</td></tr>`).join("")}</table>
+      ${specExtra(x)}
+      ${x.vehicles&&x.vehicles.length?`<div style="margin-top:12px;font-size:14px;color:var(--sub)">${t("fits")}</div><div class="chips">${x.vehicles.map(v=>`<span class="chip">${esc(v)}</span>`).join("")}</div>`:""}
+    </div>
+  </div>`;
+}
+function tyreWa(x){
+  const q=ITEM.q,Q=tyreQuote(x,q),ex=[ITEM.al?t("x_al"):"",ITEM.tp?`${t("x_tp")} × ${Math.min(q,4)}`:""].filter(Boolean);
+  const L=[+x.price>0?t("wa_order"):t("wa_ask"),"",`${x.brand} ${x.pattern||""} — ${x.sizeText||sizeOf(x)}`.replace(/\s+—/," —"),`${t("qty_l")}: ${q} ${t("u_tire")}`];
+  if(Q.p){L.push(`${q} × ${Q.p.toFixed(3)} ${t("omr_s")}`);if(Q.free)L.push(`${t("tag_3p1")}: ${Q.free} ${t("free_w")}`);L.push(`${t("x_bal")}: ${t("x_incl")}`)}
+  if(ex.length)L.push(`${t("opt_extras")}: ${ex.join("، ")} (${t("x_req")})`);
+  if(Q.p)L.push(`${t("total_w")}: ${Q.total.toFixed(3)} ${t("omr_s")}${ex.length?" + "+t("opt_extras"):""}`);
+  L.push("",`zadcsc.com/#/tire/${+x.id}`);
+  return L.join("\n");
+}
+function renderBar(x){
+  const b=$("#bbar");if(!b)return;
+  document.body.classList.toggle("buybar",!!x);
+  if(!x){b.innerHTML="";return}
+  const priced=+x.price>0,Q=tyreQuote(x,ITEM.q);
+  const tl=x.out?`<span>${esc(t("oos"))}</span>`:priced?`<span>${esc(t("total_w"))}${Q.free?` · <span class="fr">${esc(t("free_n")(Q.free))}</span>`:""}${ITEM.al||ITEM.tp?` · ${esc(t("x_plus"))}`:""}</span><b>${Q.total.toFixed(3)}<i>${esc(t("omr_s"))}</i></b>`:`<span>${esc(t("price_ask"))}</span>`;
+  b.innerHTML=`<div class="in"><div class="tl">${tl}</div><div class="rw">
+    ${x.out?"":`<div class="qs" dir="ltr"><button data-qd="-1" aria-label="-">−</button><output aria-live="polite">${ITEM.q}</output><button data-qd="1" aria-label="+">+</button></div>`}
+    <a class="go${priced&&!x.out?"":" wa"}" target="_blank" rel="noopener" href="${waURL(x.out?t("wa_oos")+"\n"+x.brand+" "+(x.pattern||"")+" — "+(x.sizeText||sizeOf(x)):tyreWa(x))}">${ICO_WA}<span>${esc(t(x.out||!priced?"ask_price":"order_wa"))}</span></a>
+    ${x.out?"":`<button class="ct" id="iadd" aria-label="${esc(t("add"))}">${ICO_CART}</button>`}
+  </div></div>`;
+}
+
 function renderItem(type,id){
   const x=type==="oil"?OILS.find(y=>y.id==id):TIRES.find(y=>y.id==id);
   const W=$("#itemWrap");
   if(!x){W.innerHTML=`<div class="empty">${t("none")}<br><br><a class="btn y" href="#/${type==="oil"?"oils":"tires"}">${t("back")}</a></div>`;return}
-  if(ITEM.type!==type||ITEM.id!==id){const sizes=type==="oil"?String(x.sizes||"").split(/[,،]/).map(s=>s.trim()).filter(Boolean):[];ITEM={type,id,q:type==="oil"?1:4,s:sizes[0]||"",img:0,star:0,sizes}}
+  if(ITEM.type!==type||ITEM.id!==id){const sizes=type==="oil"?String(x.sizes||"").split(/[,،]/).map(s=>s.trim()).filter(Boolean):[];ITEM={type,id,q:type==="oil"?1:4,s:sizes[0]||"",img:0,star:0,sizes,al:false,tp:false}}
   const imgs=(x.images||[]).filter(Boolean);
   const ph=type==="oil"?`<svg class="ph" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="1.2"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>`:tireSVG;
   const title=type==="oil"?x.name:(x.pattern||x.sizeText);
@@ -4535,7 +4703,7 @@ function renderItem(type,id){
   const pre=type==="oil"?[1,4,6,12]:[1,2,4];
   const waTxt=`${t("wa_ask")}\n${x.brand} ${title} — ${type==="oil"?[sz,ITEM.s].filter(Boolean).join(" "):sz} × ${ITEM.q} ${unit}`;
   const others=type==="tire"?TIRES.filter(y=>y.id!==x.id&&!y.out&&sizeOf(y)===sizeOf(x)).slice(0,4):[];
-  W.innerHTML=`<div class="crumb"><a href="#/">${t("nav_home")}</a> / <a href="#/${type==="oil"?"oils":"tires"}">${t(type==="oil"?"nav_oils":"nav_tires")}</a> / ${esc(x.brand)}</div>
+  const main=type==="tire"?tireMain(x,imgs,title,sz,rows):`
   <div class="pd">
     <div class="gal"><div class="main">${imgs.length?`<img src="${esc(imgs[ITEM.img]||imgs[0])}" alt="${esc(x.brand+" "+title)}">`:ph}</div>
       ${imgs.length>1?`<div class="th">${imgs.map((u,i)=>`<button data-gi="${i}" class="${i===ITEM.img?"on":""}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join("")}</div>`:""}</div>
@@ -4557,9 +4725,11 @@ function renderItem(type,id){
       ${type==="tire"?specExtra(x):""}
       ${type==="tire"&&x.vehicles&&x.vehicles.length?`<div style="margin-top:12px;font-size:14px;color:var(--sub)">${t("fits")}</div><div class="chips">${x.vehicles.map(v=>`<span class="chip">${esc(v)}</span>`).join("")}</div>`:""}
     </div>
-  </div>
+  </div>`;
+  W.innerHTML=`<div class="crumb"><a href="#/">${t("nav_home")}</a> / <a href="#/${type==="oil"?"oils":"tires"}">${t(type==="oil"?"nav_oils":"nav_tires")}</a> / ${esc(x.brand)}</div>
+  ${main}
   ${desc(x)?`<div class="psec"><h2>${t("desc_h")}</h2><p class="dsc">${esc(desc(x))}</p></div>`:""}
-  ${others.length?`<div class="psec"><h2>${t("same_size")}</h2><div class="grid">${others.map(card).join("")}</div></div>`:""}
+  ${others.length&&type!=="tire"?`<div class="psec"><h2>${t("same_size")}</h2><div class="grid">${others.map(card).join("")}</div></div>`:""}
   <div class="psec" id="rvs"><h2>${t("rev_h")}</h2><div id="rvList"><p style="color:var(--sub)">…</p></div>
     <form id="rvForm" style="margin-top:16px;border-top:1px solid #eee;padding-top:16px"><h3 style="font-size:16px;margin-bottom:8px">${t("rev_write")}</h3>
       <div class="stpick" id="stp" style="justify-content:${L==="en"?"flex-start":"flex-end"}">${[1,2,3,4,5].map(n=>`<button type="button" data-st="${n}" class="${n<=ITEM.star?"on":""}" aria-label="${n}">★</button>`).join("")}</div>
@@ -4568,8 +4738,9 @@ function renderItem(type,id){
         <div class="fld"><label>${t("rev_text")}</label><textarea name="text" rows="3" maxlength="1500"></textarea></div>
       </div><button class="btn y" style="margin-top:10px">${t("rev_send")}</button><div class="msg" id="rvMsg"></div></form></div>`;
   loadReviews(type,id);
-  const iq=$("#iq");iq.onchange=()=>{ITEM.q=Math.max(1,Math.min(99,+iq.value||1));renderItem(type,id)};
-  $("#iadd").onclick=()=>addCart(id,ITEM.q,type,ITEM.s);
+  renderBar(type==="tire"?x:null);
+  const iq=$("#iq");if(iq)iq.onchange=()=>{ITEM.q=Math.max(1,Math.min(99,+iq.value||1));renderItem(type,id)};
+  const ia=$("#iadd");if(ia)ia.onclick=()=>addCart(id,ITEM.q,type,ITEM.s);
   $("#rvForm").onsubmit=async e=>{e.preventDefault();const f=e.target;if(!ITEM.star){$("#rvMsg").className="msg err";$("#rvMsg").textContent=t("rev_pick");return}
     try{const r=await fetch("/api/reviews",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({type,id,rating:ITEM.star,name:f.name.value,text:f.text.value})});const j=await r.json().catch(()=>({}));
       if(!r.ok)throw new Error(j.error||"x");f.reset();ITEM.star=0;$$("#stp button").forEach(b=>b.classList.remove("on"));$("#rvMsg").className="msg ok";$("#rvMsg").textContent=t("rev_ok")}
@@ -4586,6 +4757,8 @@ async function loadReviews(type,id){
 document.addEventListener("click",e=>{
   if(!$("#p-item")||!$("#p-item").classList.contains("on"))return;
   const g=e.target.closest("[data-gi]");if(g){ITEM.img=+g.dataset.gi;renderItem(ITEM.type,ITEM.id);return}
+  const gs=e.target.closest("[data-gs]");if(gs){const x=TIRES.find(y=>y.id==ITEM.id),n=x&&x.images?x.images.filter(Boolean).length:1;ITEM.img=(ITEM.img+ +gs.dataset.gs+n)%n;renderItem(ITEM.type,ITEM.id);return}
+  const ix=e.target.closest("[data-ix]");if(ix){ITEM[ix.dataset.ix]=!ITEM[ix.dataset.ix];renderItem(ITEM.type,ITEM.id);return}
   const qd=e.target.closest("[data-qd]");if(qd){ITEM.q=Math.max(1,Math.min(99,ITEM.q+ +qd.dataset.qd));renderItem(ITEM.type,ITEM.id);return}
   const qp=e.target.closest("[data-qp]");if(qp){ITEM.q=+qp.dataset.qp;renderItem(ITEM.type,ITEM.id);return}
   const ps=e.target.closest("[data-ps]");if(ps){ITEM.s=ps.dataset.ps;renderItem(ITEM.type,ITEM.id);return}
@@ -4618,6 +4791,13 @@ const T7={fa:{hx_loc:"صلاله – صنعیه صحلنوت"},ar:{hx_loc:"صل�
 Object.keys(T7).forEach(l=>Object.assign(T[l],T7[l]));
 const T8={fa:{us_build:"جدید: سفارش تایر قدم‌به‌قدم با قیمت"},ar:{us_build:"جديد: ابنِ طلب تواير سيارتك بالسعر"},en:{us_build:"New: build your tyre order with prices"}};
 Object.keys(T8).forEach(l=>Object.assign(T[l],T8[l]));
+/* product page v2 */
+const T9={
+fa:{tag_3p1:"پیشنهاد ۳+۱",tag_war:n=>`ضمانت ${n.toLocaleString("fa")} سال`,price_ask:"قیمت با استعلام",incl_fit:"قیمت هر حلقه، با نصب و بالانس.",opt_sizes:"سایزهای دیگر همین تایر",opt_brands:"برندهای دیگر در همین سایز",opt_extras:"خدمات اضافه",x_bal:"بالانس چرخ",x_incl:"در قیمت",x_al:"تنظیم فرمان (میزان)",x_tp:"سنسور باد (TPMS)",x_req:"با استعلام",x_plus:"+ اضافه‌ها با استعلام",total_w:"جمع",free_w:"حلقه رایگان",free_n:n=>`${n.toLocaleString("fa")} حلقه رایگان`,omr_s:"ریال",order_wa:"سفارش در واتساپ",ask_price:"قیمت را بپرس",wa_order:"سلام، می‌خواهم این تایر را سفارش بدهم:"},
+ar:{tag_3p1:"عرض 3+1",tag_war:n=>`ضمان ${n} ${n===1?"سنة":n===2?"سنتين":"سنوات"}`,price_ask:"السعر عند الاستفسار",incl_fit:"السعر للإطار الواحد، شامل التركيب والترصيص.",opt_sizes:"مقاسات أخرى لنفس الإطار",opt_brands:"ماركات أخرى بنفس المقاس",opt_extras:"خدمات إضافية",x_bal:"ترصيص الإطارات",x_incl:"مشمول",x_al:"ضبط الميزان",x_tp:"حساس الهواء (TPMS)",x_req:"عند الاستفسار",x_plus:"+ الإضافات عند الاستفسار",total_w:"المجموع",free_w:"إطار مجاني",free_n:n=>n===1?"إطار مجاني":`${n} إطارات مجاناً`,omr_s:"ر.ع.",order_wa:"اطلب عبر واتساب",ask_price:"اسأل عن السعر",wa_order:"مرحبا، أبغى أطلب هذا الإطار:"},
+en:{tag_3p1:"3+1 offer",tag_war:n=>`${n}-year warranty`,price_ask:"Price on request",incl_fit:"Price per tyre, fitting and balancing included.",opt_sizes:"Other sizes of this tyre",opt_brands:"Other brands in this size",opt_extras:"Extra services",x_bal:"Wheel balancing",x_incl:"included",x_al:"Wheel alignment",x_tp:"Pressure sensor (TPMS)",x_req:"on request",x_plus:"+ extras on request",total_w:"Total",free_w:"free",free_n:n=>`${n} free`,omr_s:"OMR",order_wa:"Order on WhatsApp",ask_price:"Ask for price",wa_order:"Hello, I'd like to order this tyre:"}};
+Object.keys(T9).forEach(l=>Object.assign(T[l],T9[l]));
+
 
 /* router */
 function route(){
@@ -4630,6 +4810,7 @@ function route(){
   $$("nav.main a").forEach(a=>a.classList.toggle("on",a.dataset.r===p||(p==="article"&&a.dataset.r==="news")||(a.dataset.r==="shop"&&["tires","oils","batteries","item"].includes(p))));
   $("#nav").classList.remove("open");
   if(p==="account")renderAccount();if(p==="car")initCar();if(p==="booking")initBooking();
+  if(p!=="item")renderBar(null);
   if(p!=="article"&&p!=="item")applyTitle();
   window.scrollTo(0,0);
 }

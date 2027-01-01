@@ -13,8 +13,8 @@ const TX = {
     more_h: "مقاسات أخرى لسيارتك", more_p: "ما عندنا سعرها على الموقع الحين. اسألنا واتساب عن السعر والتوفر.", ask_price: "اسأل عن السعر", find_h: "اكتب مقاس إطارك", ask_h: "اسأل عن هذا المقاس", find_p: "اكتبه مثل ما هو على جنب الإطار، أو اختر العرض والارتفاع والقطر.", find_ph: "مثلاً 265/65R17", w_l: "العرض", p_l: "الارتفاع", r_l: "القطر", priced_h: "مقاسات بسعر على الموقع", find_hint: "اكتب المقاس كامل مثل 265/65R17 أو 2656517.", ask_p: "سعرها مو على الموقع الحين. اسألنا واتساب.",
     from: "من", tyres_n: n => n === 1 ? "إطار واحد" : n === 2 ? "إطاران" : `${n} إطارات`,
     tyre_h: "اختر الإطار", tyre_p: "السعر للإطار الواحد، شامل التركيب والترصيص.", warranty: "ضمان", made: "صنع",
-    offer: "3+1 مجاناً",
-    x_h: "الكمية والإضافات", qty_l: "كم إطار تحتاج؟", qty_n: n => n === 1 ? "إطار" : n === 2 ? "إطاران" : "إطارات",
+    offer: "3+1 مجاناً", tag_war: n => `ضمان ${n} ${n === 1 ? "سنة" : n === 2 ? "سنتين" : "سنوات"}`, qty_bar: "العدد", picked: "مختار",
+    x_h: "خدمات إضافية", qty_l: "كم إطار تحتاج؟", qty_n: n => n === 1 ? "إطار" : n === 2 ? "إطاران" : "إطارات",
     bal: "ترصيص الإطارات", bal_s: "توزين الإطار على الجنط", included: "مشمول في السعر",
     align: "ضبط الميزان", align_s: "ضبط زوايا العجلات بعد التركيب",
     tpms: "حساس ضغط الهواء (TPMS)", tpms_s: "حساس جديد لكل إطار تختاره", tpms_n: "العدد",
@@ -36,8 +36,8 @@ const TX = {
     more_h: "سایزهای دیگر ماشینت", more_p: "قیمتشان هنوز روی سایت نیست. قیمت و موجودی را در واتساپ بپرس.", ask_price: "قیمت را بپرس", find_h: "سایز تایرت را بنویس", ask_h: "این سایز را بپرس", find_p: "همان‌طور که روی بغل تایر نوشته بنویس، یا عرض و ارتفاع و رینگ را انتخاب کن.", find_ph: "مثلاً 265/65R17", w_l: "عرض", p_l: "ارتفاع", r_l: "رینگ", priced_h: "سایزهای قیمت‌دار روی سایت", find_hint: "سایز را کامل بنویس، مثل 265/65R17 یا 2656517.", ask_p: "قیمتش هنوز روی سایت نیست. در واتساپ بپرس.",
     from: "از", tyres_n: n => `${n.toLocaleString("fa")} تایر`,
     tyre_h: "تایر را انتخاب کن", tyre_p: "قیمت هر حلقه، با نصب و بالانس.", warranty: "ضمانت", made: "ساخت",
-    offer: "۳+۱ رایگان",
-    x_h: "تعداد و اضافه‌ها", qty_l: "چند حلقه لازم داری؟", qty_n: () => "حلقه",
+    offer: "۳+۱ رایگان", tag_war: n => `ضمانت ${n.toLocaleString("fa")} سال`, qty_bar: "تعداد", picked: "انتخاب شد",
+    x_h: "خدمات اضافه", qty_l: "چند حلقه لازم داری؟", qty_n: () => "حلقه",
     bal: "بالانس چرخ", bal_s: "وزنه‌گذاری تایر روی رینگ", included: "در قیمت حساب شده",
     align: "تنظیم فرمان (میزان)", align_s: "تنظیم زاویه‌ی چرخ‌ها بعد از نصب",
     tpms: "سنسور باد تایر (TPMS)", tpms_s: "سنسور نو برای هر تایری که انتخاب می‌کنی", tpms_n: "تعداد",
@@ -59,8 +59,8 @@ const TX = {
     more_h: "Other sizes for your car", more_p: "Not priced on the site yet. Ask us on WhatsApp for price and stock.", ask_price: "Ask for price", find_h: "Type your tyre size", ask_h: "Ask about this size", find_p: "Type it as written on the tyre wall, or pick width, profile and rim.", find_ph: "e.g. 265/65R17", w_l: "Width", p_l: "Profile", r_l: "Rim", priced_h: "Priced on the site", find_hint: "Type the full size, like 265/65R17 or 2656517.", ask_p: "Not priced on the site yet. Ask us on WhatsApp.",
     from: "from", tyres_n: n => `${n} tyre${n === 1 ? "" : "s"}`,
     tyre_h: "Choose your tyre", tyre_p: "Price per tyre, fitting and balancing included.", warranty: "Warranty", made: "Made in",
-    offer: "3+1 free",
-    x_h: "Quantity and extras", qty_l: "How many tyres?", qty_n: n => n === 1 ? "tyre" : "tyres",
+    offer: "3+1 free", tag_war: n => `${n}-year warranty`, qty_bar: "Qty", picked: "Chosen",
+    x_h: "Extra services", qty_l: "How many tyres?", qty_n: n => n === 1 ? "tyre" : "tyres",
     bal: "Wheel balancing", bal_s: "Weights fitted on the rim", included: "Included in the price",
     align: "Wheel alignment", align_s: "Wheel angles set after fitting",
     tpms: "Tyre pressure sensor (TPMS)", tpms_s: "A new sensor for each tyre you choose", tpms_n: "How many",
@@ -257,10 +257,10 @@ function finder() {
   const ws = uniq(all.map(k => k.slice(0, 3))).sort();
   const ps = uniq(all.filter(k => k.startsWith(w + "/")).map(k => k.slice(4, 6))).sort();
   const rs = uniq(all.filter(k => k.startsWith(`${w}/${pr}R`)).map(k => k.split("R")[1])).sort((a, b) => parseFloat(a) - parseFloat(b));
-  const sel = (id, lab, opts, v, dis) => `<label class="pk"><span>${esc(t(lab))}</span><select id="${id}" ${dis ? "disabled" : ""}><option value="">—</option>${uniq(v && !opts.includes(v) ? [v, ...opts] : opts).map(o => `<option${o === v ? " selected" : ""}>${esc(o)}</option>`).join("")}</select></label>`;
+  const row = (key, lab, opts, v, dis) => `<div class="pkc${dis ? " off" : ""}"><span class="pl">${esc(t(lab))}</span><div class="chrow" dir="ltr">${dis ? `<span class="pdash">—</span>` : uniq(v && !opts.includes(v) ? [v, ...opts] : opts).map(o => `<button class="pc2${o === v ? " on" : ""}" data-${key}="${esc(o)}" aria-pressed="${o === v}">${esc(o)}</button>`).join("")}</div></div>`;
   return `<p class="lbl2">${esc(t("find_h"))}</p><p class="sub">${esc(t("find_p"))}</p>
   <div class="sb"><input id="sizeQ" type="search" dir="ltr" autocomplete="off" inputmode="text" maxlength="20" placeholder="${esc(t("find_ph"))}" value="${esc(S.sq)}"></div>
-  <div class="pks" dir="ltr">${sel("pkW", "w_l", ws, w)}${sel("pkP", "p_l", ps, pr, !w)}${sel("pkR", "r_l", rs, r, !w || !pr)}</div>
+  <div class="pks2">${row("pw", "w_l", ws, w)}${row("pp", "p_l", ps, pr, !w)}${row("pr", "r_l", rs, r, !w || !pr)}</div>
   <div id="sizeRes">${sizeRes()}</div>`;
 }
 function sizeRes() {
@@ -289,20 +289,26 @@ function vTyre() {
   if (!list.length) return `<h2>${esc(t("tyre_h"))}</h2><p class="empty">${esc(t("load_err"))}</p>`;
   return `<h2>${esc(t("tyre_h"))}</h2><p class="sub">${esc(t("tyre_p"))}</p>
   <div class="tyres">${list.map(x => {
-    const meta = [x.origin ? `${t("made")} ${country(x.origin)}` : "", warranty(x.warranty)].filter(Boolean).join(" · ");
-    return `<button class="ty${S.tyre && S.tyre.id === x.id ? " on" : ""}" data-tyre="${x.id}">
-      ${x.offer ? `<span class="of">${esc(t("offer"))}</span>` : ""}
+    const meta = x.origin ? `${t("made")} ${country(x.origin)}` : "";
+    const yrs = warYears(x.warranty);
+    // tags only from real data: the 3+1 offer and the warranty years (nothing invented)
+    const tags = [x.offer ? `<span class="tg of">${esc(t("offer"))}</span>` : "", yrs ? `<span class="tg wr">${esc(t("tag_war")(yrs))}${/bahwan/i.test(x.warranty) ? (L === "en" ? " (Bahwan)" : " (بهوان)") : ""}</span>` : ""].join("");
+    const on = S.tyre && S.tyre.id === x.id;
+    return `<button class="ty${on ? " on" : ""}" data-tyre="${x.id}" aria-pressed="${on}">
       <span class="ph" data-ph="${x.id}"></span>
-      <span><span class="br">${esc(x.brand)}</span><span class="pt" dir="ltr" style="display:block;text-align:start">${esc(x.pattern)}</span><span class="mt">${esc(meta.trim())}</span></span>
-      <span class="pr"><b>${esc(num(x.price))}</b><small>${esc(t("omr"))} / ${esc(t("per"))}</small></span>
+      ${on ? `<span class="ck" aria-hidden="true">✓</span>` : ""}
+      <span class="tb">
+        ${tags ? `<span class="tags">${tags}</span>` : ""}
+        <span class="r2"><span class="nm"><span class="br">${esc(x.brand)}</span><span class="pt" dir="ltr">${esc(x.pattern)}</span>${meta ? `<span class="mt">${esc(meta)}</span>` : ""}</span>
+        <span class="pr"><b>${esc(num(x.price))}</b><small>${esc(t("omr"))} / ${esc(t("per"))}</small></span></span>
+      </span>
     </button>`;
   }).join("")}</div>`;
 }
+const warYears = w => { const m = /(\d+)\s*year/i.exec(String(w || "")); return m ? +m[1] : 0; };
 
 function vExtras() {
   return `<h2>${esc(t("x_h"))}</h2>
-  <p class="lbl">${esc(t("qty_l"))}</p>
-  <div class="qty">${QTYS.map(n => `<button data-qty="${n}" class="${S.qty === n ? "on" : ""}"><b>${n}</b>${esc(t("qty_n")(n))}</button>`).join("")}</div>
   <div class="xs">
     <div class="x lock on"><span class="ic">${ICON.bal}</span><span><b>${esc(t("bal"))}</b><small>${esc(t("bal_s"))}</small></span><span class="inc">${esc(t("included"))}</span></div>
     <button class="x${S.align ? " on" : ""}" data-x="align" role="switch" aria-checked="${S.align}"><span class="ic">${ICON.align}</span><span><b>${esc(t("align"))}</b><small>${esc(t("align_s"))} · ${esc(t("on_request"))}</small></span><span class="tg"></span></button>
@@ -338,7 +344,7 @@ function render() {
   if (S.step === 2) {
     for (const x of tyresNow()) {
       const holder = document.querySelector(`[data-ph="${x.id}"]`);
-      const im = photo(thumbOf(x.img), "", "");
+      const im = photo(x.img || null, "", "");
       if (!holder) continue;
       if (im) { im.loading = "lazy"; im.onerror = () => { im.onerror = () => { holder.innerHTML = TYRE_SVG(""); }; im.src = x.img; }; holder.appendChild(im); }
       else holder.innerHTML = TYRE_SVG("");
@@ -349,11 +355,15 @@ function render() {
 
 function bar() {
   const q = quote(S.tyre, S.qty);
+  const showQ = !!S.tyre && S.step >= 2;
   $("#back").hidden = S.step === 0;
+  document.body.classList.toggle("hasq", showQ);
+  $("#qseg").hidden = !showQ;
+  $("#qseg").innerHTML = showQ ? `<span class="ql">${esc(t("qty_bar"))}</span>` + QTYS.map(n => `<button data-qty="${n}" class="${S.qty === n ? "on" : ""}" aria-pressed="${S.qty === n}">${n}</button>`).join("") : "";
   const nx = $("#next");
   if (S.tyre) {
-    $("#totL").textContent = S.step >= 3 ? t("total_l") : `${t("tyre")} · ${t("per")}`;
-    $("#totV").innerHTML = `<span class="ltr">${esc(num(S.step >= 3 ? q.total : S.tyre.price))}</span><span class="c">${esc(t("omr"))}</span>`;
+    $("#totL").textContent = `${t("total_l")} · ${t("tyres_n")(q.qty)}`;
+    $("#totV").innerHTML = `<span class="ltr">${esc(num(q.total))}</span><span class="c">${esc(t("omr"))}</span>`;
     $("#totX").textContent = S.step >= 3 && (S.align || S.tpms) ? t("plus_ext") : "";
   } else {
     $("#totL").textContent = "";
@@ -395,6 +405,9 @@ $("#body").addEventListener("click", e => {
     if (S.size !== d.size) { S.size = d.size; S.tyre = null; }
     go(2); return;
   }
+  if (d.pw !== undefined) { pickPart("pw", d.pw); return; }
+  if (d.pp !== undefined) { pickPart("pp", d.pp); return; }
+  if (d.pr !== undefined) { pickPart("pr", d.pr); return; }
   if (d.tyre) { S.tyre = D.tyres.find(x => x.id === +d.tyre) || null; render(); return; }
   if (d.qty) { S.qty = +d.qty; if (S.tpms) S.tpmsN = S.qty; render(); return; }
   if (d.x === "align") { S.align = !S.align; render(); return; }
@@ -403,7 +416,7 @@ $("#body").addEventListener("click", e => {
 });
 $("#body").addEventListener("input", e => {
   if (e.target.id === "sizeQ") {
-    S.sq = e.target.value.slice(0, 20);
+    S.sq = e.target.value.slice(0, 20); S.pw = S.pp = S.pr = "";
     const res = $("#sizeRes"); if (res) res.innerHTML = sizeRes();
     if (parseSize(S.sq)) { const at = e.target.selectionStart; render(); const i = $("#sizeQ"); if (i) { i.focus(); i.setSelectionRange(at, at); } }
     return;
@@ -412,19 +425,27 @@ $("#body").addEventListener("input", e => {
   S.q = e.target.value.slice(0, 40);
   $("#carList").innerHTML = carList();
 });
-$("#body").addEventListener("change", e => {
-  const id = e.target.id; if (!/^pk[WPR]$/.test(id)) return;
+// width / profile / rim chips: one tap each
+function pickPart(key, v) {
   const p = (parseSize(S.sq) || "").match(/^(\d{3})\/(\d{2})R(\d{2}(?:\.5)?)$/);
   if (p) { S.pw = p[1]; S.pp = p[2]; S.pr = p[3]; }
-  const v = e.target.value;
-  if (id === "pkW") { S.pw = v; S.pp = ""; S.pr = ""; }
-  if (id === "pkP") { S.pp = v; S.pr = ""; }
-  if (id === "pkR") S.pr = v;
+  if (key === "pw") { S.pw = S.pw === v ? "" : v; S.pp = ""; S.pr = ""; }
+  if (key === "pp") { S.pp = S.pp === v ? "" : v; S.pr = ""; }
+  if (key === "pr") S.pr = S.pr === v ? "" : v;
   S.sq = S.pw ? S.pw + (S.pp ? "/" + S.pp + (S.pr ? "R" + S.pr : "") : "") : "";
   render();
-});
+  const on = document.querySelector(`.pkc:not(.off) [data-${key}].on`) || document.querySelector(".pkc:not(.off) .chrow");
+  const next = document.querySelector(key === "pw" ? "[data-pp]" : key === "pp" ? "[data-pr]" : null);
+  if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "center" });
+  if (next && next.parentElement && next.parentElement.scrollTo) next.parentElement.scrollTo({ left: 0 });
+}
+
 $("#steps").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b && !b.disabled) go(+b.dataset.go); });
 $("#back").onclick = () => go(S.step - 1);
+$("#qseg").addEventListener("click", e => {
+  const b = e.target.closest("[data-qty]"); if (!b) return;
+  S.qty = +b.dataset.qty; if (S.tpms) S.tpmsN = S.qty; render();
+});
 $("#next").onclick = () => {
   if (S.step === 4) { window.open(waURL(waText(waState(), TX[L])), "_blank", "noopener"); return; }
   if (valid[S.step]()) go(S.step + 1);
