@@ -2,36 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { DatabaseSync } from "node:sqlite";
-import worker from "../src/worker.js";
-
-const schema = readFileSync(new URL("../schema.sql", import.meta.url), "utf8");
-
-/* a small D1 look-alike over SQLite: prepare().bind().first/all/run and batch */
-function fakeD1() {
-  const db = new DatabaseSync(":memory:");
-  db.exec(schema);
-  const fix = a => a.map(v => (v === undefined ? null : v instanceof ArrayBuffer ? new Uint8Array(v) : v));
-  const stmt = (sql, args = []) => ({
-    bind: (...a) => stmt(sql, a),
-    first: async () => db.prepare(sql).get(...fix(args)) ?? null,
-    all: async () => ({ results: db.prepare(sql).all(...fix(args)) }),
-    run: async () => { const r = db.prepare(sql).run(...fix(args)); return { meta: { changes: Number(r.changes), last_row_id: Number(r.lastInsertRowid) } }; },
-  });
-  return { raw: db, prepare: sql => stmt(sql), batch: async list => { const out = []; for (const s of list) out.push(await s.run()); return out; } };
-}
-
-function setup() {
-  const DB = fakeD1();
-  return { DB, env: { DB, ASSETS: { fetch: async () => new Response("[]") } } };
-}
-function call(env, path, { method = "GET", body, cookie, ip = "1.1.1.1", origin } = {}) {
-  const headers = { "cf-connecting-ip": ip, "content-type": "application/json" };
-  if (cookie) headers.cookie = "zad_session=" + cookie;
-  if (origin) headers.origin = origin;
-  return worker.fetch(new Request("https://zadcsc.com" + path, { method, headers, body: body ? JSON.stringify(body) : undefined }), env);
-}
-const tokenOf = res => (res.headers.get("set-cookie") || "").match(/zad_session=([^;]+)/)?.[1];
+import { setup, call, tokenOf, addTyre } from "./fake-d1.mjs";
 
 // old-style hash (25000 iterations, bare salt), as stored before this change
 async function oldHash(password) {
@@ -128,12 +99,13 @@ test("changing the password needs the current one and signs out other devices", 
 
 test("orders and bookings: 10 an hour from one address; an order never stores a client total", async () => {
   const { DB, env } = setup();
+  addTyre(DB, { id: 1, price: 50 });
   for (let i = 0; i < 10; i++) {
     const r = await call(env, "/api/orders", { method: "POST", body: { items: [{ id: 1, name: "x", size: "235/45R18", qty: 4 }], total: 0.001 } });
     assert.equal(r.status, 200);
   }
   assert.equal((await call(env, "/api/orders", { method: "POST", body: { items: [{ id: 1, qty: 1 }] } })).status, 429);
-  assert.equal(DB.raw.prepare("SELECT COUNT(*) n FROM orders WHERE total IS NOT NULL").get().n, 0);
+  assert.equal(DB.raw.prepare("SELECT COUNT(*) n FROM orders WHERE total IS NOT NULL").get().n, 0, "the final total is only set by the shop");
   const bk = { name: "N", phone: "91234567", date: "2027-01-10", time: "10:00", service: "tire" };
   for (let i = 0; i < 10; i++) assert.equal((await call(env, "/api/bookings", { method: "POST", body: bk })).status, 200);
   assert.equal((await call(env, "/api/bookings", { method: "POST", body: bk })).status, 429);

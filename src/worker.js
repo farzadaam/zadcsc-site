@@ -6,6 +6,8 @@ import { GCC_MODELS, MAKES } from "./vehicles.js";
 import { homePage } from "./lang.js";
 import { builderData } from "./builder.js";
 import { faqLangOf, faqPage, FAQ_PATHS, FAQ_CSP } from "./faq.js";
+import { TOKEN_RE, newOrderToken, pricedTyre, buildOrder, cartOrder, orderPage, ORDER_CSP } from "./orders.js";
+import { verifyOn, startCode, checkCode, codeCountryOk } from "./verify.js";
 
 const SESSION_DAYS = 30;
 // Kept at 25000 on purpose: more rounds cost more CPU time per login, and the Workers Free plan allows
@@ -267,6 +269,15 @@ async function ensureTireImport(env, origin) {
   }
 }
 
+/* saves an order the server priced; the answer carries its number and the link for the WhatsApp message */
+async function saveOrder(DB, url, me, b, o) {
+  const token = newOrderToken();
+  const name = str(b.name, 80) || me?.name || null, phone = normPhone(b.phone) || me?.phone || null;
+  const r = await DB.prepare("INSERT INTO orders (user_id,name,phone,items,note,token,lang,vehicle,extras,quote_total) VALUES (?,?,?,?,?,?,?,?,?,?)")
+    .bind(me?.id || null, name, phone, JSON.stringify(o.items), str(b.note, 500), token, o.lang, o.vehicle, o.extras ? JSON.stringify(o.extras) : null, o.quote_total).run();
+  return { ok: true, id: r.meta.last_row_id, link: `${url.origin}/o/${token}`, quote_total: o.quote_total };
+}
+
 /* ---------------- routes ---------------- */
 async function api(req, env, url) {
   const p = url.pathname.replace(/\/+$/, "");
@@ -350,14 +361,64 @@ async function api(req, env, url) {
     if (!phone) return bad("invalid_phone");
     if (!name) return bad("name_required");
     if (pass.length < 6) return bad("password_short");
-    // A number that is already in the shop's list (with or without a password) can't be taken over here:
-    // nobody proves they own the phone, so the shop sets the first password from the admin page.
-    const exists = await DB.prepare("SELECT id FROM users WHERE phone=?").bind(phone).first();
-    if (exists) return bad("phone_taken", 409);
+    const exists = await DB.prepare("SELECT id, pass_hash FROM users WHERE phone=?").bind(phone).first();
+    if (exists && exists.pass_hash) return bad("phone_taken", 409);
+    if (verifyOn(env)) {
+      // the WhatsApp code proves the phone is theirs, so a customer the shop added can claim the number
+      if (!b.code) return bad("code_required");
+      if (!(await checkCode(DB, phone, "signup", b.code))) return bad("wrong_code", 403);
+    } else if (exists) {
+      // no code yet: a number already in the shop's list can't be taken over here (the shop sets its password)
+      return bad("phone_taken", 409);
+    }
     const { hash, salt } = await hashPassword(pass);
-    const r = await DB.prepare("INSERT INTO users (phone,name,email,pass_hash,pass_salt) VALUES (?,?,?,?,?)")
-      .bind(phone, name, str(b.email, 120), hash, salt).run();
-    return json({ ok: true }, 200, { "set-cookie": await startSession(env, r.meta.last_row_id) });
+    let id;
+    if (exists) {
+      await DB.prepare("UPDATE users SET pass_hash=?, pass_salt=?, name=COALESCE(name,?), email=COALESCE(email,?) WHERE id=?")
+        .bind(hash, salt, name, str(b.email, 120), exists.id).run();
+      id = exists.id;
+    } else {
+      const r = await DB.prepare("INSERT INTO users (phone,name,email,pass_hash,pass_salt) VALUES (?,?,?,?,?)")
+        .bind(phone, name, str(b.email, 120), hash, salt).run();
+      id = r.meta.last_row_id;
+    }
+    return json({ ok: true }, 200, { "set-cookie": await startSession(env, id) });
+  }
+  if (p === "/api/auth/config" && M === "GET") {
+    return json({ verify: verifyOn(env) ? "whatsapp" : null });
+  }
+  if (p === "/api/auth/code" && M === "POST") {
+    if (await limited(DB, "rl:code:" + clientIp(req), 5, 60)) return bad("too_many_attempts", 429);
+    const b = await body(req);
+    const phone = normPhone(b.phone), purpose = b.purpose === "reset" ? "reset" : "signup";
+    if (!phone) return bad("invalid_phone");
+    if (!verifyOn(env)) return bad("verify_off", 503);
+    if (!codeCountryOk(env, phone)) return bad("country_not_supported");
+    if (await limited(DB, "rl:code:" + phone, 5, 60)) return bad("too_many_attempts", 429);
+    const u = await DB.prepare("SELECT pass_hash FROM users WHERE phone=?").bind(phone).first();
+    if (purpose === "signup" && u && u.pass_hash) return bad("phone_taken", 409);
+    // a reset code goes only to a number with an account, but the answer is the same either way
+    if (purpose === "reset" && !(u && u.pass_hash)) return json({ ok: true });
+    const r = await startCode(env, DB, phone, purpose);
+    return r.ok ? json({ ok: true }) : bad(r.error, r.status);
+  }
+  if (p === "/api/auth/reset" && M === "POST") {
+    if (await limited(DB, "rl:reset:" + clientIp(req), 10, 60)) return bad("too_many_attempts", 429);
+    if (!verifyOn(env)) return bad("verify_off", 503);
+    const b = await body(req);
+    const phone = normPhone(b.phone), pass = String(b.password || "");
+    if (!phone) return bad("invalid_phone");
+    if (pass.length < 6) return bad("password_short");
+    if (!(await checkCode(DB, phone, "reset", b.code))) return bad("wrong_code", 403);
+    const u = await DB.prepare("SELECT id FROM users WHERE phone=?").bind(phone).first();
+    if (!u) return bad("wrong_code", 403);
+    const { hash, salt } = await hashPassword(pass);
+    await DB.batch([
+      DB.prepare("UPDATE users SET pass_hash=?, pass_salt=? WHERE id=?").bind(hash, salt, u.id),
+      DB.prepare("DELETE FROM sessions WHERE user_id=?").bind(u.id),
+      DB.prepare("DELETE FROM meta WHERE k=?").bind("lf:" + phone),
+    ]);
+    return json({ ok: true }, 200, { "set-cookie": await startSession(env, u.id) });
   }
   if (p === "/api/auth/login" && M === "POST") {
     if (await limited(DB, "rl:login:" + clientIp(req), 30, 15)) return bad("too_many_attempts", 429);
@@ -421,15 +482,40 @@ async function api(req, env, url) {
       .bind(me?.id || null, name, phone, str(b.vehicle, 120), service, date, time, str(b.note, 500)).run();
     return json({ ok: true, id: r.meta.last_row_id });
   }
+  if (p === "/api/orders/build" && M === "POST") {
+    // the /build page: the price is read here from D1, never taken from the phone
+    if (await limited(DB, "rl:ord:" + clientIp(req), 10, 60)) return bad("too_many_attempts", 429);
+    const b = await body(req);
+    const id = int(b.tyre_id);
+    const [row, cut] = await Promise.all([
+      id ? DB.prepare("SELECT id, brand, pattern, sizeText, width, profile, rim, price, in_stock, dotYear, offer, warranty, origin, images FROM tires WHERE id=?").bind(id).first() : null,
+      stockCutoff(DB),
+    ]);
+    const o = buildOrder(b, pricedTyre(row, t => effStock(t, cut) === 1));
+    if (o.error) return bad(o.error);
+    return json(await saveOrder(DB, url, me, b, o));
+  }
   if (p === "/api/orders" && M === "POST") {
     if (await limited(DB, "rl:ord:" + clientIp(req), 10, 60)) return bad("too_many_attempts", 429);
     const b = await body(req);
-    const items = Array.isArray(b.items) ? b.items.slice(0, 50).map(i => ({ id: int(i.id), name: str(i.name, 200), size: str(i.size, 60), qty: Math.max(1, Math.min(99, int(i.qty) || 1)) })) : [];
-    if (!items.length) return bad("empty_order");
-    const name = str(b.name, 80) || me?.name || null, phone = normPhone(b.phone) || me?.phone || null;
-    const r = await DB.prepare("INSERT INTO orders (user_id,name,phone,items,note) VALUES (?,?,?,?,?)")
-      .bind(me?.id || null, name, phone, JSON.stringify(items), str(b.note, 500)).run();
-    return json({ ok: true, id: r.meta.last_row_id });
+    const raw = Array.isArray(b.items) ? b.items.slice(0, 50) : [];
+    const ids = kind => [...new Set(raw.filter(i => (i.type === "oil") === (kind === "oil")).map(i => int(i.id)).filter(n => n > 0))];
+    const byId = async (sql, list) => {
+      if (!list.length) return new Map();
+      const { results } = await DB.prepare(sql + ` WHERE id IN (${list.map(() => "?").join(",")})`).bind(...list).all();
+      return new Map(results.map(r => [r.id, r]));
+    };
+    const [tyres, oils, cut] = await Promise.all([
+      byId("SELECT id, brand, pattern, sizeText, width, profile, rim, price, in_stock, dotYear, offer, warranty, origin, images FROM tires", ids("tire")),
+      byId("SELECT id, brand, name, grade FROM oils", ids("oil")),
+      stockCutoff(DB),
+    ]);
+    for (const t of tyres.values()) t.priced = pricedTyre(t, x => effStock(x, cut) === 1);
+    const o = cartOrder(raw, tyres, oils);
+    if (!o.items.length) return bad("empty_order");
+    const e = b.extras && typeof b.extras === "object" ? b.extras : null;
+    const extras = e && (e.align || e.tpms) ? { align: !!e.align, tpms: !!e.tpms, tpms_n: e.tpms ? Math.min(4, Math.max(1, int(e.tpms_n) || 1)) : 0 } : null;
+    return json(await saveOrder(DB, url, me, b, { items: o.items, quote_total: o.quote_total, extras, vehicle: null, lang: ["ar", "fa", "en"].includes(b.lang) ? b.lang : "ar" }));
   }
 
   /* customer account */
@@ -701,6 +787,27 @@ async function faqRoute(req, env, url, lang) {
   });
 }
 
+/* ---------------- order page (/o/<token>) ---------------- */
+async function orderRoute(req, env, url, token) {
+  const order = TOKEN_RE.test(token)
+    ? await env.DB.prepare("SELECT id, items, status, created_at, lang, vehicle, extras, quote_total FROM orders WHERE token=?").bind(token).first()
+    : null;
+  const q = url.searchParams.get("lang");
+  const lang = ["ar", "fa", "en"].includes(q) ? q : order?.lang || "ar";
+  return new Response(req.method === "HEAD" ? null : orderPage(order, lang), {
+    status: order ? 200 : 404,
+    headers: {
+      "content-type": "text/html; charset=UTF-8",
+      "cache-control": "private, no-store",
+      "content-security-policy": ORDER_CSP,
+      "x-robots-tag": "noindex, nofollow",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "x-frame-options": "DENY",
+    },
+  });
+}
+
 /* ---------------- entry ---------------- */
 export default {
   async fetch(req, env) {
@@ -718,6 +825,8 @@ export default {
       try { return await api(req, env, url); }
       catch (e) { return json({ error: "server_error" }, 500); }
     }
+    const om = url.pathname.match(/^\/o\/([^/]+)\/?$/);
+    if (om && (req.method === "GET" || req.method === "HEAD")) return orderRoute(req, env, url, om[1]);
     const faqLang = faqLangOf(url.pathname);
     if (faqLang && (req.method === "GET" || req.method === "HEAD")) return faqRoute(req, env, url, faqLang);
     if ((url.pathname === "/" || url.pathname === "/index.html") && (req.method === "GET" || req.method === "HEAD")) {

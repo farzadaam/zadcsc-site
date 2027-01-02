@@ -46,6 +46,13 @@ export function waText(s, t) {
   return L.join("\n");
 }
 
+// the same message with the saved order's number and link at the end; the shop trusts the link, not the text
+export function waOrderText(s, t, order) {
+  const m = waText(s, t);
+  if (!order || !order.id || !/^https:\/\/[^\s]+\/o\/[a-f0-9]{32}$/.test(String(order.link || ""))) return m;
+  return `${m}\n\n${t.wa_order}: #${+order.id}\n${t.wa_link}: ${order.link}`;
+}
+
 export const waURL = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
 
 // page language, in the same order as the home page (src/lang.js): ?lang=, the visitor's saved choice,

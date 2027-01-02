@@ -1,6 +1,6 @@
 // Tyre builder page (/build): car -> size -> tyre -> quantity and extras -> summary -> WhatsApp.
 // Data comes from GET /api/builder (only priced, in-stock tyres). No writes: booking happens in WhatsApp.
-import { esc, thumbOf, money, quote, waText, waURL, pickLang, QTYS, parseSize, digits } from "./build-core.js";
+import { esc, thumbOf, money, quote, waText, waOrderText, waURL, pickLang, QTYS, parseSize, digits } from "./build-core.js";
 
 const TX = {
   ar: {
@@ -23,7 +23,7 @@ const TX = {
     free_line: "إطار مجاني (عرض 3+1)", extras: "الإضافات", none: "بدون", total: "المجموع",
     book: "احجز عبر واتساب", next: "التالي", pick_hint: "اختر الإطار وشوف السعر", per: "للإطار", omr: "ر.ع.",
     plus_ext: "+ الإضافات عند الاستفسار", total_l: "المجموع",
-    wa_hi: "مرحبا، أبغى أحجز تركيب تواير:", wa_car: "السيارة", wa_size: "المقاس", wa_tyre: "الإطار", wa_qty: "العدد", wa_extras: "الإضافات",
+    wa_order: "رقم الطلب", wa_link: "تفاصيل الطلب والسعر", wa_hi: "مرحبا، أبغى أحجز تركيب تواير:", wa_car: "السيارة", wa_size: "المقاس", wa_tyre: "الإطار", wa_qty: "العدد", wa_extras: "الإضافات",
     wa_total: "المجموع", wa_extras_after: "سعر الإضافات", wa_from: "الطلب من صفحة zadcsc.com/build", wa_q: "مرحبا، أبحث عن تواير لسيارتي:", sep: "، ",
   },
   fa: {
@@ -46,7 +46,7 @@ const TX = {
     free_line: "تایر رایگان (پیشنهاد \u2066۳+۱\u2069)", extras: "اضافه‌ها", none: "هیچ", total: "جمع",
     book: "رزرو با واتساپ", next: "بعدی", pick_hint: "تایر را انتخاب کن و قیمت را ببین", per: "هر حلقه", omr: "ریال",
     plus_ext: "+ اضافه‌ها با استعلام", total_l: "جمع",
-    wa_hi: "سلام، می‌خواهم نصب تایر رزرو کنم:", wa_car: "ماشین", wa_size: "سایز", wa_tyre: "تایر", wa_qty: "تعداد", wa_extras: "اضافه‌ها",
+    wa_order: "شماره‌ی سفارش", wa_link: "جزئیات سفارش و قیمت", wa_hi: "سلام، می‌خواهم نصب تایر رزرو کنم:", wa_car: "ماشین", wa_size: "سایز", wa_tyre: "تایر", wa_qty: "تعداد", wa_extras: "اضافه‌ها",
     wa_total: "جمع", wa_extras_after: "قیمت اضافه‌ها", wa_from: "سفارش از صفحه‌ی zadcsc.com/build", wa_q: "سلام، دنبال تایر برای ماشینم هستم:", sep: "، ",
   },
   en: {
@@ -69,7 +69,7 @@ const TX = {
     free_line: "Free tyre (3+1 offer)", extras: "Extras", none: "None", total: "Total",
     book: "Book on WhatsApp", next: "Next", pick_hint: "Choose a tyre to see the price", per: "per tyre", omr: "OMR",
     plus_ext: "+ extras on request", total_l: "Total",
-    wa_hi: "Hello, I'd like to book a tyre fitting:", wa_car: "Car", wa_size: "Size", wa_tyre: "Tyre", wa_qty: "Quantity", wa_extras: "Extras",
+    wa_order: "Order number", wa_link: "Order details and price", wa_hi: "Hello, I'd like to book a tyre fitting:", wa_car: "Car", wa_size: "Size", wa_tyre: "Tyre", wa_qty: "Quantity", wa_extras: "Extras",
     wa_total: "Total", wa_extras_after: "extras price", wa_from: "Order from zadcsc.com/build", wa_q: "Hello, I'm looking for tyres for my car:", sep: ", ",
   },
 };
@@ -388,6 +388,7 @@ function go(i) {
 $("#body").addEventListener("click", e => {
   const b = e.target.closest("button,a");
   if (!b) return;
+  if (b.id === "waBtn") { e.preventDefault(); sendOrder(); return; }
   const d = b.dataset;
   if (d.make) { S.make = S.make === d.make ? null : d.make; S.model = null; $("#carList").innerHTML = carList(); return; }
   if (d.model) { S.model = S.model === d.model ? null : d.model; $("#carList").innerHTML = carList(); return; }
@@ -443,12 +444,32 @@ function pickPart(key, v) {
 
 $("#steps").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b && !b.disabled) go(+b.dataset.go); });
 $("#back").onclick = () => go(S.step - 1);
+/* Save the order on the site first (the server sets the price), then open WhatsApp with its number and link.
+   If saving fails, WhatsApp still opens with the plain message, so no customer is lost. */
+let sending = false;
+function sendOrder() {
+  if (sending || !S.tyre) return;
+  sending = true;
+  const st = waState();
+  const w = window.open("about:blank", "_blank");
+  if (w) w.opener = null;
+  const go = order => {
+    const url = waURL(waOrderText(st, TX[L], order));
+    if (w) w.location.href = url; else location.href = url;
+    sending = false;
+  };
+  fetch("/api/orders/build", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ tyre_id: S.tyre.id, qty: S.qty, align: S.align, tpms: S.tpms, tpms_n: S.tpmsN, car: st.car, lang: L }),
+  }).then(r => (r.ok ? r.json() : null)).catch(() => null).then(go);
+}
 $("#qseg").addEventListener("click", e => {
   const b = e.target.closest("[data-qty]"); if (!b) return;
   S.qty = +b.dataset.qty; if (S.tpms) S.tpmsN = S.qty; render();
 });
 $("#next").onclick = () => {
-  if (S.step === 4) { window.open(waURL(waText(waState(), TX[L])), "_blank", "noopener"); return; }
+  if (S.step === 4) { sendOrder(); return; }
   if (valid[S.step]()) go(S.step + 1);
 };
 document.querySelectorAll("#lang button").forEach(b => b.onclick = () => {

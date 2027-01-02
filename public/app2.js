@@ -12,7 +12,7 @@ ws_h:"سایز دقیق بر اساس تیپ خودرو",ws_stock:"کارخان�
 date:"تاریخ",type:"نوع",details:"جزئیات",price:"مبلغ",status:"وضعیت",items:"اقلام",admin_link:"پنل مدیریت",select:"انتخاب کنید",
 st_new:"جدید",st_confirmed:"تأییدشده",st_processing:"در حال انجام",st_done:"انجام‌شده",st_delivered:"تحویل‌شده",st_cancelled:"لغوشده",
 svc_tire:"تعویض / نصب تایر",svc_oil:"تعویض روغن",svc_balance:"بالانس و تنظیم فرمان",svc_check:"بازدید و مشاوره",svc_other:"سایر",
-e_invalid_phone:"شماره موبایل معتبر نیست.",e_password_short:"رمز باید حداقل ۶ کاراکتر باشد.",e_phone_taken:"این شماره قبلاً ثبت شده؛ وارد شوید.",e_wrong_login:"شماره یا رمز اشتباه است.",e_name_required:"نام را وارد کنید.",e_invalid_vin:"VIN باید ۱۷ کاراکتر باشد (بدون I، O، Q).",e_generic:"خطایی رخ داد؛ دوباره تلاش کنید.",e_invalid_datetime:"تاریخ و ساعت را انتخاب کنید.",
+send_code:"ارسال کد به واتساپ",code_lbl:"کد ۶ رقمی واتساپ",code_sent:"کد به واتساپ شما فرستاده شد.",reset:"رمز جدید",reset_go:"تغییر رمز",forgot_code:"رمز را فراموش کرده‌اید؟",e_code_required:"اول کد واتساپ را بگیرید و وارد کنید.",e_wrong_code:"کد اشتباه است یا تمام شده.",e_code_wait:"یک دقیقه صبر کنید و دوباره بخواهید.",e_code_not_sent:"ارسال کد به واتساپ نشد؛ شماره را بررسی کنید.",e_country_not_supported:"ارسال کد به این کشور ممکن نیست؛ در واتساپ به ما پیام دهید.",e_invalid_phone:"شماره موبایل معتبر نیست.",e_password_short:"رمز باید حداقل ۶ کاراکتر باشد.",e_phone_taken:"این شماره قبلاً ثبت شده؛ وارد شوید.",e_wrong_login:"شماره یا رمز اشتباه است.",e_name_required:"نام را وارد کنید.",e_invalid_vin:"VIN باید ۱۷ کاراکتر باشد (بدون I، O، Q).",e_generic:"خطایی رخ داد؛ دوباره تلاش کنید.",e_invalid_datetime:"تاریخ و ساعت را انتخاب کنید.",
 save_car:"ذخیره در حساب من",saved:"ذخیره شد.",vin_pick:"مدل دقیق از روی VIN مشخص نشد؛ لطفاً مدل و سال را از فهرست بالا انتخاب کنید."},
 ar:{nav_car:"سيارتي",hero_cta3:"ابحث برقم الشاصي / الطراز",hero_cta4:"احجز موعداً",car_p:"أدخل رقم الشاصي أو طراز السيارة لترى الزيت ومقاس الإطار المناسب.",
 vin_h:"البحث برقم الشاصي (VIN)",vin_hint:"رقم VIN مكوّن من 17 خانة، موجود في ملكية السيارة أو أسفل الزجاج الأمامي.",mm_h:"أو اختر الطراز يدوياً",make:"العلامة",model:"الطراز",year:"السنة",year_opt:"السنة (اختياري)",
@@ -25,7 +25,7 @@ ws_h:"المقاسات حسب فئة السيارة",ws_stock:"أصلي",ws_opt:
 date:"التاريخ",type:"النوع",details:"التفاصيل",price:"المبلغ",status:"الحالة",items:"العناصر",admin_link:"لوحة الإدارة",select:"اختر",
 st_new:"جديد",st_confirmed:"مؤكد",st_processing:"قيد التنفيذ",st_done:"منجز",st_delivered:"تم التسليم",st_cancelled:"ملغى",
 svc_tire:"تغيير / تركيب إطارات",svc_oil:"تغيير الزيت",svc_balance:"ترصيص وضبط الأذرعة",svc_check:"فحص واستشارة",svc_other:"أخرى",
-e_invalid_phone:"رقم الهاتف غير صحيح.",e_password_short:"كلمة المرور 6 أحرف على الأقل.",e_phone_taken:"الرقم مسجّل مسبقاً؛ سجّل الدخول.",e_wrong_login:"الرقم أو كلمة المرور غير صحيحة.",e_name_required:"أدخل الاسم.",e_invalid_vin:"رقم VIN يجب أن يكون 17 خانة (بدون I وO وQ).",e_generic:"حدث خطأ؛ حاول مجدداً.",e_invalid_datetime:"اختر التاريخ والوقت.",
+send_code:"أرسل الرمز إلى واتساب",code_lbl:"رمز واتساب (6 أرقام)",code_sent:"أرسلنا الرمز إلى واتسابك.",reset:"كلمة مرور جديدة",reset_go:"تغيير كلمة المرور",forgot_code:"نسيت كلمة المرور؟",e_code_required:"اطلب رمز واتساب وأدخله أولاً.",e_wrong_code:"الرمز غير صحيح أو انتهت صلاحيته.",e_code_wait:"انتظر دقيقة ثم اطلب رمزاً جديداً.",e_code_not_sent:"تعذّر إرسال الرمز؛ تحقق من الرقم.",e_country_not_supported:"لا يمكن إرسال الرمز لهذا البلد؛ راسلنا على واتساب.",e_invalid_phone:"رقم الهاتف غير صحيح.",e_password_short:"كلمة المرور 6 أحرف على الأقل.",e_phone_taken:"الرقم مسجّل مسبقاً؛ سجّل الدخول.",e_wrong_login:"الرقم أو كلمة المرور غير صحيحة.",e_name_required:"أدخل الاسم.",e_invalid_vin:"رقم VIN يجب أن يكون 17 خانة (بدون I وO وQ).",e_generic:"حدث خطأ؛ حاول مجدداً.",e_invalid_datetime:"اختر التاريخ والوقت.",
 save_car:"حفظ في حسابي",saved:"تم الحفظ.",vin_pick:"لم يتحدد الطراز من رقم VIN؛ اختر الطراز والسنة من القائمة أعلاه."},
 en:{nav_car:"My car",hero_cta3:"Search by VIN / model",hero_cta4:"Book a visit",car_p:"Enter your VIN or car model to see the right oil and tire sizes.",
 vin_h:"Search by VIN",vin_hint:"The 17-character VIN is on your registration card (Mulkiya) or at the bottom of the windscreen.",mm_h:"Or choose your model",make:"Make",model:"Model",year:"Year",year_opt:"Year (optional)",
@@ -38,7 +38,7 @@ ws_h:"Exact sizes by trim",ws_stock:"OE",ws_opt:"Option",ws_src:"Sizes source",i
 date:"Date",type:"Type",details:"Details",price:"Amount",status:"Status",items:"Items",admin_link:"Admin panel",select:"Select",
 st_new:"New",st_confirmed:"Confirmed",st_processing:"In progress",st_done:"Done",st_delivered:"Delivered",st_cancelled:"Cancelled",
 svc_tire:"Tire change / fitting",svc_oil:"Oil change",svc_balance:"Balancing & alignment",svc_check:"Inspection & advice",svc_other:"Other",
-e_invalid_phone:"Invalid phone number.",e_password_short:"Password must be at least 6 characters.",e_phone_taken:"This number is already registered — sign in.",e_wrong_login:"Wrong number or password.",e_name_required:"Enter your name.",e_invalid_vin:"VIN must be 17 characters (no I, O or Q).",e_generic:"Something went wrong — please try again.",e_invalid_datetime:"Choose a date and time.",
+send_code:"Send code to WhatsApp",code_lbl:"6-digit WhatsApp code",code_sent:"We sent the code to your WhatsApp.",reset:"New password",reset_go:"Change password",forgot_code:"Forgot your password?",e_code_required:"Get the WhatsApp code and enter it first.",e_wrong_code:"Wrong or expired code.",e_code_wait:"Wait a minute, then ask again.",e_code_not_sent:"Couldn't send the code; check the number.",e_country_not_supported:"We can't send codes to this country; message us on WhatsApp.",e_invalid_phone:"Invalid phone number.",e_password_short:"Password must be at least 6 characters.",e_phone_taken:"This number is already registered — sign in.",e_wrong_login:"Wrong number or password.",e_name_required:"Enter your name.",e_invalid_vin:"VIN must be 17 characters (no I, O or Q).",e_generic:"Something went wrong — please try again.",e_invalid_datetime:"Choose a date and time.",
 save_car:"Save to my account",saved:"Saved.",vin_pick:"The exact model couldn't be read from this VIN — please pick the model and year above."}
 };
 Object.keys(T2).forEach(l=>Object.assign(T[l],T2[l]));
@@ -94,19 +94,26 @@ window.renderAccount=async function(){
   w.querySelectorAll("[data-delv]").forEach(a=>a.onclick=async e=>{e.preventDefault();await call("/api/me/vehicles/"+a.dataset.delv,{method:"DELETE"}).catch(()=>{});renderAccount()});
   w.querySelectorAll("[data-carv]").forEach(a=>a.onclick=()=>{const v=vmap[a.dataset.carv];window.__carPrefill=v});
 };
+let authCfg=null;
 function renderAuth(w){
   let mode="login";
-  const draw=()=>{w.innerHTML=`<div class="box2" style="max-width:480px;margin:0 auto">
+  const wa=()=>authCfg&&authCfg.verify==="whatsapp";
+  const draw=()=>{const code=wa()&&mode!=="login",sub=mode==="reset"?"reset_go":mode;w.innerHTML=`<div class="box2" style="max-width:480px;margin:0 auto">
     <div class="tabs2"><button data-m="login" class="${mode==="login"?"on":""}">${t("login")}</button><button data-m="register" class="${mode==="register"?"on":""}">${t("register")}</button></div>
     <form id="authForm"><div class="fg2" style="grid-template-columns:1fr">
       ${mode==="register"?`<div class="fld"><label>${t("f_name")}</label><input name="name" required></div>`:""}
       <div class="fld"><label>${t("phone")}</label><input name="phone" class="ltrin" inputmode="tel" required placeholder="9XXXXXXX"></div>
-      <div class="fld"><label>${t("password")}</label><input name="password" type="password" required minlength="6" autocomplete="${mode==="login"?"current-password":"new-password"}"></div>
+      ${code?`<div class="fld"><label>${t("code_lbl")}</label><div style="display:flex;gap:8px"><input name="code" class="ltrin" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required style="flex:1"><button type="button" class="btn" id="sendCode">${t("send_code")}</button></div></div>`:""}
+      <div class="fld"><label>${t(mode==="reset"?"reset":"password")}</label><input name="password" type="password" required minlength="6" autocomplete="${mode==="login"?"current-password":"new-password"}"></div>
       ${mode==="register"?`<div class="fld"><label>${t("email")}</label><input name="email" type="email" class="ltrin"></div>`:""}
-    </div><button class="btn y" style="margin-top:12px;width:100%;justify-content:center">${t(mode)}</button><div class="msg" id="authMsg"></div>${mode==="login"?`<p style="margin-top:10px;font-size:13px"><a target="_blank" rel="noopener" href="${waURL(t("wa_hi")+" — "+t("forgot"))}">${t("forgot")}</a></p>`:""}</form></div>`;
+    </div><button class="btn y" style="margin-top:12px;width:100%;justify-content:center">${t(sub)}</button><div class="msg" id="authMsg"></div>${mode==="login"?`<p style="margin-top:10px;font-size:13px">${wa()?`<a href="#" id="toReset">${t("forgot_code")}</a>`:`<a target="_blank" rel="noopener" href="${waURL(t("wa_hi")+" — "+t("forgot"))}">${t("forgot")}</a>`}</p>`:""}</form></div>`;
     w.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;draw()});
+    const tr=$("#toReset");if(tr)tr.onclick=e=>{e.preventDefault();mode="reset";draw()};
+    const sc=$("#sendCode");if(sc)sc.onclick=async()=>{const f=$("#authForm");sc.disabled=true;try{await call("/api/auth/code",{method:"POST",body:{phone:f.phone.value,purpose:mode==="reset"?"reset":"signup"}});msg($("#authMsg"),1,t("code_sent"))}catch(er){msg($("#authMsg"),0,errT(er.message))}setTimeout(()=>{sc.disabled=false},60000)};
     $("#authForm").onsubmit=async e=>{e.preventDefault();try{await call("/api/auth/"+mode,{method:"POST",body:fd(e.target)});renderAccount()}catch(er){msg($("#authMsg"),0,errT(er.message))}};
-  };draw();
+  };
+  draw();
+  if(!authCfg)call("/api/auth/config").then(c=>{authCfg=c||{};if(wa())draw()}).catch(()=>{authCfg={}});
 }
 
 /* ---------- car finder ---------- */

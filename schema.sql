@@ -57,9 +57,12 @@ CREATE TABLE IF NOT EXISTS orders (
   total REAL,
   status TEXT NOT NULL DEFAULT 'new',
   note TEXT,
-  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  -- Jan 2027 (migrations/2027-01-02-order-links-and-codes.sql): link token, page language, car, extras, price saved at order time
+  token TEXT, lang TEXT, vehicle TEXT, extras TEXT, quote_total REAL
 );
 CREATE INDEX IF NOT EXISTS idx_orders_user ON orders(user_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_token ON orders(token);
 
 CREATE TABLE IF NOT EXISTS bookings (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -111,3 +114,6 @@ CREATE INDEX IF NOT EXISTS idx_reviews_item ON reviews(item_type, item_id, statu
 CREATE TABLE IF NOT EXISTS media (id INTEGER PRIMARY KEY AUTOINCREMENT, mime TEXT NOT NULL, data BLOB NOT NULL, created_at TEXT DEFAULT (datetime('now')));
 
 -- 2026-11-20: ALTER TABLE tires ADD COLUMN in_stock INTEGER DEFAULT 1  (applied; DOT <= 2023 set to 0)
+
+-- Jan 2027: one-time WhatsApp codes (only their hash), see src/verify.js
+CREATE TABLE IF NOT EXISTS codes (phone TEXT NOT NULL, purpose TEXT NOT NULL, hash TEXT NOT NULL, expires_at TEXT NOT NULL, tries INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT (datetime('now')), PRIMARY KEY (phone, purpose));
