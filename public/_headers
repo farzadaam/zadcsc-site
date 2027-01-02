@@ -7,6 +7,15 @@
 /admin
   X-Robots-Tag: noindex
   Cache-Control: no-store
+  Content-Security-Policy: default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'
+
+/admin.html
+  X-Robots-Tag: noindex
+  Cache-Control: no-store
+  Content-Security-Policy: default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'
+
+/admin.js
+  Cache-Control: no-cache
 
 /
   Cache-Control: no-cache

@@ -8,11 +8,15 @@ import { builderData } from "./builder.js";
 import { faqLangOf, faqPage, FAQ_PATHS, FAQ_CSP } from "./faq.js";
 
 const SESSION_DAYS = 30;
+// Kept at 25000 on purpose: more rounds cost more CPU time per login, and the Workers Free plan allows
+// only about 10 ms. Raise it (at most 100000 on Workers) once the paid plan is confirmed; every stored
+// hash records its own rounds, so old passwords keep working and are rehashed at their next login.
 const PBKDF2_ITER = 25000;
+const PBKDF2_OLD_ITER = 25000;  // hashes from before Jan 2027 have no rounds written with them
 
 /* ---------------- helpers ---------------- */
 const json = (data, status = 200, headers = {}) =>
-  new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=UTF-8", "cache-control": "no-store", ...headers } });
+  new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=UTF-8", "cache-control": "no-store", "x-content-type-options": "nosniff", ...headers } });
 const bad = (msg, status = 400) => json({ error: msg }, status);
 
 async function body(req) {
@@ -30,12 +34,29 @@ function normPhone(p) {
 }
 
 const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
-async function hashPassword(password, saltB64) {
+// pass_salt is "<iterations>$<salt>" for new hashes; a bare salt means the old 25000 iterations.
+async function hashPassword(password, stored) {
+  let iter = PBKDF2_ITER, saltB64 = null;
+  if (stored) {
+    const i = stored.indexOf("$");
+    if (i > 0) { iter = Math.min(100000, +stored.slice(0, i) || PBKDF2_ITER); saltB64 = stored.slice(i + 1); }
+    else { iter = PBKDF2_OLD_ITER; saltB64 = stored; }
+  }
   const salt = saltB64 ? Uint8Array.from(atob(saltB64), c => c.charCodeAt(0)) : crypto.getRandomValues(new Uint8Array(16));
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
-  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: PBKDF2_ITER }, key, 256);
-  return { hash: b64(bits), salt: b64(salt) };
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: iter }, key, 256);
+  return { hash: b64(bits), salt: `${iter}$${b64(salt)}`, iter };
 }
+const clientIp = req => req.headers.get("cf-connecting-ip") || "x";
+/* counts one attempt under key; true when max attempts were already made in the last `minutes` */
+async function limited(DB, key, max, minutes) {
+  const w = `-${minutes} minutes`;
+  const r = await DB.prepare("SELECT v FROM meta WHERE k=? AND at>datetime('now',?)").bind(key, w).first();
+  if (r && +r.v >= max) return true;
+  await DB.prepare("INSERT INTO meta (k,v,at) VALUES (?,1,datetime('now')) ON CONFLICT(k) DO UPDATE SET v=CASE WHEN at>datetime('now',?) THEN v+1 ELSE 1 END, at=datetime('now')").bind(key, w).run();
+  return false;
+}
+
 function safeEqual(a, b) {
   if (a.length !== b.length) return false;
   let r = 0;
@@ -297,7 +318,8 @@ async function api(req, env, url) {
   if (mm && M === "GET") {
     const r = await DB.prepare("SELECT mime, data FROM media WHERE id=?").bind(+mm[1]).first();
     if (!r) return bad("not_found", 404);
-    return new Response(new Uint8Array(r.data), { headers: { "content-type": r.mime, "cache-control": "public, max-age=31536000, immutable" } });
+    const mime = /^image\/(jpeg|png|webp)$/.test(r.mime) ? r.mime : "application/octet-stream";
+    return new Response(new Uint8Array(r.data), { headers: { "content-type": mime, "cache-control": "public, max-age=31536000, immutable", "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; sandbox" } });
   }
   if (p === "/api/reviews" && M === "GET") {
     const type = url.searchParams.get("type") === "oil" ? "oil" : "tire", id = int(url.searchParams.get("id"));
@@ -322,28 +344,23 @@ async function api(req, env, url) {
 
   /* auth */
   if (p === "/api/auth/register" && M === "POST") {
+    if (await limited(DB, "rl:reg:" + clientIp(req), 5, 60)) return bad("too_many_attempts", 429);
     const b = await body(req);
     const phone = normPhone(b.phone), name = str(b.name, 80), pass = String(b.password || "");
     if (!phone) return bad("invalid_phone");
     if (!name) return bad("name_required");
     if (pass.length < 6) return bad("password_short");
-    const exists = await DB.prepare("SELECT id, pass_hash FROM users WHERE phone=?").bind(phone).first();
+    // A number that is already in the shop's list (with or without a password) can't be taken over here:
+    // nobody proves they own the phone, so the shop sets the first password from the admin page.
+    const exists = await DB.prepare("SELECT id FROM users WHERE phone=?").bind(phone).first();
+    if (exists) return bad("phone_taken", 409);
     const { hash, salt } = await hashPassword(pass);
-    let id;
-    if (exists) {
-      if (exists.pass_hash) return bad("phone_taken", 409);
-      // customer created by admin in the shop, claiming the account now
-      await DB.prepare("UPDATE users SET pass_hash=?, pass_salt=?, name=COALESCE(name,?), email=COALESCE(email,?) WHERE id=?")
-        .bind(hash, salt, name, str(b.email, 120), exists.id).run();
-      id = exists.id;
-    } else {
-      const r = await DB.prepare("INSERT INTO users (phone,name,email,pass_hash,pass_salt) VALUES (?,?,?,?,?)")
-        .bind(phone, name, str(b.email, 120), hash, salt).run();
-      id = r.meta.last_row_id;
-    }
-    return json({ ok: true }, 200, { "set-cookie": await startSession(env, id) });
+    const r = await DB.prepare("INSERT INTO users (phone,name,email,pass_hash,pass_salt) VALUES (?,?,?,?,?)")
+      .bind(phone, name, str(b.email, 120), hash, salt).run();
+    return json({ ok: true }, 200, { "set-cookie": await startSession(env, r.meta.last_row_id) });
   }
   if (p === "/api/auth/login" && M === "POST") {
+    if (await limited(DB, "rl:login:" + clientIp(req), 30, 15)) return bad("too_many_attempts", 429);
     const b = await body(req);
     const phone = normPhone(b.phone);
     const LK = "lf:" + (phone || "x");
@@ -355,10 +372,20 @@ async function api(req, env, url) {
     };
     const u = phone && await DB.prepare("SELECT id, pass_hash, pass_salt FROM users WHERE phone=?").bind(phone).first();
     if (!u || !u.pass_hash) return fail();
-    const { hash } = await hashPassword(String(b.password || ""), u.pass_salt);
+    const pw = String(b.password || "");
+    const { hash, iter } = await hashPassword(pw, u.pass_salt);
     if (!safeEqual(hash, u.pass_hash)) return fail();
-    await DB.prepare("DELETE FROM meta WHERE k=?").bind(LK).run();
-    await DB.prepare("DELETE FROM sessions WHERE expires_at<=datetime('now')").run();
+    const cleanup = [
+      DB.prepare("DELETE FROM meta WHERE k=?").bind(LK),
+      DB.prepare("DELETE FROM sessions WHERE expires_at<=datetime('now')"),
+      // old attempt counters are removed here, so the meta table stays small
+      DB.prepare("DELETE FROM meta WHERE (k LIKE 'rl:%' OR k LIKE 'lf:%' OR k LIKE 'rv:%') AND at<datetime('now','-1 day')"),
+    ];
+    if (iter < PBKDF2_ITER || !String(u.pass_salt).includes("$")) { // rehash in the current format, same password
+      const h = await hashPassword(pw);
+      cleanup.push(DB.prepare("UPDATE users SET pass_hash=?, pass_salt=? WHERE id=?").bind(h.hash, h.salt, u.id));
+    }
+    await DB.batch(cleanup);
     return json({ ok: true }, 200, { "set-cookie": await startSession(env, u.id) });
   }
   if (p === "/api/auth/logout" && M === "POST") {
@@ -378,15 +405,12 @@ async function api(req, env, url) {
     if (!name) return bad("name_required");
     const exists = await DB.prepare(`SELECT id FROM ${type === "oil" ? "oils" : "tires"} WHERE id=?`).bind(id).first();
     if (!exists) return bad("not_found", 404);
-    const ip = req.headers.get("cf-connecting-ip") || "x";
-    const rk = "rv:" + ip;
-    const rl = await DB.prepare("SELECT v FROM meta WHERE k=? AND at>datetime('now','-1 hour')").bind(rk).first();
-    if (rl && +rl.v >= 5) return bad("too_many_attempts", 429);
-    await DB.prepare("INSERT INTO meta (k,v,at) VALUES (?,1,datetime('now')) ON CONFLICT(k) DO UPDATE SET v=CASE WHEN at>datetime('now','-1 hour') THEN v+1 ELSE 1 END, at=datetime('now')").bind(rk).run();
+    if (await limited(DB, "rv:" + clientIp(req), 5, 60)) return bad("too_many_attempts", 429);
     await DB.prepare("INSERT INTO reviews (item_type,item_id,user_id,name,rating,text) VALUES (?,?,?,?,?,?)").bind(type, id, me?.id || null, name, rating, text).run();
     return json({ ok: true });
   }
   if (p === "/api/bookings" && M === "POST") {
+    if (await limited(DB, "rl:bk:" + clientIp(req), 10, 60)) return bad("too_many_attempts", 429);
     const b = await body(req);
     const name = str(b.name, 80) || me?.name, phone = normPhone(b.phone) || me?.phone;
     const date = str(b.date, 10), time = str(b.time, 5), service = str(b.service, 60);
@@ -398,6 +422,7 @@ async function api(req, env, url) {
     return json({ ok: true, id: r.meta.last_row_id });
   }
   if (p === "/api/orders" && M === "POST") {
+    if (await limited(DB, "rl:ord:" + clientIp(req), 10, 60)) return bad("too_many_attempts", 429);
     const b = await body(req);
     const items = Array.isArray(b.items) ? b.items.slice(0, 50).map(i => ({ id: int(i.id), name: str(i.name, 200), size: str(i.size, 60), qty: Math.max(1, Math.min(99, int(i.qty) || 1)) })) : [];
     if (!items.length) return bad("empty_order");
@@ -421,12 +446,22 @@ async function api(req, env, url) {
     }
     if (p === "/api/me" && M === "PUT") {
       const b = await body(req);
-      await DB.prepare("UPDATE users SET name=COALESCE(?,name), email=? WHERE id=?").bind(str(b.name, 80), str(b.email, 120), me.id).run();
       if (b.new_password) {
         if (String(b.new_password).length < 6) return bad("password_short");
+        // the current password is needed, so a phone left signed in can't be locked to its owner
+        if (await limited(DB, "lf:me:" + me.id, 5, 15)) return bad("too_many_attempts", 429);
+        const u = await DB.prepare("SELECT pass_hash, pass_salt FROM users WHERE id=?").bind(me.id).first();
+        const cur = await hashPassword(String(b.current_password || ""), u.pass_salt);
+        if (!u.pass_hash || !safeEqual(cur.hash, u.pass_hash)) return bad("wrong_password", 403);
         const { hash, salt } = await hashPassword(String(b.new_password));
-        await DB.prepare("UPDATE users SET pass_hash=?, pass_salt=? WHERE id=?").bind(hash, salt, me.id).run();
+        const token = getCookie(req, "zad_session");
+        await DB.batch([
+          DB.prepare("UPDATE users SET pass_hash=?, pass_salt=? WHERE id=?").bind(hash, salt, me.id),
+          DB.prepare("DELETE FROM sessions WHERE user_id=? AND token<>?").bind(me.id, token), // sign out every other device
+          DB.prepare("DELETE FROM meta WHERE k=?").bind("lf:me:" + me.id),
+        ]);
       }
+      await DB.prepare("UPDATE users SET name=COALESCE(?,name), email=? WHERE id=?").bind(str(b.name, 80), str(b.email, 120), me.id).run();
       return json({ ok: true });
     }
     if (p === "/api/me/vehicles" && M === "POST") {
